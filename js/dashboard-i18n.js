@@ -748,6 +748,7 @@
             'jovem': 'youth', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'aprendiz, estágios e empregos.': 'apprenticeships, internships, and jobs.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'DevIN em 3 etapas': 'DevIN in 3 steps', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Com poucos passos você consegue seu trabalho/sua vaga': 'Find your job or vacancy in just a few steps', // Explicação DevIN: Traduz a frase completa da seção de etapas.
             'Com poucos passos você consegue seu': 'Find your next job in just a few', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'trabalho/sua vaga': 'simple steps', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Crie sua': 'Create your', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -1061,6 +1062,7 @@
             'jovem': 'aprendiz', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'aprendiz, estágios e empregos.': 'juvenil, prácticas y empleos.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'DevIN em 3 etapas': 'DevIN en 3 pasos', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Com poucos passos você consegue seu trabalho/sua vaga': 'Consigue tu empleo o vacante en pocos pasos', // Explicação DevIN: Traduz la frase completa de la sección de etapas.
             'Com poucos passos você consegue seu': 'Consigue tu próximo empleo en pocos', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'trabalho/sua vaga': 'pasos', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Crie sua': 'Crea tu', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
