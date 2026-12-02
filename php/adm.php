@@ -557,23 +557,23 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                         ?>
                         <article class="item-card report-card profile-report-card"
                             data-detail="<?= h($report['detalhes']) ?>"
-                            data-detail-name="<?= h($report['nome_denunciado']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-card <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-report-id="<?= (int) $report['id'] ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-report-created-at="<?= h(date('d/m/Y H:i', strtotime($report['criado_em']))) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-report-target-id="<?= (int) $report['id_denunciado'] ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-role="<?= h($rotuloPerfilReport) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reporter="<?= h($report['nome_denunciante']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reporter-email="<?= h($report['email_denunciante'] ?? '') ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reporter-type="<?= h($tipoDenunciante) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reporter-id="<?= (int) $report['id_denunciante'] ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-target-email="<?= h($report['email_denunciado'] ?? '') ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-target-cnpj="<?= h($report['cnpj_denunciado'] ?? '') ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reason="<?= h($motivosPerfilReport[$report['motivo']] ?? $report['motivo']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-message="<?= h($report['detalhes']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-analysis="<?= h($report['status'] === 'pendente' ? 'Aguardando decisão' : (string) $report['parecer']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-detail-tags="<?= h($rotuloPerfilReport . '|' . $statusPerfilReport) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-report-decision="<?= $report['status'] === 'pendente' ? 'true' : 'false' ?>"> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                            data-detail-name="<?= h($report['nome_denunciado']) ?>"
+                            data-profile-report-card
+                            data-report-id="<?= (int) $report['id'] ?>"
+                            data-report-created-at="<?= h(date('d/m/Y H:i', strtotime($report['criado_em']))) ?>"
+                            data-report-target-id="<?= (int) $report['id_denunciado'] ?>"
+                            data-profile-report-role="<?= h($rotuloPerfilReport) ?>"
+                            data-profile-report-reporter="<?= h($report['nome_denunciante']) ?>"
+                            data-profile-report-reporter-email="<?= h($report['email_denunciante'] ?? '') ?>"
+                            data-profile-report-reporter-type="<?= h($tipoDenunciante) ?>"
+                            data-profile-report-reporter-id="<?= (int) $report['id_denunciante'] ?>"
+                            data-profile-report-target-email="<?= h($report['email_denunciado'] ?? '') ?>"
+                            data-profile-report-target-cnpj="<?= h($report['cnpj_denunciado'] ?? '') ?>"
+                            data-profile-report-reason="<?= h($motivosPerfilReport[$report['motivo']] ?? $report['motivo']) ?>"
+                            data-profile-report-message="<?= h($report['detalhes']) ?>"
+                            data-profile-report-analysis="<?= h($report['status'] === 'pendente' ? 'Aguardando decisão' : (string) $report['parecer']) ?>"
+                            data-detail-tags="<?= h($rotuloPerfilReport . '|' . $statusPerfilReport) ?>"
+                            data-report-decision="<?= $report['status'] === 'pendente' ? 'true' : 'false' ?>">
                             <span class="card-avatar"><?= dashboardIcon($tipoPerfilReport === 'empresa' ? 'building' : 'user') ?></span> <!-- Explicação DevIN: Declara trecho em linha. Contém dado dinâmico processado pelo PHP. -->
                             <div class="report-card-content"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
                                 <h2><?= h($report['nome_denunciado']) ?></h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. Contém dado dinâmico processado pelo PHP. -->

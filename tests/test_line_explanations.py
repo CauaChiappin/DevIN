@@ -1,6 +1,8 @@
 """Verifica explicações estruturais, cobertura e ausência de valores sensíveis.""" # Explicação DevIN: Inicia ou encerra bloco de texto/documentação literal Python.
 from __future__ import annotations # Explicação DevIN: Importa módulo, nome ou função que será utilizado neste script Python.
 
+import re # Explicação DevIN: Importa módulo, nome ou função que será utilizado neste script Python.
+from html.parser import HTMLParser # Explicação DevIN: Importa módulo, nome ou função que será utilizado neste script Python.
 import unittest # Explicação DevIN: Importa módulo, nome ou função que será utilizado neste script Python.
 from pathlib import Path # Explicação DevIN: Importa módulo, nome ou função que será utilizado neste script Python.
 
@@ -85,6 +87,41 @@ class LineExplanationsTest(unittest.TestCase): # Explicação DevIN: Declara cla
         self.assertIn("$ready = true; // " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_templates_switch_comment_syntax_at_php_boundaries.
         self.assertIn("?>\n", result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_templates_switch_comment_syntax_at_php_boundaries.
         self.assertIn("<div>Ready</div> <!-- " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_templates_switch_comment_syntax_at_php_boundaries.
+
+    def test_php_multiline_tag_ignores_php_closing_delimiter(self) -> None: # Explicação DevIN: Declara função Python test_php_multiline_tag_ignores_php_closing_delimiter, com seus argumentos e lógica.
+        source = ( # Explicação DevIN: Atribui resultado à variável Python source.
+            '<article class="report"\n' # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+            '    data-name="<?= h($name) ?>"\n' # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+            '    data-profile-report-card\n' # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+            '    data-decision="<?= $status > 1 ? 1 : 0 ?>">\n' # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+            '    <p>Denúncia</p>\n' # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+            '</article>\n' # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+        ) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+        result, _, _ = annotate_source(Path("admin.php"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+        self.assertEqual(result.splitlines()[:4], source.splitlines()[:4]) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+        self.assertEqual(annotate_source(Path("admin.php"), result)[0], result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_multiline_tag_ignores_php_closing_delimiter.
+
+    def test_admin_report_card_attributes_are_not_rendered_as_text(self) -> None: # Explicação DevIN: Declara função Python test_admin_report_card_attributes_are_not_rendered_as_text, com seus argumentos e lógica.
+        admin = (Path(__file__).resolve().parents[1] / "php/adm.php").read_text(encoding="utf-8") # Explicação DevIN: Atribui resultado à variável Python admin.
+        start = admin.index('<article class="item-card report-card profile-report-card"') # Explicação DevIN: Atribui resultado à variável Python start.
+        end = admin.index('<span class="card-avatar">', start) # Explicação DevIN: Atribui resultado à variável Python end.
+        fragment = re.sub(r"<\?=.*?\?>", "test-value", admin[start:end], flags=re.S) # Explicação DevIN: Atribui resultado à variável Python fragment.
+        class CardParser(HTMLParser): # Explicação DevIN: Declara classe Python CardParser.
+            def __init__(self): # Explicação DevIN: Declara função Python __init__, com seus argumentos e lógica.
+                super().__init__() # Explicação DevIN: Continua expressão ou bloco Python pertencente a função __init__.
+                self.attributes = {} # Explicação DevIN: Continua expressão ou bloco Python pertencente a função __init__.
+                self.data = [] # Explicação DevIN: Continua expressão ou bloco Python pertencente a função __init__.
+            def handle_starttag(self, tag, attrs): # Explicação DevIN: Declara função Python handle_starttag, com seus argumentos e lógica.
+                if tag == "article": # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
+                    self.attributes = dict(attrs) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função handle_starttag.
+            def handle_data(self, text): # Explicação DevIN: Declara função Python handle_data, com seus argumentos e lógica.
+                self.data.append(text) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função handle_data.
+        parser = CardParser() # Explicação DevIN: Atribui resultado à variável Python parser.
+        parser.feed(fragment) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função handle_data.
+        for field in ("data-profile-report-card", "data-report-id", "data-profile-report-reporter", "data-report-decision"): # Explicação DevIN: Inicia laço Python para percorrer dados ou repetir enquanto houver condição.
+            self.assertIn(field, parser.attributes) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função handle_data.
+        self.assertEqual("".join(parser.data).strip(), "") # Explicação DevIN: Continua expressão ou bloco Python pertencente a função handle_data.
+        self.assertFalse(any(name.startswith("<!--") for name in parser.attributes)) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função handle_data.
 
     def test_php_template_starting_with_html_keeps_comments_invisible(self) -> None: # Explicação DevIN: Declara função Python test_php_template_starting_with_html_keeps_comments_invisible, com seus argumentos e lógica.
         source = "<footer>\n<p>Rodapé</p>\n<?= date('Y') ?>\n</footer>\n" # Explicação DevIN: Atribui resultado à variável Python source.
