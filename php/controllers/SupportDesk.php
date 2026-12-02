@@ -375,12 +375,14 @@ final class SupportDesk // Explicação DevIN: Declara o tipo SupportDesk e inic
     public static function close(mysqli $db, int $ticketId): void // Explicação DevIN: Declara função/método close, com seus parâmetros e comportamento.
     { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         if ($ticketId < 1) throw new InvalidArgumentException('Chamado inválido.'); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-        $stmt = $db->prepare('UPDATE support_tickets SET status="fechado" WHERE id=?'); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
+        $stmt = $db->prepare('UPDATE support_tickets SET status="fechado", updated_at=NOW()
+                WHERE id=? AND status<>"fechado" AND EXISTS
+                (SELECT 1 FROM support_replies WHERE ticket_id=support_tickets.id)'); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
         $stmt->bind_param('i', $ticketId); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
         $stmt->execute(); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
         $changed = $stmt->affected_rows; // Explicação DevIN: Atribui um valor à variável PHP $changed.
         $stmt->close(); // Explicação DevIN: Continua expressão ou bloco pertencente a função close.
-        if ($changed < 1) throw new DomainException('Chamado já fechado ou inexistente.'); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        if ($changed < 1) throw new DomainException('Chamado já fechado, inexistente ou sem resposta registrada.'); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     // Consulta de anexo exige o mesmo controle de acesso que a descrição.
