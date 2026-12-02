@@ -14,6 +14,10 @@ const reqUpper = document.getElementById('req-upper'); // Explicação DevIN: In
 const reqSpecial = document.getElementById('req-special'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
 const errorMatch = document.getElementById('error-match'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
 const cadastroForm = document.getElementById('formCadastro'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+const emailInput = cadastroForm?.querySelector('input[type="email"]');
+emailInput?.addEventListener('input', () => {
+    emailInput.value = emailInput.value.toLowerCase();
+});
 // Reutiliza o token no formulário; se a página não o trouxe, solicita um à sessão atual.
 let csrfInput = cadastroForm?.querySelector('input[name="csrf_token"]'); // Explicação DevIN: Declara variável JavaScript csrfInput para reutilizar valor ou resultado.
 

@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
     requireValidCsrf(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 
     $nome          = trim(requestString($_POST, 'nome')); // Explicação DevIN: Atribui um valor à variável PHP $nome.
-    $email         = trim(requestString($_POST, 'email')); // Explicação DevIN: Atribui um valor à variável PHP $email.
+    $email         = strtolower(trim(requestString($_POST, 'email'))); // Explicação DevIN: Atribui um valor à variável PHP $email.
     $cpf           = preg_replace('/[^0-9]/', '', requestString($_POST, 'cpf')); // Explicação DevIN: Atribui um valor à variável PHP $cpf.
     $telefone      = preg_replace('/[^0-9]/', '', requestString($_POST, 'telefone')); // Explicação DevIN: Atribui um valor à variável PHP $telefone.
     $cep           = preg_replace('/[^0-9]/', '', requestString($_POST, 'cep')); // Explicação DevIN: Atribui um valor à variável PHP $cep.
@@ -323,7 +323,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
 
                     <div class="input-group mobile-order-2"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
                         <label for="email">E-mail:*</label> <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
-                        <input type="email" id="email" name="email" required autocomplete="email" value="<?= htmlspecialchars(requestString($_POST, 'email'), ENT_QUOTES, 'UTF-8') ?>"> <!-- Explicação DevIN: Declara campo de entrada. Contém dado dinâmico processado pelo PHP. -->
+                        <input type="email" id="email" name="email" required autocomplete="email" autocapitalize="off" spellcheck="false" value="<?= htmlspecialchars(strtolower(requestString($_POST, 'email')), ENT_QUOTES, 'UTF-8') ?>"> <!-- Explicação DevIN: Declara campo de entrada. Contém dado dinâmico processado pelo PHP. -->
                     </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
 
                     <div class="input-group mobile-order-4"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
@@ -380,7 +380,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
 
 <div id="status-alert-container"></div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
 
-<script src="../js/cadastro.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
+<script src="../js/cadastro.js?v=<?= filemtime(__DIR__ . '/../js/cadastro.js') ?>"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
 <script src="../js/site-navigation.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
 <script src="../js/dashboard-i18n.js?v=<?= filemtime(__DIR__ . '/../js/dashboard-i18n.js') ?>"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
 <script src="../js/lenis-global.js?v=<?= filemtime(__DIR__ . '/../js/lenis-global.js') ?>"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->

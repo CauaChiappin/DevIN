@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
         // Rejeita envio forjado e limita tentativas por endereço de rede e identidade informada.
         requireValidCsrf(false); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 
-        $emailDigitado = requestString($_POST, 'email'); // Explicação DevIN: Atribui um valor à variável PHP $emailDigitado.
+        $emailDigitado = strtolower(requestString($_POST, 'email')); // Explicação DevIN: Atribui um valor à variável PHP $emailDigitado.
         $senhaDigitada = requestString($_POST, 'senha'); // Explicação DevIN: Atribui um valor à variável PHP $senhaDigitada.
 
         $ipKey = 'login:ip:' . RateLimiter::clientIp(); // Explicação DevIN: Atribui um valor à variável PHP $ipKey.
@@ -131,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
 
                 <div class="grupo-campo"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
                     <label for="email">E-mail:</label> <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
-                    <input type="email" id="email" name="email" placeholder="Seu e-mail..." value="<?= htmlspecialchars($emailDigitado, ENT_QUOTES, 'UTF-8') ?>" required autocomplete="email"> <!-- Explicação DevIN: Declara campo de entrada. Contém dado dinâmico processado pelo PHP. -->
+                    <input type="email" id="email" name="email" placeholder="Seu e-mail..." value="<?= htmlspecialchars($emailDigitado, ENT_QUOTES, 'UTF-8') ?>" required autocomplete="email" autocapitalize="off" spellcheck="false"> <!-- Explicação DevIN: Declara campo de entrada. Contém dado dinâmico processado pelo PHP. -->
                 </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
 
                 <div class="grupo-campo campo-senha input-container"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
                 Ao continuar, você reconhece a <a href="politica_privacidade.php">Política de Privacidade</a> do DevIN. <!-- Explicação DevIN: Declara link de navegação. -->
             </p> <!-- Explicação DevIN: Fecha elemento p do documento. -->
         </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-        <script src="../js/login.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
+        <script src="../js/login.js?v=<?= filemtime(__DIR__ . '/../js/login.js') ?>"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
         <script src="../js/site-navigation.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
     </main> <!-- Explicação DevIN: Fecha elemento main do documento. -->
 
