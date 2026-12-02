@@ -75,6 +75,25 @@
         updateClosureFields(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+    document.querySelectorAll('[data-job-salary], [data-job-approved-limit]').forEach((input) => {
+        input.addEventListener('focus', () => {
+            if (Number(input.value) === 0) input.select();
+        });
+        input.addEventListener('blur', () => {
+            if (input.value === '') input.value = '0';
+            if (input.dataset.jobSalary !== undefined && input.value !== '') {
+                const salary = Number(input.value);
+                if (Number.isFinite(salary)) input.value = salary.toFixed(2);
+            }
+        });
+    });
+
+    document.querySelectorAll('[data-job-approved-limit]').forEach((input) => {
+        input.addEventListener('input', () => {
+            input.value = input.value.replace(/[^\d]/g, '');
+        });
+    });
+
     const messagesLink = document.querySelector('[data-messages-api]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     const unreadBadge = messagesLink?.querySelector('[data-message-unread-badge]'); // Explicação DevIN: Declara variável JavaScript unreadBadge para reutilizar valor ou resultado.
     const refreshMessageCount = async () => { // Explicação DevIN: Declara variável JavaScript refreshMessageCount para reutilizar valor ou resultado.
@@ -87,9 +106,10 @@
             throw new Error(translate(data.mensagem || 'Não foi possível atualizar as mensagens não lidas.')); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        unreadBadge.hidden = data.nao_lidas === 0; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        unreadBadge.textContent = String(data.nao_lidas); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        unreadBadge.setAttribute('aria-label', translate(`${data.nao_lidas} mensagens não lidas`)); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+        const unreadCount = Math.max(0, Number.parseInt(String(data.nao_lidas), 10) || 0);
+        unreadBadge.hidden = unreadCount === 0;
+        unreadBadge.textContent = String(unreadCount);
+        unreadBadge.setAttribute('aria-label', translate(`${unreadCount} mensagens não lidas`));
     }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     if (messagesLink) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         refreshMessageCount().catch((error) => console.error(error)); // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.

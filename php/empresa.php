@@ -790,10 +790,10 @@ foreach ($candidatos as $candidato) { // Explicação DevIN: Inicia repetição 
                             <textarea name="descricao" maxlength="1000" placeholder="Descreva as atividades e requisitos da vaga." required></textarea> <!-- Explicação DevIN: Declara campo de texto multilinha. -->
                         </label> <!-- Explicação DevIN: Fecha elemento label do documento. -->
                                         <label>Salário mensal (R$) <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
-                                            <input name="salario_mensal" type="text" inputmode="decimal" maxlength="13" placeholder="0,00" required> <!-- Explicação DevIN: Declara campo de entrada. -->
+                                            <input name="salario_mensal" type="number" min="0" max="99999999.99" step="0.01" value="0.00" required data-job-salary> <!-- Explicação DevIN: Campo numérico com casas decimais. -->
                                         </label> <!-- Explicação DevIN: Fecha elemento label do documento. -->
                                         <label>Limite de vagas <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
-                                            <input name="limite_aprovados" type="number" min="0" max="2147483647" step="1" value="0" required data-job-approved-limit> <!-- Explicação DevIN: Declara campo de entrada. -->
+                                            <input name="limite_aprovados" type="number" min="0" max="2147483647" step="1" value="0" required data-job-approved-limit> <!-- Explicação DevIN: Campo inteiro com limite sem limites. -->
                                         </label> <!-- Explicação DevIN: Fecha elemento label do documento. -->
                                                         <label>Encerrar a vaga quando <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
                                                             <select name="criterio_encerramento" data-job-closure-mode> <!-- Explicação DevIN: Declara seleção de opções. -->
@@ -846,7 +846,7 @@ foreach ($candidatos as $candidato) { // Explicação DevIN: Inicia repetição 
                                         <textarea name="descricao" maxlength="1000" required><?= h($post['descricao']) ?></textarea> <!-- Explicação DevIN: Declara campo de texto multilinha. Contém dado dinâmico processado pelo PHP. -->
                                     </label> <!-- Explicação DevIN: Fecha elemento label do documento. -->
                                     <label>Salário mensal (R$) <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
-                                        <input name="salario_mensal" type="text" inputmode="decimal" maxlength="13" value="<?= h(number_format((float) $post['salario_mensal'], 2, ',', '.')) ?>" required> <!-- Explicação DevIN: Declara campo de entrada. Contém dado dinâmico processado pelo PHP. -->
+                                        <input name="salario_mensal" type="number" min="0" max="99999999.99" step="0.01" value="<?= h(number_format((float) $post['salario_mensal'], 2, '.', '')) ?>" required data-job-salary> <!-- Explicação DevIN: Campo numérico editável com botões do navegador. -->
                                     </label> <!-- Explicação DevIN: Fecha elemento label do documento. -->
                                     <label>Limite de vagas <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
                                         <input name="limite_aprovados" type="number" min="0" max="2147483647" step="1" value="<?= (int) $post['limite_aprovados'] > 0 ? max((int) $post['candidaturas_aprovadas'], (int) $post['limite_aprovados']) : 0 ?>" required data-job-approved-limit> <!-- Explicação DevIN: Declara campo de entrada. Contém dado dinâmico processado pelo PHP. -->

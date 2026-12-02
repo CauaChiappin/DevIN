@@ -165,7 +165,7 @@
             const previousContacts = contacts; // Explicação DevIN: Declara variável JavaScript previousContacts para reutilizar valor ou resultado.
             const previousUnreadTotal = unreadTotal; // Explicação DevIN: Declara variável JavaScript previousUnreadTotal para reutilizar valor ou resultado.
             contacts = data.contatos; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            unreadTotal = data.nao_lidas; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            unreadTotal = Math.max(0, Number.parseInt(String(data.nao_lidas), 10) || 0); // Explicação DevIN: Normaliza a contagem antes de renderizar.
 
             if (unreadTotalElement) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 unreadTotalElement.hidden = unreadTotal === 0; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.

@@ -207,6 +207,10 @@ function resumirConversasChat(array $mensagens, array $ator, array $conversas = 
             continue; // Explicação DevIN: Controla a continuação ou saída de laço/seleção.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+        if (!empty($mensagem['apagada_para_todos']) || trim((string) ($mensagem['mensagem'] ?? '')) === '') { // Mensagens apagadas não devem gerar notificações.
+            continue;
+        }
+
         $remetenteEhAtor = $mensagem['remetente_tipo'] === $ator['tipo'] // Explicação DevIN: Atribui um valor à variável PHP $remetenteEhAtor.
             && (int) $mensagem['remetente_id'] === $ator['id']; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
         $destinatarioEhAtor = $mensagem['destinatario_tipo'] === $ator['tipo'] // Explicação DevIN: Atribui um valor à variável PHP $destinatarioEhAtor.
