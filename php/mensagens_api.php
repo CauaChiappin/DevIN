@@ -224,7 +224,7 @@ function resumirConversasChat(array $mensagens, array $ator, array $conversas = 
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
         $contatos[$chave]['ultima_mensagem_id'] = max($contatos[$chave]['ultima_mensagem_id'], $idMensagem); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        if ($destinatarioEhAtor && $mensagem['lida_em'] === null) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        if ($destinatarioEhAtor && ($mensagem['lida_em'] ?? null) === null) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             $contatos[$chave]['nao_lidas']++; // Explicação DevIN: Continua expressão ou bloco pertencente a função resumirConversasChat.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -524,7 +524,6 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                     foreach ($armazenadas as &$mensagem) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
                         if ( // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                             !isset($mensagem['remetente_tipo'], $mensagem['remetente_id'], $mensagem['destinatario_tipo'], $mensagem['destinatario_id']) // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-                            || !array_key_exists('lida_em', $mensagem) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                         ) { // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
                             continue; // Explicação DevIN: Controla a continuação ou saída de laço/seleção.
                         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -534,7 +533,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                             && (int) $mensagem['remetente_id'] === $id // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                             && $mensagem['destinatario_tipo'] === $ator['tipo'] // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                             && (int) $mensagem['destinatario_id'] === $ator['id'] // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-                            && $mensagem['lida_em'] === null // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+                            && ($mensagem['lida_em'] ?? null) === null // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                         ) { // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
                             $mensagem['lida_em'] = date(DATE_ATOM); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
