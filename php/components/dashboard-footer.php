@@ -15,23 +15,23 @@
 
         <nav class="dashboard-footer__column" aria-label="Conheça o DevIN"> <!-- Explicação DevIN: Declara navegação. Inclui atributos de acessibilidade. -->
             <h3>Conheça o DevIN</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
-            <a href="../html/index.html#inicio">Início</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            <a href="../html/index.html#conheca">Sobre o DevIN</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            <a href="cadastro_pessoa.php">Cadastrar-se</a> <!-- Explicação DevIN: Declara link de navegação. -->
+            <a href="index.php#inicio">Início</a> <!-- Explicação DevIN: Declara link de navegação. -->
+            <a href="index.php#conheca">Sobre o DevIN</a> <!-- Explicação DevIN: Declara link de navegação. -->
+            <a href="<?= h($tipo . '.php?pagina=inicio') ?>">Meu painel</a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. -->
         </nav> <!-- Explicação DevIN: Fecha elemento nav do documento. -->
 
         <nav class="dashboard-footer__column" aria-label="Etapas"> <!-- Explicação DevIN: Declara navegação. Inclui atributos de acessibilidade. -->
             <h3>Etapas</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
-            <a href="../html/index.html#etapas">Como funciona</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            <a href="../html/index.html#etapas">Currículo ideal</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            <a href="login.php">Entrar</a> <!-- Explicação DevIN: Declara link de navegação. -->
+            <a href="index.php#etapas">Como funciona</a> <!-- Explicação DevIN: Declara link de navegação. -->
+            <a href="index.php#etapas">Currículo ideal</a> <!-- Explicação DevIN: Declara link de navegação. -->
+            <a href="<?= h($tipo . '.php?pagina=inicio') ?>">Voltar ao painel</a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. -->
         </nav> <!-- Explicação DevIN: Fecha elemento nav do documento. -->
 
         <div class="dashboard-footer__column"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
             <h3>Contato</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
             <a href="mailto:devinalcina@gmail.com">devinalcina@gmail.com</a> <!-- Explicação DevIN: Declara link de navegação. -->
             <a href="tel:+5511965512472">(11) 96551-2472</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            <a href="../html/index.html#contato">Central de ajuda</a> <!-- Explicação DevIN: Declara link de navegação. -->
+            <a href="<?= h($tipo . '.php?pagina=suporte') ?>">Central de ajuda</a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. -->
         </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
 
         <hr class="dashboard-footer__divider"> <!-- Explicação DevIN: Declara elemento de marcação. -->

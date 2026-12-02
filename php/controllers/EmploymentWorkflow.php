@@ -9,6 +9,53 @@ declare(strict_types=1); // Explicação DevIN: Habilita a verificação estrita
  */
 final class EmploymentWorkflow // Explicação DevIN: Declara o tipo EmploymentWorkflow e inicia sua estrutura.
 { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    // Estado efetivo compartilhado entre os dois painéis, sem alterar o histórico.
+    public static function state(string $status, ?array $confirmation = null, bool $withdrawn = false): string // Explicação DevIN: Declara função/método state, com seus parâmetros e comportamento.
+    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if ($withdrawn) return 'retirado'; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        if (!empty($confirmation['candidate_confirmed_at']) && !empty($confirmation['employer_confirmed_at'])) return 'contratado'; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        if (!empty($confirmation['employer_confirmed_at'])) return 'aguardando_confirmacao'; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        return $status; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    public static function stateLabel(string $state): string // Explicação DevIN: Declara função/método stateLabel, com seus parâmetros e comportamento.
+    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return [ // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+            'pendente' => 'Pendente', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'aprovado' => 'Aprovado', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'recusado' => 'Recusado', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'retirado' => 'Candidatura retirada após contratação', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'aguardando_confirmacao' => 'Aguardando confirmação da pessoa', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'contratado' => 'Contratação confirmada', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+        ][$state] ?? ucfirst($state); // Explicação DevIN: Continua expressão ou bloco pertencente a função stateLabel.
+    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    public static function stateClass(string $state): string // Explicação DevIN: Declara função/método stateClass, com seus parâmetros e comportamento.
+    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if (in_array($state, ['aprovado', 'contratado'], true)) return 'aprovado'; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        if (in_array($state, ['recusado', 'retirado'], true)) return 'reprovado'; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        return 'analise'; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    // A candidatura deve estar bloqueada na transação que altera seu estado.
+    public static function assertNotWithdrawn(mysqli $db, int $applicationId): void // Explicação DevIN: Declara função/método assertNotWithdrawn, com seus parâmetros e comportamento.
+    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $stmt = $db->prepare('SELECT application_id FROM devin_application_withdrawals WHERE application_id=? FOR UPDATE'); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
+        $stmt->bind_param('i', $applicationId); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
+        $stmt->execute(); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
+        $withdrawn = $stmt->get_result()->num_rows > 0; // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
+        $stmt->close(); // Explicação DevIN: Continua expressão ou bloco pertencente a função assertNotWithdrawn.
+        if ($withdrawn) throw new DomainException('Esta candidatura já foi retirada.'); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    public static function assertPending(mysqli $db, int $applicationId, string $status): void // Explicação DevIN: Declara função/método assertPending, com seus parâmetros e comportamento.
+    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        self::assertNotWithdrawn($db, $applicationId); // Explicação DevIN: Continua expressão ou bloco pertencente a função assertPending.
+        if ($status !== 'pendente') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            throw new DomainException('Somente candidaturas pendentes podem ser aprovadas ou recusadas.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
+        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
     public static function ensureInstalled(mysqli $db): void // Explicação DevIN: Declara função/método ensureInstalled, com seus parâmetros e comportamento.
     { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         // Falhar de forma clara se as migrações ainda não foram instaladas.
@@ -40,14 +87,7 @@ final class EmploymentWorkflow // Explicação DevIN: Declara o tipo EmploymentW
                 throw new DomainException('Só é possível confirmar contratações de candidaturas aprovadas da sua empresa.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-            // Evita dar como contratada uma pessoa que retirou a candidatura.
-            $stmt = $db->prepare('SELECT application_id FROM devin_application_withdrawals
-                WHERE application_id=? LIMIT 1'); // Explicação DevIN: Continua expressão ou bloco pertencente a função employerConfirm.
-            $stmt->bind_param('i', $applicationId); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-            $stmt->execute(); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-            $withdrawn = $stmt->get_result()->num_rows > 0; // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
-            $stmt->close(); // Explicação DevIN: Continua expressão ou bloco pertencente a função employerConfirm.
-            if ($withdrawn) throw new DomainException('Esta candidatura já foi retirada.'); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            self::assertNotWithdrawn($db, $applicationId); // Explicação DevIN: Continua expressão ou bloco pertencente a função employerConfirm.
 
             // Repetição do POST é idempotente; confirmação existente não é perdida.
             $stmt = $db->prepare('INSERT INTO devin_employment_confirmations
@@ -82,6 +122,8 @@ final class EmploymentWorkflow // Explicação DevIN: Declara o tipo EmploymentW
             if (!$row || $row['status'] !== 'aprovado') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 throw new DomainException('Somente candidaturas aprovadas podem confirmar contratação.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+            self::assertNotWithdrawn($db, $applicationId); // Explicação DevIN: Continua expressão ou bloco pertencente a função candidateConfirm.
 
             // A primeira confirmação da empresa é obrigatória.
             $stmt = $db->prepare('SELECT employer_confirmed_at, candidate_confirmed_at

@@ -954,8 +954,8 @@
         card.append(heading,value); // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
         list.append(card); // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
       } // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
-      for (const [page,label] of [['inicio','Visão geral'],['candidatos','Candidatos'], // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
-        ['posts','Vagas'],['reports','Denúncias'],['suporte','Suporte'],['estatisticas','Estatísticas']]) { // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
+      for (const [page,label] of [['inicio','Estatísticas e visão geral'],['candidatos','Candidatos'], // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
+        ['posts','Vagas'],['reports','Denúncias'],['suporte','Suporte']]) { // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
         const link = document.createElement('a'); // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
         link.href = 'adm.php?pagina=' + encodeURIComponent(page); // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
         link.textContent = 'Abrir ' + label; // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.

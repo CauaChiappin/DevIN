@@ -14,6 +14,7 @@ declare(strict_types=1); // Explicação DevIN: Habilita a verificação estrita
 require_once __DIR__ . '/middlewares/auth.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/ProfileController.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/JobReports.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
+require_once __DIR__ . '/controllers/JobSchema.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/ProfileReports.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/helpers.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/Security/AdminGate.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
@@ -241,8 +242,10 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
 
         // Consulta as vagas apenas na aba responsável por moderá-las.
         if ($pagina === 'posts') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            ensureJobCompensationSchema($conn); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             $resultVagas = $conn->query("
-                SELECT v.id_vaga AS id, v.titulo, COALESCE(v.descricao, '') AS descricao, e.nome AS empresa
+                SELECT v.id_vaga AS id, v.titulo, COALESCE(v.descricao, '') AS descricao, e.nome AS empresa,
+                       v.salario_mensal, v.limite_aprovados, v.tempo_vaga, v.data_encerramento, v.encerrada_em
                 FROM vagas v
                 INNER JOIN empresa e ON e.id_empresa = v.id_empresa
                 ORDER BY v.id_vaga DESC
@@ -355,8 +358,8 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 <details class="perfil-dropdown"> <!-- Explicação DevIN: Declara elemento de marcação. -->
                     <summary class="perfil-link"><?= profileAvatar($perfilAtual, 'avatar-mini') ?><span class="menu-text">Perfil</span></summary> <!-- Explicação DevIN: Declara elemento de marcação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                     <div class="perfil-menu"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <button type="button" data-open-profile aria-label="Meu perfil"><?= profileAvatar($perfilAtual, 'avatar-foto') ?><span class="menu-text">Meu perfil</span></button> <!-- Explicação DevIN: Declara botão de ação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
-                        <button type="button" data-open-settings aria-label="Configurações"><?= dashboardIcon('settings') ?><span class="menu-text">Configurações</span></button> <!-- Explicação DevIN: Declara botão de ação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
+                        <button type="button" data-open-profile aria-label="Meu perfil"><?= profileAvatar($perfilAtual, 'avatar-foto') ?><span class="menu-text">Meu perfil</span></button> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
+                        <button type="button" data-open-settings aria-label="Configurações"><?= dashboardIcon('settings') ?><span class="menu-text">Configurações</span></button> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                         <a href="JarvisT.php"><?= dashboardIcon('settings') ?><span class="menu-text">Configurar Token 2</span></a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                     </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
                 </details> <!-- Explicação DevIN: Fecha elemento details do documento. -->
@@ -430,7 +433,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 <?php if (!$usuariosAdmin): ?><p class="empty-state">Nenhum candidato cadastrado.</p><?php endif; ?>
                 <?php foreach ($usuariosAdmin as $usuario): ?>
                     <?php $detalhesCandidato = dashboardCandidateDetails($usuario); ?>
-                    <article class="item-card" data-detail="<?= h($detalhesCandidato['summary']) ?>" data-detail-name="<?= h($detalhesCandidato['name']) ?>" data-detail-summary="<?= h($detalhesCandidato['summary']) ?>" data-detail-role="Candidato DevIN" data-detail-tags="<?= h($detalhesCandidato['tags']) ?>" data-detail-experience="<?= h($detalhesCandidato['experience']) ?>" data-detail-action-label="Excluir registro"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
+                    <article class="item-card" data-detail="<?= h($detalhesCandidato['summary']) ?>" data-detail-name="<?= h($detalhesCandidato['name']) ?>" data-detail-summary="<?= h($detalhesCandidato['summary']) ?>" data-detail-role="Candidato DevIN" data-detail-tags="<?= h($detalhesCandidato['tags']) ?>" data-filter-tags="<?= h('Candidato|' . ($usuario['grau_de_escolaridade'] ?: 'Formação não informada')) ?>" data-detail-experience="<?= h($detalhesCandidato['experience']) ?>" data-detail-action-label="Excluir registro"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
                         <span class="card-avatar"><?= dashboardIcon('user') ?></span> <!-- Explicação DevIN: Declara trecho em linha. Contém dado dinâmico processado pelo PHP. -->
                         <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
                             <h2><?= h($usuario['nome']) ?></h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. Contém dado dinâmico processado pelo PHP. -->
@@ -448,12 +451,18 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
             <?php elseif ($pagina === 'posts'): ?>
                 <?php if (!$vagasAdmin): ?><p class="empty-state">Nenhuma vaga publicada.</p><?php endif; ?>
                 <?php foreach ($vagasAdmin as $vaga): ?>
-                    <article class="item-card" data-detail="<?= h($vaga['descricao'] ?: 'Sem descrição informada.') ?>" data-job-title="<?= h($vaga['titulo']) ?>" data-detail-role="<?= h('Vaga publicada por ' . $vaga['empresa']) ?>" data-detail-tags="Vaga|<?= h($vaga['empresa']) ?>" data-detail-experience="Publicação::Registro da vaga na plataforma" data-detail-action-label="Excluir vaga"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
+                    <?php // Explicação DevIN: Abre código PHP interpretado no servidor.
+                    $salarioExibido = (float)$vaga['salario_mensal'] > 0 ? 'R$ ' . number_format((float)$vaga['salario_mensal'], 2, ',', '.') : 'A combinar'; // Explicação DevIN: Atribui um valor à variável PHP $salarioExibido.
+                    $limiteExibido = (int)$vaga['limite_aprovados'] > 0 ? (string)$vaga['limite_aprovados'] : 'Sem limite'; // Explicação DevIN: Atribui um valor à variável PHP $limiteExibido.
+                    $encerramentoExibido = !empty($vaga['data_encerramento']) ? date('d/m/Y H:i', strtotime($vaga['data_encerramento'])) : 'Sem prazo'; // Explicação DevIN: Atribui um valor à variável PHP $encerramentoExibido.
+                    $vagaStatus = !empty($vaga['encerrada_em']) ? 'Encerrada' : 'Publicada'; // Explicação DevIN: Atribui um valor à variável PHP $vagaStatus.
+                    ?>
+                    <article class="item-card" data-detail="<?= h($vaga['descricao'] ?: 'Sem descrição informada.') ?>" data-job-title="<?= h($vaga['titulo']) ?>" data-detail-role="<?= h('Vaga publicada por ' . $vaga['empresa']) ?>" data-detail-tags="Vaga|<?= h($vaga['empresa'] . '|' . $vagaStatus) ?>" data-detail-meta="<?= h($vagaStatus) ?>" data-detail-experience="<?= h('Publicação::' . date('d/m/Y', strtotime($vaga['tempo_vaga'])) . '|Salário mensal::' . $salarioExibido . '|Limite de vagas::' . $limiteExibido . '|Encerramento::' . $encerramentoExibido) ?>" data-detail-action-label="Excluir vaga"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
                         <span class="card-avatar"><?= dashboardIcon('briefcase') ?></span> <!-- Explicação DevIN: Declara trecho em linha. Contém dado dinâmico processado pelo PHP. -->
                         <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
                             <h2><?= h($vaga['titulo']) ?></h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. Contém dado dinâmico processado pelo PHP. -->
                             <p><?= h($vaga['empresa']) ?> · <?= h($vaga['descricao'] ?: 'Sem descrição informada.') ?></p> <!-- Explicação DevIN: Declara parágrafo. Contém dado dinâmico processado pelo PHP. -->
-                            <?= dashboardCardTags('Vaga|' . $vaga['empresa']) ?>
+                            <?= dashboardCardTags('Vaga|' . $vaga['empresa'] . '|' . $vagaStatus) ?>
                         </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
                         <form method="post" onsubmit="return confirm('Excluir esta vaga?');"> <!-- Explicação DevIN: Declara formulário de entrada de dados. Vincula um evento da interface. -->
                             <input type="hidden" name="action" value="admin_delete_vaga"> <!-- Explicação DevIN: Declara campo de entrada. -->
@@ -744,7 +753,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
         <script src="../js/support-ui.js?v=<?= filemtime(__DIR__ . '/../js/support-ui.js') ?>" defer></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
     <?php endif; ?>
  <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
-    <script src="../js/site-navigation.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
+    <script src="../js/site-navigation.js?v=<?= filemtime(__DIR__ . '/../js/site-navigation.js') ?>"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
     <!-- Badge de atendimento visível em todas as telas do administrador. -->
     <script src="../js/support-badge.js?v=<?= filemtime(__DIR__ . '/../js/support-badge.js') ?>" defer></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
     <script src="../js/dashboard-menu.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->

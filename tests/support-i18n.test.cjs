@@ -16,6 +16,7 @@ function translator(lang) { // Explicação DevIN: Declara função/método tran
     const document = { // Explicação DevIN: Declara variável JavaScript document para reutilizar valor ou resultado.
         documentElement: {lang}, // Explicação DevIN: Continua expressão ou bloco pertencente a função translator.
         title: 'DevIN', // Explicação DevIN: Continua expressão ou bloco pertencente a função translator.
+        querySelectorAll: () => [], // Explicação DevIN: Continua expressão ou bloco pertencente a função translator.
         body, // Explicação DevIN: Continua expressão ou bloco pertencente a função translator.
         createTreeWalker: () => ({nextNode: () => null}) // Explicação DevIN: Continua expressão ou bloco pertencente a função translator.
     }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
