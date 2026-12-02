@@ -1706,6 +1706,8 @@
         ["Descrição enviada", "Submitted description", "Descripción enviada"], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["Histórico do atendimento", "Support history", "Historial de atención"], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["Ainda não há respostas da equipe.", "No replies from the team yet.", "Todavía no hay respuestas del equipo."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
+        ["Registre uma resposta antes de encerrar o chamado.", "Record a reply before closing the request.", "Registra una respuesta antes de cerrar la solicitud."],
+        ["Chamado já fechado, inexistente ou sem resposta registrada.", "Request already closed, nonexistent, or without a recorded reply.", "Solicitud ya cerrada, inexistente o sin respuesta registrada."],
         ["Tentar entrega novamente", "Retry delivery", "Reintentar envío"], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["O anexo ultrapassa 20 MB. Escolha um arquivo menor.", "The attachment exceeds 20 MB. Choose a smaller file.", "El archivo adjunto supera los 20 MB. Elige uno más pequeño."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["O anexo ultrapassa 20 MB.", "The attachment exceeds 20 MB.", "El archivo adjunto supera los 20 MB."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
