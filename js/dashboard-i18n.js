@@ -71,6 +71,9 @@
             'Enviando...': 'Enviando...', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificação da plataforma': 'Notificação da plataforma', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificações da plataforma não aceitam respostas.': 'Notificações da plataforma não aceitam respostas.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Conta excluída': 'Conta excluída',
+            'Esta conta foi excluída.': 'Esta conta foi excluída.',
+            'Esta conta foi excluída. O histórico continua disponível, mas não é possível enviar novas mensagens ou denunciar este perfil.': 'Esta conta foi excluída. O histórico continua disponível, mas não é possível enviar novas mensagens ou denunciar este perfil.',
             'A equipe DevIN analisará a denúncia. A empresa responsável e você receberão o resultado na aba de conversas.': 'A equipe DevIN analisará a denúncia. A empresa responsável e você receberão o resultado na aba de conversas.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Selecione um motivo': 'Selecione um motivo', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Fraude ou golpe': 'Fraude ou golpe', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -223,6 +226,9 @@
             'Enviando...': 'Submitting...', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificação da plataforma': 'Platform notification', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificações da plataforma não aceitam respostas.': 'Platform notifications cannot be replied to.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Conta excluída': 'Deleted account',
+            'Esta conta foi excluída.': 'This account has been deleted.',
+            'Esta conta foi excluída. O histórico continua disponível, mas não é possível enviar novas mensagens ou denunciar este perfil.': 'This account has been deleted. The message history is still available, but you cannot send new messages or report this profile.',
             'A equipe DevIN analisará a denúncia. A empresa responsável e você receberão o resultado na aba de conversas.': 'The DevIN team will review this report. You and the responsible company will receive the result in Messages.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Selecione um motivo': 'Select a reason', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Fraude ou golpe': 'Fraud or scam', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -498,6 +504,9 @@
             'Enviando...': 'Enviando...', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificação da plataforma': 'Notificación de la plataforma', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificações da plataforma não aceitam respostas.': 'No se puede responder a las notificaciones de la plataforma.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Conta excluída': 'Cuenta eliminada',
+            'Esta conta foi excluída.': 'Esta cuenta ha sido eliminada.',
+            'Esta conta foi excluída. O histórico continua disponível, mas não é possível enviar novas mensagens ou denunciar este perfil.': 'Esta cuenta ha sido eliminada. El historial sigue disponible, pero no puedes enviar mensajes nuevos ni denunciar este perfil.',
             'A equipe DevIN analisará a denúncia. A empresa responsável e você receberão o resultado na aba de conversas.': 'El equipo de DevIN revisará la denuncia. Tú y la empresa recibirán el resultado en Mensajes.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Selecione um motivo': 'Selecciona un motivo', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Fraude ou golpe': 'Fraude o estafa', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.

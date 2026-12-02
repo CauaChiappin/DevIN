@@ -892,6 +892,20 @@
     line-height: 1.5; /* Explicação DevIN: Define altura de linha por meio da propriedade CSS line-height. */
 } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
 
+.chat-profile-dialog__deleted {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #fff4e5;
+    color: #744b00;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.chat-profile-dialog__deleted[hidden] {
+    display: none;
+}
+
 .chat-profile-dialog__report-button, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .chat-profile-report-form__actions button { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
     min-height: 40px; /* Explicação DevIN: Define altura mínima por meio da propriedade CSS min-height. */

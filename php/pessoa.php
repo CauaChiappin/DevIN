@@ -576,6 +576,7 @@ $hasResumePreview = $hasResumeText || !empty($resumeDocument['arquivo_nome']); /
                             </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
                         </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
                         <p class="chat-profile-dialog__privacy">Este perfil simplificado mostra apenas o nome e o tipo de conta.</p> <!-- Explicação DevIN: Declara parágrafo. -->
+                        <p class="chat-profile-dialog__deleted" data-chat-profile-deleted hidden role="status" aria-live="polite"></p>
                         <button class="chat-profile-dialog__report-button" type="button" data-chat-profile-report-open>Denunciar perfil</button> <!-- Explicação DevIN: Declara botão de ação. -->
                         <div class="dashboard-feedback-toast chat-profile-feedback" data-feedback-toast hidden role="status" aria-live="polite"> <!-- Explicação DevIN: Declara agrupamento de elementos. Inclui atributos de acessibilidade. -->
                             <p class="dashboard-toast__msg" data-chat-profile-status data-feedback-message></p> <!-- Explicação DevIN: Declara parágrafo. -->
