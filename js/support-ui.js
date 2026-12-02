@@ -310,7 +310,13 @@
                 messageForm.hidden = ticket.status === 'fechado'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 messageForm.dataset.ticketId = String(id); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 const close = messageForm.querySelector('[data-support-close]'); // Explicação DevIN: Declara variável JavaScript close para reutilizar valor ou resultado.
-                if (close) close.disabled = ticket.status === 'fechado'; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                if (close) {
+                    close.disabled = ticket.status === 'fechado' || replies.length === 0;
+                    close.title = replies.length === 0 ? t('Registre uma resposta antes de encerrar o chamado.') : '';
+                }
+                if (!replies.length && ticket.status !== 'fechado') {
+                    detail.append(node('p', t('Registre uma resposta antes de encerrar o chamado.'), 'support-hint'));
+                } // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         } catch (error) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
             detail.replaceChildren(node('p', error.message, 'support-error')); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.

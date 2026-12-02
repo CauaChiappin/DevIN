@@ -699,7 +699,8 @@
     const filterButton = document.querySelector('[data-toggle-filters]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     const filterMenu = document.querySelector('[data-filter-menu]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     const resetFiltersButton = document.querySelector('[data-reset-filters]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-    const resultLive = document.querySelector('[data-visible-results]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+    const resultLive = document.querySelector('[data-visible-results]');
+    const totalCount = resultLive?.parentElement?.querySelector('.result-count'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     const filterSelect = document.querySelector('[data-card-filter]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     const candidateListSearch = searchInput?.hasAttribute('data-candidate-list-search') === true; // Explicação DevIN: Declara variável JavaScript candidateListSearch para reutilizar valor ou resultado.
     const globalEducationFilter = document.querySelector('[data-candidate-global-education]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
@@ -784,7 +785,8 @@
         if (resultLive) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             const lang = document.documentElement.lang; // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
             const word = lang === 'en' ? (visibleCardCount === 1 ? 'result' : 'results') : (visibleCardCount === 1 ? 'resultado' : 'resultados'); // Explicação DevIN: Declara variável JavaScript word para reutilizar valor ou resultado.
-            resultLive.textContent = anyFilterActive ? visibleCardCount + ' ' + word : ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            resultLive.textContent = anyFilterActive ? visibleCardCount + ' ' + word : '';
+            if (totalCount) totalCount.style.display = anyFilterActive ? 'none' : ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         if (searchEmptyState) searchEmptyState.hidden = !hasActiveSearch || hasVisibleCards; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         candidatePanels.forEach((panel) => { // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.

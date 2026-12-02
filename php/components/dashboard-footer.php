@@ -30,7 +30,7 @@
         <div class="dashboard-footer__column"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
             <h3>Contato</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
             <a href="mailto:devinalcina@gmail.com">devinalcina@gmail.com</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            <a href="tel:+5511912345678">(11) 91234-5678</a> <!-- Explicação DevIN: Declara link de navegação. -->
+            <a href="tel:+5511965512472">(11) 96551-2472</a> <!-- Explicação DevIN: Declara link de navegação. -->
             <a href="../html/index.html#contato">Central de ajuda</a> <!-- Explicação DevIN: Declara link de navegação. -->
         </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
 

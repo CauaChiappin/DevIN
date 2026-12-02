@@ -167,10 +167,14 @@ final class SupportRepresentative // Explicação DevIN: Declara o tipo SupportR
                 throw new DomainException('Chamado já encerrado ou inexistente.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
             self::verifyOwnerOrClaim($db, $ticket, $adminId); // Explicação DevIN: Continua expressão ou bloco pertencente a função close.
-            $stmt = $db->prepare('UPDATE support_tickets SET status="fechado" WHERE id=?'); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
+            $stmt = $db->prepare('UPDATE support_tickets SET status="fechado", updated_at=NOW()
+                WHERE id=? AND status<>"fechado" AND EXISTS
+                (SELECT 1 FROM support_replies WHERE ticket_id=support_tickets.id)'); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
             $stmt->bind_param('i', $ticketId); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-            $stmt->execute(); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-            $stmt->close(); // Explicação DevIN: Continua expressão ou bloco pertencente a função close.
+            $stmt->execute(); // Executa encerramento somente se houver resposta registrada.
+            $changed = $stmt->affected_rows;
+            $stmt->close();
+            if ($changed !== 1) throw new DomainException('Registre uma resposta antes de encerrar o chamado.');
             $db->commit(); // Explicação DevIN: Continua expressão ou bloco pertencente a função close.
         } catch (Throwable $exception) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
             $db->rollback(); // Explicação DevIN: Continua expressão ou bloco pertencente a função close.

@@ -467,11 +467,11 @@ $hasResumePreview = $hasResumeText || !empty($resumeDocument['arquivo_nome']); /
                         <span class="menu-text">Perfil</span> <!-- Explicação DevIN: Declara trecho em linha. -->
                     </summary> <!-- Explicação DevIN: Fecha elemento summary do documento. -->
                     <div class="perfil-menu"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <button type="button" data-open-profile> <!-- Explicação DevIN: Declara botão de ação. -->
+                        <button type="button" data-open-profile aria-label="Meu perfil"> <!-- Explicação DevIN: Declara botão de ação. -->
                             <?= profileAvatar($perfilAtual, 'avatar-foto') ?>
                             <span class="menu-text">Meu perfil</span> <!-- Explicação DevIN: Declara trecho em linha. -->
                         </button> <!-- Explicação DevIN: Fecha elemento button do documento. -->
-                        <button type="button" data-open-settings> <!-- Explicação DevIN: Declara botão de ação. -->
+                        <button type="button" data-open-settings aria-label="Configurações"> <!-- Explicação DevIN: Declara botão de ação. -->
                             <?= dashboardIcon('settings') ?>
                             <span class="menu-text">Configurações</span> <!-- Explicação DevIN: Declara trecho em linha. -->
                         </button> <!-- Explicação DevIN: Fecha elemento button do documento. -->
