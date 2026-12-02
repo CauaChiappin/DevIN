@@ -41,3 +41,25 @@
   .empresa-dashboard .company-talent-card__open { flex-wrap: wrap; } /* Detalhe DevIN: Evita sobreposição em telas estreitas. */
   .company-talent-dialog__identity .company-talent-avatar { flex-basis: 66px; width: 66px; height: 66px; } /* Detalhe DevIN: Ajusta a imagem no modal móvel. */
 } /* Detalhe DevIN: Finaliza o ajuste responsivo. */
+
+/* Denúncia secundária: visível, sem competir com o botão Conversar. */
+.company-talent-dialog .company-talent-dialog__actions a[data-talent-report] {
+  flex: 0 1 auto;
+  padding: 0 16px;
+  border: 1px solid #a8bdce;
+  border-radius: 999px;
+  background: #fff;
+  color: #405b70;
+  font-size: 13px;
+  font-weight: 600;
+}
+.company-talent-dialog .company-talent-dialog__actions a[data-talent-report]:hover,
+.company-talent-dialog .company-talent-dialog__actions a[data-talent-report]:focus-visible {
+  background: #f0f5fa;
+  border-color: #466f92;
+  color: #154c78;
+}
+.company-talent-dialog .company-talent-dialog__actions a[data-talent-report]:focus-visible {
+  outline: 2px solid #00549f;
+  outline-offset: 2px;
+}
