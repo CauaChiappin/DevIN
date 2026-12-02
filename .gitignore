@@ -25,6 +25,9 @@ cache/
 storage/sessions/*
 !storage/sessions/.gitkeep
 storage/rate-limits/
+# Anexos privados: nunca versionar arquivos recebidos dos usuários.
+storage/support-attachments/
+
 
 # Build and coverage output
 dist/
@@ -39,3 +42,11 @@ composer.phar
     !sql/mensagens.sql
 *.sqlite
 *.sqlite3
+
+# Migration versionada; demais exports SQL continuam ignorados.
+!database/migrations/*.sql
+
+# Fotos de perfil são dados dinâmicos; não adicionar novos uploads ao GitHub.
+php/uploads/*
+!php/uploads/.gitkeep
+!php/uploads/.htaccess
