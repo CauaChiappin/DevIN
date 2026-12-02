@@ -75,15 +75,32 @@
         updateClosureFields(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+    // Impede letras, notação científica e sinais nos campos monetários.
+    document.querySelectorAll('[data-job-salary]').forEach((input) => {
+        input.inputMode = 'decimal';
+        input.addEventListener('keydown', (event) => {
+            if (!event.ctrlKey && !event.metaKey && event.key.length === 1 && !/^[0-9.,]$/.test(event.key)) {
+                event.preventDefault();
+            }
+        });
+        input.addEventListener('beforeinput', (event) => {
+            if (event.data && /[^0-9.,]/.test(event.data)) event.preventDefault();
+        });
+        input.addEventListener('paste', (event) => {
+            const value = event.clipboardData?.getData('text') || '';
+            if (!/^\d{1,8}(?:[.,]\d{1,2})?$/.test(value.trim())) event.preventDefault();
+        });
+    });
+
     document.querySelectorAll('[data-job-salary], [data-job-approved-limit]').forEach((input) => {
         input.addEventListener('focus', () => {
             if (Number(input.value) === 0) input.select();
         });
         input.addEventListener('blur', () => {
-            if (input.value === '') input.value = '0';
+            if (input.value === '' && !input.validity.badInput && !input.validity.valueMissing) input.value = '0';
             if (input.dataset.jobSalary !== undefined && input.value !== '') {
                 const salary = Number(input.value);
-                if (Number.isFinite(salary)) input.value = salary.toFixed(2);
+                if (Number.isFinite(salary) && input.validity.valid) input.value = salary.toFixed(2);
             }
         });
     });
@@ -654,7 +671,7 @@
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
             const previewUrl = URL.createObjectURL(photo); // Explicação DevIN: Declara variável JavaScript previewUrl para reutilizar valor ou resultado.
-            document.querySelectorAll('.current-user-avatar').forEach((preview) => { // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+            input.closest('.profile-photo')?.querySelectorAll('.current-user-avatar').forEach((preview) => { // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
                 preview.replaceChildren(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
                 const image = document.createElement('img'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
                 image.src = previewUrl; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
