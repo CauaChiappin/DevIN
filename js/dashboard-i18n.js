@@ -1864,6 +1864,14 @@
         translateAttributes(element); // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
     }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+    const translateWholeTextParagraph = (element) => { // Explicação DevIN: Traduz parágrafos que o HTML divide em vários nós de texto.
+        if (!element || element.closest?.('[data-support-root]')) return; // Explicação DevIN: Evita traduzir componentes que possuem conteúdo próprio protegido.
+        const normalized = element.textContent.trim().replace(/\s+/g, ' '); // Explicação DevIN: Normaliza quebras de linha e espaços sem perder o conteúdo completo.
+        const translated = dictionary[normalized] ?? translate(normalized); // Explicação DevIN: Busca a tradução da frase completa no dicionário.
+        if (translated !== normalized) element.textContent = translated; // Explicação DevIN: Substitui o texto completo somente quando existe uma tradução diferente.
+    }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    document.querySelectorAll('.titulo-sobre p, .perguntas p').forEach(translateWholeTextParagraph); // Explicação DevIN: Corrige os parágrafos completos da apresentação e das dúvidas frequentes.
     translateElement(document.body); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
 
     const observer = new MutationObserver((mutations) => { // Explicação DevIN: Declara variável JavaScript observer para reutilizar valor ou resultado.
