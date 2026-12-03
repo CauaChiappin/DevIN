@@ -55,9 +55,18 @@ Números são exemplos ajustáveis por ADM após análise de mercado. Os planos 
 - `php/controllers/BrazilianRegistry.php`: valida CPF/CNPJ e confere CEP em serviço HTTPS fixo.
 - `php/api/commercial/plans.php`: API ADM com sessão, CSRF e controle de nível para edições de rascunhos.
 
+## Primeira etapa de integração
+- Publicação e reabertura de vaga verificam o limite de vagas ativas dentro da transação.
+- Candidaturas válidas consomem a cota mensal na mesma transação da inserção; duplicatas e falhas não consomem cota. Exclusão de vaga não restaura a contagem registrada.
+- A nova página autenticada Planos e benefícios exibe apenas prévias para o tipo de conta da sessão, sem checkout ou preço de rascunho.
+- A consulta de uso e a aplicação de cotas ficam desligadas com `DEVIN_MONETIZATION_ENABLED=0` (padrão).
+- Em homologação, aplicar primeiro a migration comercial 007 e depois `2026_12_03_009_commercial_usage.sql`. Não executar no site público nesta etapa.
+- Antes de ativar, confirmar tabelas de conta InnoDB, política de retenção e exclusão/anônimização da contagem mensal, e testes concorrentes com o esquema real. Os testes CI usam MySQL descartável.
+- Assinatura paga somente produz benefícios quando publicada, ativa, dentro do prazo e associada aos identificadores de provedor. Ainda falta o processo confiável de confirmação por webhook.
+
 ## O que ainda NÃO está operacional
 - Checkout real, plano pago ativo, tratamento de webhook, gestão de reembolso/estorno e atualização de status por provedor.
-- Interface de assinatura da pessoa ou empresa, páginas de preços, gestão de estoque/vencimento e relatórios financeiros prontos para produção.
+- Checkout e gestão de assinatura da pessoa ou empresa, preços públicos, gestão de estoque/vencimento e relatórios financeiros prontos para produção.
 - Integração de anúncios externos e atribuição confiável de impressões sem cookies de terceiros.
 - Pesquisa geográfica precisa e ranking personalizado com garantia de consentimento.
 - Robô de candidaturas, IA premium escalável, compra/recebimento de pagamentos, criação ou cancelamento de cobrança pelo JARVIS.

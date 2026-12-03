@@ -16,6 +16,21 @@ final class CommercialPlanCatalog // Explicação DevIN: Declara o tipo Commerci
             FROM devin_billing_plans ORDER BY audience,tier')->fetch_all(MYSQLI_ASSOC); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+    public static function forAudience(mysqli $db, string $audience): array // Explicação DevIN: Declara função/método forAudience, com seus parâmetros e comportamento.
+    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if (!in_array($audience, ['empresa','pessoa'], true)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            throw new InvalidArgumentException('Público de plano inválido.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
+        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $stmt = $db->prepare('SELECT tier,title,max_active_jobs,max_applications_month,
+            placement_fee_bps,hide_ads,auto_search,advanced_ai,is_published
+            FROM devin_billing_plans WHERE audience=? ORDER BY tier'); // Explicação DevIN: Continua expressão ou bloco pertencente a função forAudience.
+        $stmt->bind_param('s', $audience); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
+        $stmt->execute(); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
+        $plans = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
+        $stmt->close(); // Explicação DevIN: Continua expressão ou bloco pertencente a função forAudience.
+        return $plans; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
     public static function subscribers(mysqli $db): array // Explicação DevIN: Declara função/método subscribers, com seus parâmetros e comportamento.
     { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         // Lista apenas IDs e períodos; dados de contato exigem consulta específica.

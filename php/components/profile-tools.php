@@ -16,6 +16,7 @@ if ($profileKind === 'pessoa') $destinations[] = ['Minhas candidaturas', 'pessoa
 if ($profileKind === 'empresa') $destinations[] = ['Gerenciar candidatos', 'empresa.php?pagina=candidatos']; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 if ($profileKind === 'adm') $destinations[] = ['JARVIS Admin', 'adm.php?pagina=inicio#jarvisAdmin']; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 if ($profileKind === 'adm') $destinations[] = ['Diagnóstico JARVIS', 'api/jarvis/readiness.php']; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+if (in_array($profileKind, ['pessoa','empresa'], true)) $destinations[] = ['Planos e benefícios', 'commercial_plans.php']; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 // A versão comercial adiciona console de planos rascunho sem liberar compras.
 if ($profileKind === 'adm') $destinations[] = ['Gestão comercial', 'commercial_admin.php']; // API retorna somente status, sem chaves ou credenciais.
 ?>

@@ -26,6 +26,11 @@ jobs: # Explicação DevIN: Configura conjunto de trabalhos do workflow (campo j
           php -l php/api/commercial/plans.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
           php -l php/commercial_admin.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
           php -l php/components/profile-tools.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          php -l php/commercial_plans.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          php -l php/components/commercial-usage.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          php -l php/pessoa.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          php -l php/empresa.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          node --test tests/commercial-integration.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
           node --check js/commercial-admin.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
           php -l tests/commercial_basics.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
           php tests/commercial_basics.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
@@ -61,4 +66,5 @@ jobs: # Explicação DevIN: Configura conjunto de trabalhos do workflow (campo j
           sudo apt-get install -y default-mysql-client # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
           mysql -h 127.0.0.1 -u root -e "CREATE DATABASE devin_commercial_ci CHARACTER SET utf8mb4" # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
           mysql -h 127.0.0.1 -u root devin_commercial_ci < database/migrations/2026_11_18_007_commercial_draft.sql # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          mysql -h 127.0.0.1 -u root devin_commercial_ci < database/migrations/2026_12_03_009_commercial_usage.sql # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
           php tests/commercial_mysql.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.

@@ -14,6 +14,7 @@ declare(strict_types=1); // Explicação DevIN: Habilita a verificação estrita
 require_once __DIR__ . '/middlewares/auth.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/ProfileController.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/EmploymentWorkflow.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
+require_once __DIR__ . '/controllers/CommercialEntitlements.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/JobSchema.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/ResumeDocument.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/helpers.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
@@ -111,6 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
 
                 $conn->begin_transaction(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
                 try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
+                    CommercialEntitlements::lockAccount($conn, 'pessoa', $idPessoaAtual); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
                     // Bloqueia a vaga enquanto valida o encerramento e registra a candidatura.
                     $check = $conn->prepare("
                         SELECT id_vaga
@@ -145,6 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
                         throw new InvalidArgumentException('Você já se candidatou a esta vaga.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
                     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+                    CommercialEntitlements::reserveApplication($conn, $idPessoaAtual); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
                     // Cria o registro inicial como pendente para análise da empresa responsável.
                     $stmt = $conn->prepare('INSERT INTO candidatura (data_candidatura, status, id_pessoa, id_vaga) VALUES (CURDATE(), ?, ?, ?)'); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
                     $status = 'pendente'; // Explicação DevIN: Atribui um valor à variável PHP $status.
@@ -229,7 +232,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     } catch (Throwable $exception) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
         error_log('Erro no dashboard pessoa: ' . $exception->getMessage()); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-        if (in_array($action, ['apply_job','confirm_hiring'], true)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        if ($action === 'apply_job' && $exception instanceof CommercialQuotaException) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            $_SESSION['job_error'] = $exception->getMessage(); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            header('Location: pessoa.php?pagina=inicio'); // Explicação DevIN: Ajusta cabeçalho, sessão ou resposta HTTP do servidor.
+        } elseif (in_array($action, ['apply_job','confirm_hiring'], true)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             $_SESSION['job_error'] = $exception instanceof InvalidArgumentException // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 ? $exception->getMessage() // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                 : 'Não foi possível enviar a candidatura. Tente novamente.'; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
@@ -268,6 +274,7 @@ if (!$perfilAtual) { // Explicação DevIN: Inicia desvio condicional: executa r
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 $idiomaAtual = getProfileLanguage($tipo, $idPessoaAtual); // Explicação DevIN: Atribui um valor à variável PHP $idiomaAtual.
 
+$commercialQuota = null; // Explicação DevIN: Atribui um valor à variável PHP $commercialQuota.
 $dashboardLoadError = ''; // Expõe falhas de carregamento sem mascará-las como listas vazias.
 $vagasDisponiveis  = []; // Explicação DevIN: Atribui um valor à variável PHP $vagasDisponiveis.
 $minhasCandidaturas = []; // Explicação DevIN: Atribui um valor à variável PHP $minhasCandidaturas.
@@ -282,6 +289,13 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
     $conn = getDatabaseConnection(); // Explicação DevIN: Atribui um valor à variável PHP $conn.
     try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
         ensureJobCompensationSchema($conn); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+        if (CommercialEntitlements::enabled()) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
+                $commercialQuota = CommercialEntitlements::applicationUsage($conn, $idPessoaAtual); // Explicação DevIN: Atribui um valor à variável PHP $commercialQuota.
+            } catch (Throwable $quotaError) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
+                error_log('DevIN commercial application usage: ' . $quotaError->getMessage()); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         // Relaciona cada vaga à empresa e restringe candidaturas ao usuário autenticado.
         // Carrega vagas com seus dados de empresa para a lista de oportunidades disponíveis.
         $stmt = $conn->prepare("
@@ -812,6 +826,7 @@ $hasResumePreview = $hasResumeText || !empty($resumeDocument['arquivo_nome']); /
                 <?php if (!empty($_SESSION['job_success'])): ?>
                     <p class="form-success"><?= h($_SESSION['job_success']); unset($_SESSION['job_success']); ?></p> <!-- Explicação DevIN: Declara parágrafo. Contém dado dinâmico processado pelo PHP. -->
                 <?php endif; ?>
+                <?php require __DIR__ . '/components/commercial-usage.php'; ?>
                 <?php if (!$vagasDisponiveis): ?>
                     <p class="empty-state">Ainda não há vagas publicadas.</p> <!-- Explicação DevIN: Declara parágrafo. -->
                 <?php endif; ?>
