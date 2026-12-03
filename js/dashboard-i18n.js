@@ -71,6 +71,9 @@
             'Enviando...': 'Enviando...', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificação da plataforma': 'Notificação da plataforma', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificações da plataforma não aceitam respostas.': 'Notificações da plataforma não aceitam respostas.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Conta excluída': 'Conta excluída', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Esta conta foi excluída.': 'Esta conta foi excluída.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Esta conta foi excluída. O histórico continua disponível, mas não é possível enviar novas mensagens ou denunciar este perfil.': 'Esta conta foi excluída. O histórico continua disponível, mas não é possível enviar novas mensagens ou denunciar este perfil.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'A equipe DevIN analisará a denúncia. A empresa responsável e você receberão o resultado na aba de conversas.': 'A equipe DevIN analisará a denúncia. A empresa responsável e você receberão o resultado na aba de conversas.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Selecione um motivo': 'Selecione um motivo', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Fraude ou golpe': 'Fraude ou golpe', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -223,6 +226,9 @@
             'Enviando...': 'Submitting...', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificação da plataforma': 'Platform notification', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificações da plataforma não aceitam respostas.': 'Platform notifications cannot be replied to.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Conta excluída': 'Deleted account', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Esta conta foi excluída.': 'This account has been deleted.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Esta conta foi excluída. O histórico continua disponível, mas não é possível enviar novas mensagens ou denunciar este perfil.': 'This account has been deleted. The message history is still available, but you cannot send new messages or report this profile.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'A equipe DevIN analisará a denúncia. A empresa responsável e você receberão o resultado na aba de conversas.': 'The DevIN team will review this report. You and the responsible company will receive the result in Messages.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Selecione um motivo': 'Select a reason', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Fraude ou golpe': 'Fraud or scam', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -498,6 +504,9 @@
             'Enviando...': 'Enviando...', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificação da plataforma': 'Notificación de la plataforma', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Notificações da plataforma não aceitam respostas.': 'No se puede responder a las notificaciones de la plataforma.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Conta excluída': 'Cuenta eliminada', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Esta conta foi excluída.': 'Esta cuenta ha sido eliminada.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Esta conta foi excluída. O histórico continua disponível, mas não é possível enviar novas mensagens ou denunciar este perfil.': 'Esta cuenta ha sido eliminada. El historial sigue disponible, pero no puedes enviar mensajes nuevos ni denunciar este perfil.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'A equipe DevIN analisará a denúncia. A empresa responsável e você receberão o resultado na aba de conversas.': 'El equipo de DevIN revisará la denuncia. Tú y la empresa recibirán el resultado en Mensajes.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Selecione um motivo': 'Selecciona un motivo', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Fraude ou golpe': 'Fraude o estafa', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -748,6 +757,7 @@
             'jovem': 'youth', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'aprendiz, estágios e empregos.': 'apprenticeships, internships, and jobs.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'DevIN em 3 etapas': 'DevIN in 3 steps', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Com poucos passos você consegue seu trabalho/sua vaga': 'Find your job or vacancy in just a few steps', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Com poucos passos você consegue seu': 'Find your next job in just a few', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'trabalho/sua vaga': 'simple steps', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Crie sua': 'Create your', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -1061,6 +1071,7 @@
             'jovem': 'aprendiz', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'aprendiz, estágios e empregos.': 'juvenil, prácticas y empleos.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'DevIN em 3 etapas': 'DevIN en 3 pasos', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Com poucos passos você consegue seu trabalho/sua vaga': 'Consigue tu empleo o vacante en pocos pasos', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Com poucos passos você consegue seu': 'Consigue tu próximo empleo en pocos', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'trabalho/sua vaga': 'pasos', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Crie sua': 'Crea tu', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -1576,6 +1587,9 @@
             'Confirmar minha contratação': 'Confirm my employment', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Encerrar minhas outras candidaturas pendentes (opcional)': 'Withdraw my other pending applications (optional)', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Contratação confirmada': 'Employment confirmed', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Aguardando confirmação da pessoa': 'Awaiting candidate confirmation', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Meu painel': 'My dashboard', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Voltar ao painel': 'Back to dashboard', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Candidatura retirada após contratação': 'Application withdrawn after employment', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Diagnóstico JARVIS': 'JARVIS diagnostics', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Mensagens oficiais': 'Official messages', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -1599,6 +1613,9 @@
             'Confirmar minha contratação': 'Confirmar mi contratación', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Encerrar minhas outras candidaturas pendentes (opcional)': 'Retirar mis otras solicitudes pendientes (opcional)', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Contratação confirmada': 'Contratación confirmada', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Aguardando confirmação da pessoa': 'Esperando confirmación del candidato', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Meu painel': 'Mi panel', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'Voltar ao painel': 'Volver al panel', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Candidatura retirada após contratação': 'Solicitud retirada después de la contratación', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Diagnóstico JARVIS': 'Diagnóstico JARVIS', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'Mensagens oficiais': 'Mensajes oficiales', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -1704,6 +1721,8 @@
         ["Descrição enviada", "Submitted description", "Descripción enviada"], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["Histórico do atendimento", "Support history", "Historial de atención"], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["Ainda não há respostas da equipe.", "No replies from the team yet.", "Todavía no hay respuestas del equipo."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
+        ["Registre uma resposta antes de encerrar o chamado.", "Record a reply before closing the request.", "Registra una respuesta antes de cerrar la solicitud."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
+        ["Chamado já fechado, inexistente ou sem resposta registrada.", "Request already closed, nonexistent, or without a recorded reply.", "Solicitud ya cerrada, inexistente o sin respuesta registrada."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["Tentar entrega novamente", "Retry delivery", "Reintentar envío"], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["O anexo ultrapassa 20 MB. Escolha um arquivo menor.", "The attachment exceeds 20 MB. Choose a smaller file.", "El archivo adjunto supera los 20 MB. Elige uno más pequeño."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["O anexo ultrapassa 20 MB.", "The attachment exceeds 20 MB.", "El archivo adjunto supera los 20 MB."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
@@ -1711,6 +1730,9 @@
         ["Registrando a resposta...", "Saving the reply...", "Guardando la respuesta..."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["Encerrar este chamado? As mensagens continuam registradas.", "Close this request? The messages will remain saved.", "¿Cerrar esta solicitud? Los mensajes permanecerán guardados."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["Chamado encerrado.", "Request closed.", "Solicitud cerrada."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
+        ["Não foi possível confirmar o envio. Verifique o histórico antes de tentar novamente.", "The submission could not be confirmed. Check your history before trying again.", "No se pudo confirmar el envío. Consulta el historial antes de volver a intentarlo."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
+        ["Não foi possível conectar ao suporte. Verifique sua conexão e tente novamente.", "Could not connect to support. Check your connection and try again.", "No se pudo conectar con soporte. Comprueba tu conexión e inténtalo de nuevo."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
+        ["Não foi possível ler o anexo. Selecione o arquivo novamente.", "The attachment could not be read. Select the file again.", "No se pudo leer el archivo adjunto. Selecciona el archivo de nuevo."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["O servidor não conseguiu atender agora.", "The server could not process your request right now.", "El servidor no pudo procesar tu solicitud en este momento."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["O suporte ainda não foi configurado no banco. Aplique a migração de suporte.", "Support is not yet configured in the database. Apply the support migration.", "El soporte aún no está configurado en la base de datos. Aplica la migración de soporte."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
         ["Não foi possível concluir a solicitação. Verifique a configuração do suporte.", "The request could not be completed. Check the support configuration.", "No se pudo completar la solicitud. Comprueba la configuración del soporte."], // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
@@ -1864,6 +1886,14 @@
         translateAttributes(element); // Explicação DevIN: Continua expressão ou bloco pertencente a tipo da.
     }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+    const translateWholeTextParagraph = (element) => { // Explicação DevIN: Declara variável JavaScript translateWholeTextParagraph para reutilizar valor ou resultado.
+        if (!element || element.closest?.('[data-support-root]')) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        const normalized = element.textContent.trim().replace(/\s+/g, ' '); // Explicação DevIN: Declara variável JavaScript normalized para reutilizar valor ou resultado.
+        const translated = dictionary[normalized] ?? translate(normalized); // Explicação DevIN: Declara variável JavaScript translated para reutilizar valor ou resultado.
+        if (translated !== normalized) element.textContent = translated; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    document.querySelectorAll('.titulo-sobre p, .perguntas p').forEach(translateWholeTextParagraph); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     translateElement(document.body); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
 
     const observer = new MutationObserver((mutations) => { // Explicação DevIN: Declara variável JavaScript observer para reutilizar valor ou resultado.

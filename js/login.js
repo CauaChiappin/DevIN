@@ -75,6 +75,11 @@ document.addEventListener('DOMContentLoaded', () => { // Explicação DevIN: Reg
 
 }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+const loginEmailInput = document.getElementById('email');
+loginEmailInput?.addEventListener('input', () => {
+    loginEmailInput.value = loginEmailInput.value.toLowerCase();
+});
+
 document.querySelector('form[action="login.php"], form[action$="/login.php"]')?.addEventListener('submit', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
     // Dá retorno imediato e bloqueia cliques duplicados enquanto a requisição de autenticação está em andamento.
     const button = document.querySelector('.botao-entrar'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.

@@ -31,6 +31,7 @@
     const profileNameElement = profileDialog?.querySelector('[data-chat-profile-name]'); // Explicação DevIN: Declara variável JavaScript profileNameElement para reutilizar valor ou resultado.
     const profileTypeElement = profileDialog?.querySelector('[data-chat-profile-type]'); // Explicação DevIN: Declara variável JavaScript profileTypeElement para reutilizar valor ou resultado.
     const profileAvatarElement = profileDialog?.querySelector('[data-chat-profile-avatar]'); // Explicação DevIN: Declara variável JavaScript profileAvatarElement para reutilizar valor ou resultado.
+    const profileDeletedNotice = profileDialog?.querySelector('[data-chat-profile-deleted]'); // Explicação DevIN: Declara variável JavaScript profileDeletedNotice para reutilizar valor ou resultado.
     const profileReportButton = profileDialog?.querySelector('[data-chat-profile-report-open]'); // Explicação DevIN: Declara variável JavaScript profileReportButton para reutilizar valor ou resultado.
     const profileReportForm = profileDialog?.querySelector('[data-chat-profile-report-form]'); // Explicação DevIN: Declara variável JavaScript profileReportForm para reutilizar valor ou resultado.
     const profileReportReason = profileDialog?.querySelector('[data-chat-profile-reason]'); // Explicação DevIN: Declara variável JavaScript profileReportReason para reutilizar valor ou resultado.
@@ -62,7 +63,10 @@
     let unreadTotal = 0; // Explicação DevIN: Declara variável JavaScript unreadTotal para reutilizar valor ou resultado.
     let notificationTimeout = 0; // Explicação DevIN: Declara variável JavaScript notificationTimeout para reutilizar valor ou resultado.
     let searchTimeout = 0; // Explicação DevIN: Declara variável JavaScript searchTimeout para reutilizar valor ou resultado.
-    let profileReportTarget = null; // Explicação DevIN: Declara variável JavaScript profileReportTarget para reutilizar valor ou resultado.
+    let profileReportTarget = null; // Detalhe DevIN: Mantém o comportamento validado do dashboard.
+    let initializingChat = true;
+    let openingProfile = false;
+    let autoReportFromDirectory = false; // Detalhe DevIN: Guarda a intenção voluntária de denunciar selecionada pela empresa. // Detalhe DevIN: Declara variável JavaScript profileReportTarget para reutilizar valor ou resultado.
 
     const request = async (query, options = {}) => { // Explicação DevIN: Declara variável JavaScript request para reutilizar valor ou resultado.
         const url = new URL(apiUrl, window.location.href); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
@@ -77,7 +81,9 @@
         }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         const data = await response.json(); // Explicação DevIN: Declara variável JavaScript data para reutilizar valor ou resultado.
         if (!response.ok || data.sucesso !== true) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            throw new Error(translate(data.mensagem || 'Não foi possível concluir a solicitação.')); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
+            const error = new Error(translate(data.mensagem || 'Não foi possível concluir a solicitação.'));
+            error.status = response.status;
+            throw error; // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         return data; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -90,7 +96,7 @@
 
         const fallback = initials(contact.nome); // Explicação DevIN: Declara variável JavaScript fallback para reutilizar valor ou resultado.
         element.textContent = fallback; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        if (contact.tipo === 'sistema') return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        if (contact.tipo === 'sistema' || contact.excluida) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 
         const url = new URL(apiUrl, window.location.href); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
         url.searchParams.set('acao', 'foto'); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
@@ -140,9 +146,11 @@
             const copy = document.createElement('span'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
             copy.className = 'chat-contact-copy'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             const name = document.createElement('strong'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-            name.textContent = contact.nome; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            name.textContent = contact.excluida ? translate('Conta excluída') : contact.nome; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             const type = document.createElement('small'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-            type.textContent = translate(contact.rotulo); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            type.textContent = contact.excluida
+                ? `${translate(contact.rotulo)} · ${translate('Conta excluída')}`
+                : translate(contact.rotulo); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             copy.append(name, type); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             button.append(avatar, copy); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             if (contact.nao_lidas > 0) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
@@ -164,7 +172,7 @@
             const previousContacts = contacts; // Explicação DevIN: Declara variável JavaScript previousContacts para reutilizar valor ou resultado.
             const previousUnreadTotal = unreadTotal; // Explicação DevIN: Declara variável JavaScript previousUnreadTotal para reutilizar valor ou resultado.
             contacts = data.contatos; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            unreadTotal = data.nao_lidas; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            unreadTotal = Math.max(0, Number.parseInt(String(data.nao_lidas), 10) || 0); // Explicação DevIN: Normaliza a contagem antes de renderizar.
 
             if (unreadTotalElement) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 unreadTotalElement.hidden = unreadTotal === 0; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -372,7 +380,8 @@
                 lastMessageId = message.id; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-            if (messagesElement.childElementCount === 0) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            if (!messagesElement.querySelector('.chat-bubble')) {
+                messagesElement.replaceChildren(); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 const empty = document.createElement('p'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
                 empty.className = 'chat-empty'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 empty.textContent = translate('Esta conversa ainda não tem mensagens. Envie a primeira!'); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -420,19 +429,28 @@
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-    profileTrigger?.addEventListener('click', async () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-        if (!activeContact || activeContact.tipo === 'sistema' || !profileDialog) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    const openContactProfile = async () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+        if (!activeContact || activeContact.tipo === 'sistema' || !profileDialog || openingProfile) return;
+        openingProfile = true; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 
         const requestedContact = { ...activeContact }; // Explicação DevIN: Declara variável JavaScript requestedContact para reutilizar valor ou resultado.
         const requestedVersion = messageViewVersion; // Explicação DevIN: Declara variável JavaScript requestedVersion para reutilizar valor ou resultado.
         profileTrigger.disabled = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         sendStatus.textContent = ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
-            const data = await request({ // Explicação DevIN: Declara variável JavaScript data para reutilizar valor ou resultado.
+            const query = {
                 acao: 'perfil', // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
                 tipo: requestedContact.tipo, // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-                id: requestedContact.id, // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-            }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+                id: requestedContact.id,
+            };
+            let data;
+            try {
+                data = await request(query);
+            } catch (error) {
+                // Repete somente a leitura do perfil em caso de falha temporária do servidor.
+                if (!autoReportFromDirectory || error.status < 500 || !error.status) throw error;
+                data = await request(query);
+            }
             if ( // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 activeContact?.tipo !== requestedContact.tipo // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
                 || activeContact?.id !== requestedContact.id // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
@@ -441,23 +459,33 @@
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
             profileReportTarget = data.perfil; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            profileNameElement.textContent = data.perfil.nome; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            profileNameElement.textContent = data.perfil.excluida ? translate('Conta excluída') : data.perfil.nome; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             profileTypeElement.textContent = translate(data.perfil.rotulo); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            profileAvatarElement.textContent = initials(data.perfil.nome); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            renderAvatar(profileAvatarElement, data.perfil); // Detalhe DevIN: Apresenta foto real do contato validado no chat. // Detalhe DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            profileDeletedNotice.hidden = !data.perfil.excluida;
+            profileDeletedNotice.textContent = translate('Esta conta foi excluída. O histórico continua disponível, mas não é possível enviar novas mensagens ou denunciar este perfil.');
             profileFeedbackToast.hidden = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             profileReportForm.reset(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             profileReportForm.hidden = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            profileReportButton.hidden = false; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            profileReportButton.hidden = Boolean(data.perfil.excluida); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             profileSubmitButton.disabled = false; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            profileDialog.showModal(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            profileDialog.showModal(); // Detalhe DevIN: Mantém o comportamento validado do dashboard.
+            if (autoReportFromDirectory) {
+                autoReportFromDirectory = false;
+                if (!data.perfil.excluida) profileReportButton?.click();
+            } // Detalhe DevIN: Abre o formulário existente sob pedido do usuário.
         } catch (error) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
+            autoReportFromDirectory = false; // Detalhe DevIN: Impede retomada de denúncia após erro.
             sendStatus.textContent = error.message; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         } finally { // Explicação DevIN: Declara limpeza ou finalização executada ao encerrar a tentativa.
+            openingProfile = false;
+            autoReportFromDirectory = false;
             if (messageViewVersion === requestedVersion) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 profileTrigger.disabled = !activeContact || activeContact.tipo === 'sistema'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    };
+    profileTrigger?.addEventListener('click', openContactProfile);
 
     profileReportButton?.addEventListener('click', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
         profileReportButton.hidden = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -515,12 +543,14 @@
         app.classList.add('chat-conversation-open'); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
         messageViewVersion += 1; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         lastMessageId = 0; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        titleElement.textContent = contact.nome; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        subtitleElement.textContent = `${translate(contact.rotulo)} · ${translate('Atualização automática')}`; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        titleElement.textContent = contact.excluida ? translate('Conta excluída') : contact.nome; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        subtitleElement.textContent = contact.excluida
+            ? `${translate(contact.rotulo)} · ${translate('Conta excluída')}`
+            : `${translate(contact.rotulo)} · ${translate('Atualização automática')}`; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         renderAvatar(conversationAvatar, contact); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-        profileTrigger.disabled = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        messageInput.disabled = false; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        sendButton.disabled = false; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        profileTrigger.disabled = contact.tipo === 'sistema'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        messageInput.disabled = Boolean(contact.excluida); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        sendButton.disabled = Boolean(contact.excluida); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         deleteConversationButton.disabled = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         sendStatus.textContent = ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         messageInput.focus(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
@@ -530,6 +560,16 @@
         loading.className = 'chat-empty'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         loading.textContent = translate('Carregando conversa...'); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         messagesElement.appendChild(loading); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+        if (requestedContact.excluida) {
+            messageInput.placeholder = translate('Esta conta foi excluída.');
+            await loadMessages(true);
+            try {
+                await refreshContacts();
+            } catch (error) {
+                contactsStatus.textContent = error.message;
+            }
+            return true;
+        }
         if (requestedContact.tipo === 'sistema' && requestedContact.id === 0) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             messageInput.disabled = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             sendButton.disabled = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -556,10 +596,15 @@
             }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
             if (activeContact !== requestedContact) return false; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             activeContact = data.contato; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            titleElement.textContent = activeContact.nome; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            subtitleElement.textContent = `${translate(activeContact.rotulo)} · ${translate('Atualização automática')}`; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            titleElement.textContent = activeContact.excluida ? translate('Conta excluída') : activeContact.nome;
+            subtitleElement.textContent = activeContact.excluida
+                ? `${translate(activeContact.rotulo)} · ${translate('Conta excluída')}`
+                : `${translate(activeContact.rotulo)} · ${translate('Atualização automática')}`; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             renderAvatar(conversationAvatar, activeContact); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             profileTrigger.disabled = activeContact.tipo === 'sistema'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            messageInput.disabled = Boolean(activeContact.excluida);
+            sendButton.disabled = Boolean(activeContact.excluida);
+            messageInput.placeholder = activeContact.excluida ? translate('Esta conta foi excluída.') : defaultMessagePlaceholder;
         } catch (error) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
             if (activeContact === requestedContact) sendStatus.textContent = error.message; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             return false; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
@@ -695,6 +740,11 @@
                 ultima_mensagem_id: 0, // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
             if (!opened) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            if (parameters.get('reportar') === '1' && tipo === 'pessoa') { // Detalhe DevIN: Reconhece o pedido explícito para reportar candidato.
+                autoReportFromDirectory = true; // Detalhe DevIN: Aguarda a autorização de leitura do perfil.
+                await openContactProfile(); // Aguarda a abertura do formulário antes de iniciar a atualização automática.
+            } // Detalhe DevIN: Finaliza a abertura opcional da denúncia.
+            parameters.delete('reportar'); // Detalhe DevIN: Impede repetição involuntária do modal.
             parameters.delete('contato_tipo'); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             parameters.delete('contato_id'); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             const cleanUrl = `${window.location.pathname}?${parameters.toString()}${window.location.hash}`; // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
@@ -703,10 +753,10 @@
             contactsStatus.textContent = error.message; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    void initializeChat(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    void initializeChat().finally(() => { initializingChat = false; }); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 
     window.setInterval(() => { // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        if (document.visibilityState !== 'visible') return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        if (document.visibilityState !== 'visible' || initializingChat || openingProfile) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         loadMessages() // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             .then(refreshContacts) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
             .catch((error) => { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.

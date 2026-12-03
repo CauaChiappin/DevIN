@@ -96,6 +96,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
             $conn = getDatabaseConnection(); // Explicação DevIN: Atribui um valor à variável PHP $conn.
             try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
                 ensureJobCompensationSchema($conn); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+        try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
+            EmploymentWorkflow::ensureInstalled($conn); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            $employmentReady = true; // Explicação DevIN: Atribui um valor à variável PHP $employmentReady.
+        } catch (RuntimeException $notInstalled) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
+            $employmentReady = false; // Explicação DevIN: Atribui um valor à variável PHP $employmentReady.
+        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $withdrawalJoin = $employmentReady // Explicação DevIN: Atribui um valor à variável PHP $withdrawalJoin.
+            ? ' LEFT JOIN devin_application_withdrawals w ON w.application_id = c.id_candidatura WHERE w.application_id IS NULL ' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            : ''; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                 if (!ResumeDocument::hasResume($conn, $idPessoaAtual)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                     throw new InvalidArgumentException('Você precisa adicionar um currículo para se candidatar. Envie um arquivo ou crie um currículo com IA em “Meu currículo”.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
                 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -173,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
             $resumeContentToSave = ['nome' => $nome]; // Explicação DevIN: Atribui um valor à variável PHP $resumeContentToSave.
             foreach (['resumo', 'formacao', 'experiencia', 'cursos', 'idiomas'] as $field) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
                 $value = requestString($submittedResume, $field); // Explicação DevIN: Atribui um valor à variável PHP $value.
-                if (strlen($value) > 6000) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                if (mb_strlen($value, 'UTF-8') > 6000) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                     throw new InvalidArgumentException('Uma seção do currículo excede o limite de 6.000 caracteres.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
                 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
                 $resumeContentToSave[$field] = $value; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -267,8 +276,7 @@ $employmentConfirmations = []; // Estado de confirmação por candidatura perten
 $applicationWithdrawals = []; // Retiradas voluntárias preservam histórico.
 $vagasCandidatadas = []; // Explicação DevIN: Atribui um valor à variável PHP $vagasCandidatadas.
 $curriculoAtual = []; // Explicação DevIN: Atribui um valor à variável PHP $curriculoAtual.
-$resumeDocument = []; // Explicação DevIN: Atribui um valor à variável PHP $resumeDocument.
-$resumeDocument = []; // Explicação DevIN: Atribui um valor à variável PHP $resumeDocument.
+$resumeDocument = []; // Detalhe DevIN: Guarda o currículo gerado ou arquivo enviado, caso exista.
 
 try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
     $conn = getDatabaseConnection(); // Explicação DevIN: Atribui um valor à variável PHP $conn.
@@ -281,14 +289,16 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                    v.salario_mensal, v.limite_aprovados, v.tempo_vaga,
                    v.criterio_encerramento, v.data_encerramento, v.encerrada_em,
                    e.id_empresa, e.nome AS empresa,
-                   COALESCE(contagens.aprovadas, 0) AS candidaturas_aprovadas
+                   COALESCE(contagens.aprovadas, 0) AS candidaturas_aprovadas,
+                    COALESCE(contagens.recusadas, 0) AS candidaturas_recusadas,
+                    COALESCE(contagens.pendentes, 0) AS candidaturas_em_analise
             FROM vagas v
             INNER JOIN empresa e ON e.id_empresa = v.id_empresa
             LEFT JOIN (
-                  SELECT id_vaga, COUNT(*) AS aprovadas
-                FROM candidatura
-                  WHERE status = 'aprovado'
-                GROUP BY id_vaga
+                  SELECT c.id_vaga, SUM(c.status = 'aprovado') AS aprovadas,
+                         SUM(c.status = 'recusado') AS recusadas, SUM(c.status = 'pendente') AS pendentes
+                FROM candidatura c {$withdrawalJoin}
+                GROUP BY c.id_vaga
             ) contagens ON contagens.id_vaga = v.id_vaga
             ORDER BY v.id_vaga DESC
         "); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -335,15 +345,9 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
         $stmt->close(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 
         foreach ($minhasCandidaturas as $candidatura) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
-            $vagasCandidatadas[(int) $candidatura['id_vaga']] = true; // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            $applicationId = (int)$candidatura['id_candidatura']; // Explicação DevIN: Atribui um valor à variável PHP $applicationId.
+            $vagasCandidatadas[(int) $candidatura['id_vaga']] = EmploymentWorkflow::state($candidatura['status'], $employmentConfirmations[$applicationId] ?? null, isset($applicationWithdrawals[$applicationId])); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-
-        $stmt = $conn->prepare('SELECT id_curriculo, nome_social, grau_de_escolaridade, cursos, experiencia, idiomas FROM curriculo WHERE id_pessoa = ? LIMIT 1'); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-        $stmt->bind_param('i', $idPessoaAtual); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-        $stmt->execute(); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-        $curriculoAtual = $stmt->get_result()->fetch_assoc() ?? []; // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
-        $stmt->close(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-        $resumeDocument = ResumeDocument::find($conn, $idPessoaAtual); // Explicação DevIN: Atribui um valor à variável PHP $resumeDocument.
 
         $stmt = $conn->prepare('SELECT id_curriculo, nome_social, grau_de_escolaridade, cursos, experiencia, idiomas FROM curriculo WHERE id_pessoa = ? LIMIT 1'); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
         $stmt->bind_param('i', $idPessoaAtual); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
@@ -363,11 +367,13 @@ foreach ($vagasDisponiveis as &$vaga) { // Explicação DevIN: Inicia repetiçã
     $vaga['detalhe'] = $vaga['descricao'] !== '' ? $vaga['descricao'] : 'Esta vaga ainda não possui uma descrição detalhada.'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 unset($vaga); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+// Detalhe DevIN: Reaproveita a versão gerada/editada quando existir; sem JSON, usa os dados originais em curriculo.
 $resumeContent = json_decode((string) ($resumeDocument['conteudo_json'] ?? ''), true); // Explicação DevIN: Converte dados entre estrutura interna e representação JSON.
 $resumeContent = is_array($resumeContent) ? $resumeContent : []; // Explicação DevIN: Atribui um valor à variável PHP $resumeContent.
 $possuiCurriculo = !empty($curriculoAtual['id_curriculo']) // Explicação DevIN: Atribui um valor à variável PHP $possuiCurriculo.
     || !empty($resumeDocument['arquivo_caminho']) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
     || !empty($resumeDocument['conteudo_json']); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+// Detalhe DevIN: Candidatos com currículo preenchido manualmente devem ver os campos mesmo sem gerar pela IA.
 if ($resumeContent === [] && !empty($curriculoAtual['id_curriculo'])) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     $resumeContent = [ // Explicação DevIN: Atribui um valor à variável PHP $resumeContent.
         'nome' => (string) ($curriculoAtual['nome_social'] ?? $nome), // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -384,11 +390,7 @@ $hasResumeText = count(array_filter( // Explicação DevIN: Atribui um valor à 
     static fn (string $field): bool => trim((string) ($resumeContent[$field] ?? '')) !== '' // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 )) > 0; // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 $hasResumePreview = $hasResumeText || !empty($resumeDocument['arquivo_nome']); // Explicação DevIN: Atribui um valor à variável PHP $hasResumePreview.
-$resumeContent = json_decode((string) ($resumeDocument['conteudo_json'] ?? ''), true); // Explicação DevIN: Converte dados entre estrutura interna e representação JSON.
-$resumeContent = is_array($resumeContent) ? $resumeContent : []; // Explicação DevIN: Atribui um valor à variável PHP $resumeContent.
-$possuiCurriculo = !empty($curriculoAtual['id_curriculo']) // Explicação DevIN: Atribui um valor à variável PHP $possuiCurriculo.
-    || !empty($resumeDocument['arquivo_caminho']) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-    || !empty($resumeDocument['conteudo_json']); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+
 
 ?>
 <!DOCTYPE html> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
@@ -477,11 +479,11 @@ $possuiCurriculo = !empty($curriculoAtual['id_curriculo']) // Explicação DevIN
                         <span class="menu-text">Perfil</span> <!-- Explicação DevIN: Declara trecho em linha. -->
                     </summary> <!-- Explicação DevIN: Fecha elemento summary do documento. -->
                     <div class="perfil-menu"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <button type="button" data-open-profile> <!-- Explicação DevIN: Declara botão de ação. -->
+                        <button type="button" data-open-profile aria-label="Meu perfil"> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. -->
                             <?= profileAvatar($perfilAtual, 'avatar-foto') ?>
                             <span class="menu-text">Meu perfil</span> <!-- Explicação DevIN: Declara trecho em linha. -->
                         </button> <!-- Explicação DevIN: Fecha elemento button do documento. -->
-                        <button type="button" data-open-settings> <!-- Explicação DevIN: Declara botão de ação. -->
+                        <button type="button" data-open-settings aria-label="Configurações"> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. -->
                             <?= dashboardIcon('settings') ?>
                             <span class="menu-text">Configurações</span> <!-- Explicação DevIN: Declara trecho em linha. -->
                         </button> <!-- Explicação DevIN: Fecha elemento button do documento. -->
@@ -586,6 +588,7 @@ $possuiCurriculo = !empty($curriculoAtual['id_curriculo']) // Explicação DevIN
                             </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
                         </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
                         <p class="chat-profile-dialog__privacy">Este perfil simplificado mostra apenas o nome e o tipo de conta.</p> <!-- Explicação DevIN: Declara parágrafo. -->
+                        <p class="chat-profile-dialog__deleted" data-chat-profile-deleted hidden role="status" aria-live="polite"></p> <!-- Explicação DevIN: Declara parágrafo. Inclui atributos de acessibilidade. -->
                         <button class="chat-profile-dialog__report-button" type="button" data-chat-profile-report-open>Denunciar perfil</button> <!-- Explicação DevIN: Declara botão de ação. -->
                         <div class="dashboard-feedback-toast chat-profile-feedback" data-feedback-toast hidden role="status" aria-live="polite"> <!-- Explicação DevIN: Declara agrupamento de elementos. Inclui atributos de acessibilidade. -->
                             <p class="dashboard-toast__msg" data-chat-profile-status data-feedback-message></p> <!-- Explicação DevIN: Declara parágrafo. -->
@@ -777,24 +780,21 @@ $possuiCurriculo = !empty($curriculoAtual['id_curriculo']) // Explicação DevIN
                     <p class="empty-state">Você ainda não se candidatou a nenhuma vaga.</p> <!-- Explicação DevIN: Declara parágrafo. -->
                 <?php endif; ?>
                 <?php foreach ($minhasCandidaturas as $vaga): ?>
-                    <article class="item-card" data-detail="<?= h($vaga['descricao'] ?: 'Sem descrição informada.') ?>" data-job-title="<?= h($vaga['titulo']) ?>" data-detail-role="<?= h('Candidatura para ' . $vaga['empresa']) ?>" data-detail-tags="Candidatura|<?= h(ucfirst($vaga['status'])) ?>|<?= h($vaga['empresa']) ?>" data-detail-experience="<?= h('Candidatura::Status ' . ucfirst($vaga['status'])) ?>"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
+                    <?php // Explicação DevIN: Abre código PHP interpretado no servidor.
+                    $applicationId = (int)$vaga['id_candidatura']; // Explicação DevIN: Atribui um valor à variável PHP $applicationId.
+                    $employment = $employmentConfirmations[$applicationId] ?? null; // Explicação DevIN: Atribui um valor à variável PHP $employment.
+                    $estado = EmploymentWorkflow::state($vaga['status'], $employment, isset($applicationWithdrawals[$applicationId])); // Explicação DevIN: Atribui um valor à variável PHP $estado.
+                    $estadoLabel = EmploymentWorkflow::stateLabel($estado); // Explicação DevIN: Atribui um valor à variável PHP $estadoLabel.
+                    ?>
+                    <article class="item-card" data-detail="<?= h($vaga['descricao'] ?: 'Sem descrição informada.') ?>" data-job-title="<?= h($vaga['titulo']) ?>" data-detail-role="<?= h('Candidatura para ' . $vaga['empresa']) ?>" data-detail-meta="<?= h($estadoLabel) ?>" data-detail-tags="Candidatura|<?= h($estadoLabel) ?>|<?= h($vaga['empresa']) ?>" data-detail-experience="<?= h('Candidatura::Status ' . $estadoLabel) ?>"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
                         <span class="card-avatar"><?= dashboardIcon('briefcase') ?></span> <!-- Explicação DevIN: Declara trecho em linha. Contém dado dinâmico processado pelo PHP. -->
                         <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
                             <h2><?= h($vaga['empresa']) ?> · <?= h($vaga['titulo']) ?></h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. Contém dado dinâmico processado pelo PHP. -->
                             <p><?= h($vaga['descricao'] ?: 'Sem descrição informada.') ?></p> <!-- Explicação DevIN: Declara parágrafo. Contém dado dinâmico processado pelo PHP. -->
-                            <?= dashboardCardTags('Candidatura|' . ucfirst($vaga['status']) . '|' . $vaga['empresa']) ?>
+                            <?= dashboardCardTags('Candidatura|' . $vaga['empresa']) ?>
                         </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                        <?php $applicationId = (int)$vaga['id_candidatura']; ?>
-                        <?php $employment = $employmentConfirmations[$applicationId] ?? null; ?>
-                        <?php if (isset($applicationWithdrawals[$applicationId])): ?>
-                            <span class="status">Candidatura retirada após contratação</span> <!-- Explicação DevIN: Declara trecho em linha. -->
-                        <?php elseif (!empty($employment['candidate_confirmed_at'])): ?>
-                            <span class="status aprovado">Contratação confirmada</span> <!-- Explicação DevIN: Declara trecho em linha. -->
-                        <?php else: ?>
-                            <span class="status <?= $vaga['status'] === 'aprovado' ? 'aprovado' : ($vaga['status'] === 'recusado' ? 'reprovado' : 'analise') ?>"><?= h(ucfirst($vaga['status'])) ?></span> <!-- Explicação DevIN: Declara trecho em linha. Contém dado dinâmico processado pelo PHP. -->
-                        <?php endif; ?>
-                        <?php if ($employmentReady && $vaga['status'] === 'aprovado' // Explicação DevIN: Abre código PHP interpretado no servidor.
-                            && !empty($employment['employer_confirmed_at']) && empty($employment['candidate_confirmed_at'])): ?>
+                        <span class="status <?= h(EmploymentWorkflow::stateClass($estado)) ?>"><?= h($estadoLabel) ?></span> <!-- Explicação DevIN: Declara trecho em linha. Contém dado dinâmico processado pelo PHP. -->
+                        <?php if ($employmentReady && $estado === 'aguardando_confirmacao'): ?>
                             <form method="post" onsubmit="return confirm('Confirmar que você foi contratado(a)? Suas outras candidaturas pendentes só serão encerradas se selecionar a opção abaixo.');"> <!-- Explicação DevIN: Declara formulário de entrada de dados. Vincula um evento da interface. -->
                                 <input type="hidden" name="action" value="confirm_hiring"> <!-- Explicação DevIN: Declara campo de entrada. -->
                                 <input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"> <!-- Explicação DevIN: Declara campo de entrada. Contém dado dinâmico processado pelo PHP. -->
@@ -818,13 +818,14 @@ $possuiCurriculo = !empty($curriculoAtual['id_curriculo']) // Explicação DevIN
                 <?php foreach ($vagasDisponiveis as $vaga): ?>
                     <?php $jaSeCandidatou = isset($vagasCandidatadas[(int) $vaga['id_vaga']]); ?>
                     <?php $vagaEncerrada = !empty($vaga['encerrada_em']); ?>
-                    <?php $statusVaga = $vagaEncerrada ? 'Vaga encerrada' : ($jaSeCandidatou ? 'Candidatura enviada' : 'Vaga disponível'); ?>
+                    <?php $estadoVaga = $vagasCandidatadas[(int)$vaga['id_vaga']] ?? null; ?>
+                    <?php $statusVaga = $jaSeCandidatou ? EmploymentWorkflow::stateLabel($estadoVaga) : ($vagaEncerrada ? 'Vaga encerrada' : 'Vaga disponível'); ?>
                     <?php $salarioExibido = (float) $vaga['salario_mensal'] > 0 ? 'R$ ' . number_format((float) $vaga['salario_mensal'], 2, ',', '.') : 'A combinar'; ?>
                     <?php $limiteExibido = (int) $vaga['limite_aprovados'] > 0 ? (string) $vaga['limite_aprovados'] : 'Sem limite'; ?>
                     <?php $prazoVagaExibido = !empty($vaga['data_encerramento']) ? date('d/m/Y H:i', strtotime($vaga['data_encerramento'])) : ''; ?>
                     <?php $vagasRestantes = (int) $vaga['limite_aprovados'] > 0 ? (string) max((int) $vaga['limite_aprovados'] - (int) $vaga['candidaturas_aprovadas'], 0) : 'Sem limite'; ?>
                     <?php $detalheExperienciaItens = [ // Explicação DevIN: Abre código PHP interpretado no servidor.
-                        $vagaEncerrada ? 'Vaga encerrada' : ($jaSeCandidatou ? 'Candidatura enviada::Você já se candidatou a esta vaga' : 'Vaga publicada::Confira os requisitos e envie sua candidatura'), // Explicação DevIN: Continua expressão ou bloco pertencente a marcação p.
+                        $jaSeCandidatou ? $statusVaga . '::Você já se candidatou a esta vaga' : ($vagaEncerrada ? 'Vaga encerrada' : 'Vaga publicada::Confira os requisitos e envie sua candidatura'), // Explicação DevIN: Continua expressão ou bloco pertencente a marcação p.
                         'Salário mensal::' . $salarioExibido, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                         'Limite de vagas::' . $limiteExibido, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                         'Aprovadas::' . (int) $vaga['candidaturas_aprovadas'], // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -850,10 +851,10 @@ $possuiCurriculo = !empty($curriculoAtual['id_curriculo']) // Explicação DevIN
                                 <input type="hidden" name="action" value="apply_job"> <!-- Explicação DevIN: Declara campo de entrada. -->
                                 <input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"> <!-- Explicação DevIN: Declara campo de entrada. Contém dado dinâmico processado pelo PHP. -->
                                 <input type="hidden" name="id_vaga" value="<?= (int) $vaga['id_vaga'] ?>"> <!-- Explicação DevIN: Declara campo de entrada. Contém dado dinâmico processado pelo PHP. -->
-                                <?php if ($vagaEncerrada): ?>
+                                <?php if ($jaSeCandidatou): ?>
+                                    <button class="btn applied" type="button" disabled><?= h($statusVaga) ?></button> <!-- Explicação DevIN: Declara botão de ação. Contém dado dinâmico processado pelo PHP. -->
+                                <?php elseif ($vagaEncerrada): ?>
                                     <button class="btn applied" type="button" disabled>Vaga encerrada</button> <!-- Explicação DevIN: Declara botão de ação. -->
-                                <?php elseif ($jaSeCandidatou): ?>
-                                    <button class="btn applied" type="button" disabled>Candidatou-se</button> <!-- Explicação DevIN: Declara botão de ação. -->
                                 <?php elseif (!$possuiCurriculo): ?>
                                     <button class="btn applied" type="button" disabled>Adicione um currículo</button> <!-- Explicação DevIN: Declara botão de ação. -->
                                 <?php else: ?>
@@ -914,8 +915,8 @@ $possuiCurriculo = !empty($curriculoAtual['id_curriculo']) // Explicação DevIN
                 <label>Nome<input name="nome" type="text" value="<?= h($perfilAtual['nome']) ?>" required></label> <!-- Explicação DevIN: Declara rótulo associado a um campo. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                 <label>E-mail da conta<input name="email" type="email" value="<?= h($perfilAtual['email']) ?>" maxlength="254" autocomplete="email" required></label> <!-- Explicação DevIN: Declara rótulo associado a um campo. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                 <label>Senha atual (somente para alterar e-mail)<input name="senha_atual" type="password" autocomplete="current-password" maxlength="256" placeholder="Confirme sua senha se mudar o e-mail"></label> <!-- Explicação DevIN: Declara rótulo associado a um campo. A linha reúne múltiplos elementos. -->
-                <label>Celular<input name="telefone" type="tel" value="<?= h($perfilAtual['telefone'] ?? '') ?>" required></label> <!-- Explicação DevIN: Declara rótulo associado a um campo. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
-                <label>CEP<input name="cep" type="text" value="<?= h($perfilAtual['cep'] ?? '') ?>" required></label> <!-- Explicação DevIN: Declara rótulo associado a um campo. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
+                <label>Celular<input name="telefone" type="tel" inputmode="numeric" maxlength="15" pattern="[0-9]{10,11}|\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}|0[38]00 [0-9]{3} [0-9]{4}" value="<?= h($perfilAtual['telefone'] ?? '') ?>" required></label> <!-- Explicação DevIN: Declara rótulo associado a um campo. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
+                <label>CEP<input name="cep" type="text" inputmode="numeric" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" value="<?= h($perfilAtual['cep'] ?? '') ?>" required></label> <!-- Explicação DevIN: Declara rótulo associado a um campo. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
             </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
             <button class="profile-save" type="submit">Salvar</button> <!-- Explicação DevIN: Declara botão de ação. -->
         </form> <!-- Explicação DevIN: Fecha elemento form do documento. -->
@@ -958,7 +959,7 @@ $possuiCurriculo = !empty($curriculoAtual['id_curriculo']) // Explicação DevIN
         </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
     </dialog> <!-- Explicação DevIN: Fecha elemento dialog do documento. -->
 
-    <script src="../js/site-navigation.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
+    <script src="../js/site-navigation.js?v=<?= filemtime(__DIR__ . '/../js/site-navigation.js') ?>"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
     <script src="../js/dashboard-menu.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
     <script src="../js/dashboard-i18n.js?v=<?= filemtime(__DIR__ . '/../js/dashboard-i18n.js') ?>"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
     <script src="../js/dashboard.js?v=<?= filemtime(__DIR__ . '/../js/dashboard.js') ?>"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->

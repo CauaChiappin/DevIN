@@ -62,7 +62,7 @@ test('layout desktop usa grade original e preserva painel de estatísticas', () 
     assert.match(dashboardCss, /--sidebar-width:\s*240px/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.match(dashboardCss, /--sidebar-width:\s*82px/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.match(dashboardCss, /@media \(min-width: 981px\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-    assert.match(css, /\.dashboard-shell\.page-estatisticas \{ grid-template-columns: var\(--sidebar-width\) minmax\(0, 1fr\); \}/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(css, /\.dashboard-shell\.page-inicio\[data-tipo="adm"\] \{ grid-template-columns: var\(--sidebar-width\) minmax\(0, 1fr\); \}/); // Detalhe DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.doesNotMatch(css, /DEVIN LARGE DISPLAYS 2026/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.doesNotMatch(css, /@media screen and \(min-width: 1600px\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.doesNotMatch(css, /@media screen and \(min-width: 2400px\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
@@ -95,4 +95,33 @@ test('rodapé da tela Sobre nós fica compacto no celular sem afetar outros pain
     assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.match(footer, /dashboard-footer__social/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.match(footer, /dashboard-footer__copyright/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+}); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+test('contratação e retirada usam o mesmo estado efetivo nas duas contas', () => { // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    const workflow = read('php/controllers/EmploymentWorkflow.php'); // Explicação DevIN: Declara variável JavaScript workflow para reutilizar valor ou resultado.
+    const company = read('php/empresa.php'); // Explicação DevIN: Declara variável JavaScript company para reutilizar valor ou resultado.
+    const person = read('php/pessoa.php'); // Explicação DevIN: Declara variável JavaScript person para reutilizar valor ou resultado.
+    assert.match(workflow, /public static function state\(/); // Explicação DevIN: Define membro, visibilidade ou método de uma classe.
+    assert.match(company, /LEFT JOIN devin_employment_confirmations/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(company, /LEFT JOIN devin_application_withdrawals/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(company, /EmploymentWorkflow::assertPending\(/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(company, /\$employmentReady && \$candidato\['estado'\] === 'aprovado'/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(person, /EmploymentWorkflow::state\(/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(person, /\$estado === 'aguardando_confirmacao'/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(person, /data-detail-tags="Candidatura\|<\?= h\(\$estadoLabel\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+}); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+test('busca limpa o painel selecionado quando o card fica oculto', () => { // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    const dashboard = read('js/dashboard.js'); // Explicação DevIN: Declara variável JavaScript dashboard para reutilizar valor ou resultado.
+    assert.match(dashboard, /card\.hidden && card\.classList\.contains\('selecionado'\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(dashboard, /card\.hidden && card\.classList\.contains\('selecionado'\)\)\)\s*\{(?:\s*\/\/[^\n]*)?\s*clearDetail\(\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+}); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+test('formulários assíncronos não são bloqueados pela navegação global', () => { // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    const navigation = read('js/site-navigation.js'); // Explicação DevIN: Declara variável JavaScript navigation para reutilizar valor ou resultado.
+    const dashboard = read('js/dashboard.js'); // Explicação DevIN: Declara variável JavaScript dashboard para reutilizar valor ou resultado.
+    assert.match(navigation, /form\.closest\('#jarvisAdmin, \[data-support-root\]'\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(navigation, /if \(event\.defaultPrevented\) return;/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(dashboard, /form\.closest\('\.jarvis-admin'\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.match(dashboard, /form\.closest\('\[data-support-root\]'\)/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.

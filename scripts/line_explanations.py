@@ -26,7 +26,8 @@ SUFFIXES = {".php", ".js", ".cjs", ".mjs", ".css", ".html", ".htm", ".sql", # Ex
 SPECIAL_FILES = {".env.example", ".htaccess", ".gitignore", "Dockerfile", "Makefile"} # Explicação DevIN: Atribui resultado à variável Python SPECIAL_FILES.
 IGNORE_SEGMENTS = {"vendor", "node_modules", ".git", "dist", "build", # Explicação DevIN: Atribui resultado à variável Python IGNORE_SEGMENTS.
                    "__pycache__", "coverage", "third_party"} # Explicação DevIN: Executa parte de uma expressão, chamada ou configuração Python.
-EXCLUDED = {"composer.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock"} # Explicação DevIN: Atribui resultado à variável Python EXCLUDED.
+# Arquivos consumidos diretamente por Apache/dotenv não aceitam comentários finais sem risco de falha.
+EXCLUDED = {"composer.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", ".env.example", ".htaccess"} # Explicação DevIN: Atribui resultado à variável Python EXCLUDED.
 NON_COMMENTABLE_SUFFIXES = {".json"} # Explicação DevIN: Atribui resultado à variável Python NON_COMMENTABLE_SUFFIXES.
 NON_COMMENTABLE_NAMES = {".gitignore"} # Explicação DevIN: Atribui resultado à variável Python NON_COMMENTABLE_NAMES.
 ANNOTATION_MARKER = "Explicação DevIN:" # Explicação DevIN: Atribui resultado à variável Python ANNOTATION_MARKER.
@@ -680,6 +681,9 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
                 skipped += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
                 continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
             if mode == "HTML": # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
+                # O delimitador ?> e comparações PHP não fecham uma tag HTML.
+                markup_line = re.sub(r"<\?(?:php\b|=).*?\?>", "", line, flags=re.I) # Explicação DevIN: Atribui resultado à variável Python markup_line.
+                markup_line = re.sub(r"""("[^"]*"|'[^']*')""", "", markup_line) # Explicação DevIN: Atribui resultado à variável Python markup_line.
                 if in_rcdata: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
                     if re.search(r"</\s*" + re.escape(in_rcdata) + r"\s*>", line, re.I): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
                         in_rcdata = "" # Explicação DevIN: Atribui resultado à variável Python in_rcdata.
@@ -701,7 +705,7 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
                 elif in_style: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
                     mode = "CSS" # Explicação DevIN: Atribui resultado à variável Python mode.
                 elif in_tag: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
-                    in_tag = ">" not in line # Explicação DevIN: Atribui resultado à variável Python in_tag.
+                    in_tag = ">" not in markup_line # Explicação DevIN: Atribui resultado à variável Python in_tag.
                     output.append(raw) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
                     skipped += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
                     continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
@@ -722,7 +726,7 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
                         output.append(raw) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
                         skipped += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
                         continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
-                    if re.search(r"<\s*[A-Za-z][^>]*$", line) and not line.rstrip().endswith("/>"): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
+                    if re.search(r"<\s*[A-Za-z][^>]*$", markup_line) and not line.rstrip().endswith("/>"): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
                         in_tag = True # Explicação DevIN: Atribui resultado à variável Python in_tag.
                         output.append(raw) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
                         skipped += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.

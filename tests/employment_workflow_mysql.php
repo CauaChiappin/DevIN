@@ -35,6 +35,13 @@ $db->query("INSERT INTO vagas VALUES(101,1),(102,2),(103,2),(104,1)"); // Explic
 $db->query("INSERT INTO candidatura VALUES(1,20,101,'aprovado'),(2,20,102,'pendente'),
     (3,20,103,'aprovado'),(4,20,104,'pendente')"); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
 EmploymentWorkflow::ensureInstalled($db); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+hiringAssert(EmploymentWorkflow::state('pendente') === 'pendente', 'estado inicial pendente'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+hiringAssert(EmploymentWorkflow::state('aprovado') === 'aprovado', 'aprovado sem contratação'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+hiringAssert(EmploymentWorkflow::state('aprovado', ['employer_confirmed_at' => '2026-12-02']) === 'aguardando_confirmacao', 'empresa aguarda a pessoa'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+hiringAssert(EmploymentWorkflow::state('aprovado', ['employer_confirmed_at' => '2026-12-02', 'candidate_confirmed_at' => '2026-12-02']) === 'contratado', 'dupla confirmação'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+hiringAssert(EmploymentWorkflow::state('pendente', null, true) === 'retirado', 'retirada tem prioridade'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+hiringReject(static fn()=>EmploymentWorkflow::assertPending($db, 1, 'aprovado'), 'não reaprovam candidaturas aprovadas'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+hiringReject(static fn()=>EmploymentWorkflow::assertPending($db, 4, 'recusado'), 'não reaprovam candidaturas recusadas'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
 hiringReject(static fn()=>EmploymentWorkflow::employerConfirm($db,2,1),'outra empresa não pode confirmar'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
 hiringReject(static fn()=>EmploymentWorkflow::employerConfirm($db,1,4),'não pode confirmar pendente'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
 hiringReject(static fn()=>EmploymentWorkflow::candidateConfirm($db,20,1,true),'empresa deve confirmar primeiro'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
@@ -43,6 +50,12 @@ EmploymentWorkflow::employerConfirm($db,1,1); // Explicação DevIN: Continua ex
 hiringReject(static fn()=>EmploymentWorkflow::candidateConfirm($db,21,1,true),'outra pessoa não pode confirmar'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
 $withdrawals=EmploymentWorkflow::candidateConfirm($db,20,1,true); // Explicação DevIN: Atribui um valor à variável PHP $withdrawals.
 hiringAssert($withdrawals===2,'retirar exatamente as duas pendentes'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+$db->begin_transaction(); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
+    hiringReject(static fn()=>EmploymentWorkflow::assertPending($db, 2, 'pendente'), 'não aprovar candidatura retirada'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+} finally { // Explicação DevIN: Declara limpeza ou finalização executada ao encerrar a tentativa.
+    $db->rollback(); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
+} // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 hiringAssert(EmploymentWorkflow::candidateConfirm($db,20,1,true)===0,'reenvio idempotente'); // Explicação DevIN: Continua expressão ou bloco pertencente a função hiringReject.
 hiringAssert((int)$db->query('SELECT COUNT(*) FROM candidatura')->fetch_row()[0]===4, // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
     'nenhuma candidatura deve ser excluída'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.

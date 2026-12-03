@@ -57,6 +57,29 @@
     }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     window.DevINShowToast = showToast; // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
 
+    // Máscaras locais; o servidor continua validando somente os dígitos.
+    const cepField = document.querySelector('#profileModal input[name="cep"]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+    const phoneField = document.querySelector('#profileModal input[name="telefone"]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+    const maskCep = (value) => { // Explicação DevIN: Declara variável JavaScript maskCep para reutilizar valor ou resultado.
+        const digits = value.replace(/\D/g, '').slice(0, 8); // Explicação DevIN: Declara variável JavaScript digits para reutilizar valor ou resultado.
+        return digits.length > 5 ? digits.slice(0, 5) + '-' + digits.slice(5) : digits; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+    }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    const maskPhone = (value) => { // Explicação DevIN: Declara variável JavaScript maskPhone para reutilizar valor ou resultado.
+        const digits = value.replace(/\D/g, '').slice(0, 11); // Explicação DevIN: Declara variável JavaScript digits para reutilizar valor ou resultado.
+        if (/^0[38]00/.test(digits)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            return digits.slice(0, 4) + (digits.length > 4 ? ' ' + digits.slice(4, 7) : '') + (digits.length > 7 ? ' ' + digits.slice(7) : ''); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if (digits.length <= 2) return digits; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        const rest = digits.slice(2); // Explicação DevIN: Declara variável JavaScript rest para reutilizar valor ou resultado.
+        const prefixLength = rest.length > 8 ? 5 : 4; // Explicação DevIN: Declara variável JavaScript prefixLength para reutilizar valor ou resultado.
+        return '(' + digits.slice(0, 2) + ') ' + rest.slice(0, prefixLength) + (rest.length > prefixLength ? '-' + rest.slice(prefixLength) : ''); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+    }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    for (const [field, mask] of [[cepField, maskCep], [phoneField, maskPhone]]) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
+        if (!field) continue; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        field.value = mask(field.value); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        field.addEventListener('input', () => { field.value = mask(field.value); }); // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
     document.querySelectorAll('[data-job-closure-mode]').forEach((modeSelect) => { // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
         const form = modeSelect.closest('form'); // Explicação DevIN: Declara variável JavaScript form para reutilizar valor ou resultado.
         const dateInput = form?.querySelector('[data-job-closure-date]'); // Explicação DevIN: Declara variável JavaScript dateInput para reutilizar valor ou resultado.
@@ -66,6 +89,7 @@
         const updateClosureFields = () => { // Explicação DevIN: Declara variável JavaScript updateClosureFields para reutilizar valor ou resultado.
             const requiresDate = ['prazo', 'qualquer'].includes(modeSelect.value); // Explicação DevIN: Declara variável JavaScript requiresDate para reutilizar valor ou resultado.
             dateInput.required = requiresDate; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            dateInput.disabled = !requiresDate; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             const dateLabel = dateInput.closest('label'); // Explicação DevIN: Declara variável JavaScript dateLabel para reutilizar valor ou resultado.
             if (dateLabel) dateLabel.hidden = !requiresDate; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             approvedLimit.min = ['limite', 'qualquer'].includes(modeSelect.value) ? '1' : '0'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -73,6 +97,42 @@
 
         modeSelect.addEventListener('change', updateClosureFields); // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
         updateClosureFields(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    // Impede letras, notação científica e sinais nos campos monetários.
+    document.querySelectorAll('[data-job-salary]').forEach((input) => { // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+        input.inputMode = 'decimal'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        input.addEventListener('keydown', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+            if (!event.ctrlKey && !event.metaKey && event.key.length === 1 && !/^[0-9.,]$/.test(event.key)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                event.preventDefault(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        input.addEventListener('beforeinput', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+            if (event.data && /[^0-9.,]/.test(event.data)) event.preventDefault(); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        input.addEventListener('paste', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+            const value = event.clipboardData?.getData('text') || ''; // Explicação DevIN: Declara variável JavaScript value para reutilizar valor ou resultado.
+            if (!/^\d{1,8}(?:[.,]\d{1,2})?$/.test(value.trim())) event.preventDefault(); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    document.querySelectorAll('[data-job-salary], [data-job-approved-limit]').forEach((input) => { // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+        input.addEventListener('focus', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+            if (Number(input.value) === 0) input.select(); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        input.addEventListener('blur', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+            if (input.value === '' && !input.validity.badInput && !input.validity.valueMissing) input.value = '0'; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            if (input.dataset.jobSalary !== undefined && input.value !== '') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                const salary = Number(input.value); // Explicação DevIN: Declara variável JavaScript salary para reutilizar valor ou resultado.
+                if (Number.isFinite(salary) && input.validity.valid) input.value = salary.toFixed(2); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    document.querySelectorAll('[data-job-approved-limit]').forEach((input) => { // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+        input.addEventListener('input', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+            input.value = input.value.replace(/[^\d]/g, ''); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     const messagesLink = document.querySelector('[data-messages-api]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
@@ -87,9 +147,10 @@
             throw new Error(translate(data.mensagem || 'Não foi possível atualizar as mensagens não lidas.')); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        unreadBadge.hidden = data.nao_lidas === 0; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        unreadBadge.textContent = String(data.nao_lidas); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        unreadBadge.setAttribute('aria-label', translate(`${data.nao_lidas} mensagens não lidas`)); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+        const unreadCount = Math.max(0, Number.parseInt(String(data.nao_lidas), 10) || 0); // Explicação DevIN: Declara variável JavaScript unreadCount para reutilizar valor ou resultado.
+        unreadBadge.hidden = unreadCount === 0; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        unreadBadge.textContent = String(unreadCount); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        unreadBadge.setAttribute('aria-label', translate(`${unreadCount} mensagens não lidas`)); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     if (messagesLink) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         refreshMessageCount().catch((error) => console.error(error)); // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
@@ -339,7 +400,12 @@
         const action = detailPanel.querySelector('[data-detail-action]'); // Explicação DevIN: Declara variável JavaScript action para reutilizar valor ou resultado.
         if (action) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             action.hidden = !selectedActionTarget; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            if (selectedActionTarget) action.textContent = translate(card.dataset.detailActionLabel || selectedActionTarget.textContent.trim()); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            if (selectedActionTarget) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                action.textContent = translate(card.dataset.detailActionLabel || selectedActionTarget.textContent.trim()); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+                action.style.backgroundColor = selectedActionTarget.classList.contains('danger') ? '#b42318' : ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            } else { // Explicação DevIN: Define ramo alternativo para condição anterior.
+                action.style.backgroundColor = ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
         const chatAction = detailPanel.querySelector('[data-start-chat]'); // Explicação DevIN: Declara variável JavaScript chatAction para reutilizar valor ou resultado.
@@ -634,7 +700,7 @@
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
             const previewUrl = URL.createObjectURL(photo); // Explicação DevIN: Declara variável JavaScript previewUrl para reutilizar valor ou resultado.
-            document.querySelectorAll('.current-user-avatar').forEach((preview) => { // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+            input.closest('.profile-photo')?.querySelectorAll('.current-user-avatar').forEach((preview) => { // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
                 preview.replaceChildren(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
                 const image = document.createElement('img'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
                 image.src = previewUrl; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -646,8 +712,8 @@
 
     // Loading para qualquer formulário que realmente será enviado.
     document.querySelectorAll('form').forEach((form) => { // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        form.addEventListener('submit', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-            if (form.matches('[data-chat-form]') || form.closest('.jarvis-admin')) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        form.addEventListener('submit', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+            if (event.defaultPrevented || form.matches('[data-chat-form]') || form.closest('.jarvis-admin') || form.closest('[data-support-root]')) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             const submitter = form.querySelector('button[type="submit"]:focus, button[type="submit"]:last-of-type'); // Explicação DevIN: Declara variável JavaScript submitter para reutilizar valor ou resultado.
             if (!submitter || submitter.dataset.loading === 'true') return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             submitter.dataset.loading = 'true'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -663,6 +729,7 @@
     const filterMenu = document.querySelector('[data-filter-menu]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     const resetFiltersButton = document.querySelector('[data-reset-filters]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     const resultLive = document.querySelector('[data-visible-results]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+    const totalCount = resultLive?.parentElement?.querySelector('.result-count'); // Explicação DevIN: Declara variável JavaScript totalCount para reutilizar valor ou resultado.
     const filterSelect = document.querySelector('[data-card-filter]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     const candidateListSearch = searchInput?.hasAttribute('data-candidate-list-search') === true; // Explicação DevIN: Declara variável JavaScript candidateListSearch para reutilizar valor ou resultado.
     const globalEducationFilter = document.querySelector('[data-candidate-global-education]'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
@@ -685,6 +752,10 @@
         .split(/[\r\n,;|]+/).map((item) => item.trim()).filter(Boolean); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
     const cardTags = (card) => String(card.dataset.detailTags || '') // Explicação DevIN: Declara variável JavaScript cardTags para reutilizar valor ou resultado.
         .split('|').map((tag) => tag.trim()).filter(Boolean); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+    const filterTags = (card) => card.hasAttribute('data-filter-tags') // Explicação DevIN: Declara variável JavaScript filterTags para reutilizar valor ou resultado.
+        ? String(card.dataset.filterTags || '').split('|').map((tag) => tag.trim()).filter(Boolean) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+        : cardTags(card); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+    const uniqueNormalized = (items) => [...new Map(items.map((item) => [normalizeSearch(item), item])).values()]; // Explicação DevIN: Declara variável JavaScript uniqueNormalized para reutilizar valor ou resultado.
     const updateCardVisibility = () => { // Explicação DevIN: Declara variável JavaScript updateCardVisibility para reutilizar valor ou resultado.
         /* Compara o termo com texto visível e metadados do card, além da categoria selecionada.
          * A busca é local: não faz uma requisição a cada tecla nem altera dados armazenados. */
@@ -711,7 +782,7 @@
             const matchesSearch = term === '' || (candidateListSearch // Explicação DevIN: Declara variável JavaScript matchesSearch para reutilizar valor ou resultado.
                 ? candidateNameEmail.includes(term) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                 : normalizedSearchableContent.includes(term)); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            const matchesFilter = activeFilter === '' || cardTags(card).includes(activeFilter); // Explicação DevIN: Declara variável JavaScript matchesFilter para reutilizar valor ou resultado.
+            const matchesFilter = activeFilter === '' || filterTags(card).some((tag) => normalizeSearch(tag) === normalizeSearch(activeFilter)); // Explicação DevIN: Declara variável JavaScript matchesFilter para reutilizar valor ou resultado.
             const matchesGlobalCurriculum = globalCurriculumTerm === '' // Explicação DevIN: Declara variável JavaScript matchesGlobalCurriculum para reutilizar valor ou resultado.
                 || normalizeSearch(card.dataset.candidateCurriculum).includes(globalCurriculumTerm); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
             const matchesGlobalEducation = globalEducation === '' // Explicação DevIN: Declara variável JavaScript matchesGlobalEducation para reutilizar valor ou resultado.
@@ -738,6 +809,13 @@
                 || !matchesCourse || !matchesSkill || !matchesExperience; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
         }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+        if (detailCards.some((card) => card.hidden && card.classList.contains('selecionado'))) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            clearDetail(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            detailPanel?.classList.remove('mobile-detail-open'); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            detailPanel?.removeAttribute('role'); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            detailPanel?.removeAttribute('aria-modal'); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
         const hasActiveSearch = hasGlobalCandidateFilters || (!candidateListSearch && (term !== '' || activeFilter !== '')); // Explicação DevIN: Declara variável JavaScript hasActiveSearch para reutilizar valor ou resultado.
         const hasVisibleCards = detailCards.some((card) => !card.hidden); // Explicação DevIN: Declara variável JavaScript hasVisibleCards para reutilizar valor ou resultado.
         const visibleCardCount = detailCards.filter((card) => !card.hidden).length; // Explicação DevIN: Declara variável JavaScript visibleCardCount para reutilizar valor ou resultado.
@@ -748,6 +826,7 @@
             const lang = document.documentElement.lang; // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
             const word = lang === 'en' ? (visibleCardCount === 1 ? 'result' : 'results') : (visibleCardCount === 1 ? 'resultado' : 'resultados'); // Explicação DevIN: Declara variável JavaScript word para reutilizar valor ou resultado.
             resultLive.textContent = anyFilterActive ? visibleCardCount + ' ' + word : ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            if (totalCount) totalCount.style.display = anyFilterActive ? 'none' : ''; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         if (searchEmptyState) searchEmptyState.hidden = !hasActiveSearch || hasVisibleCards; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         candidatePanels.forEach((panel) => { // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
@@ -789,7 +868,7 @@
             const select = panel.querySelector(selector); // Explicação DevIN: Declara variável JavaScript select para reutilizar valor ou resultado.
             if (!select) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 
-            const items = [...new Set(candidateCards.flatMap((card) => splitCandidateFilterItems(card.dataset[attribute])))] // Explicação DevIN: Declara variável JavaScript items para reutilizar valor ou resultado.
+            const items = uniqueNormalized(candidateCards.flatMap((card) => splitCandidateFilterItems(card.dataset[attribute]))) // Explicação DevIN: Declara variável JavaScript items para reutilizar valor ou resultado.
                 .sort((first, second) => first.localeCompare(second, interfaceLocale)); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
             const defaultOption = document.createElement('option'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
             defaultOption.value = ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -808,8 +887,8 @@
 
     if (filterSelect) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         // Monta as opções de filtro com as tags existentes nos cartões renderizados.
-        const tags = [...new Set(detailCards.flatMap(cardTags))] // Explicação DevIN: Declara variável JavaScript tags para reutilizar valor ou resultado.
-            .filter((tag) => !candidateListSearch || tag !== 'Candidatura') // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+        const tags = uniqueNormalized(detailCards.flatMap(filterTags)) // Explicação DevIN: Declara variável JavaScript tags para reutilizar valor ou resultado.
+            .filter((tag) => tag !== 'Candidatura') // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
             .sort((first, second) => first.localeCompare(second, 'pt-BR')); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
         const options = ['', ...tags].map((tag) => { // Explicação DevIN: Declara variável JavaScript options para reutilizar valor ou resultado.
             const option = document.createElement('option'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.

@@ -207,6 +207,10 @@ function resumirConversasChat(array $mensagens, array $ator, array $conversas = 
             continue; // Explicação DevIN: Controla a continuação ou saída de laço/seleção.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+        if (!empty($mensagem['apagada_para_todos']) || trim((string) ($mensagem['mensagem'] ?? '')) === '') { // Mensagens apagadas não devem gerar notificações.
+            continue;
+        }
+
         $remetenteEhAtor = $mensagem['remetente_tipo'] === $ator['tipo'] // Explicação DevIN: Atribui um valor à variável PHP $remetenteEhAtor.
             && (int) $mensagem['remetente_id'] === $ator['id']; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
         $destinatarioEhAtor = $mensagem['destinatario_tipo'] === $ator['tipo'] // Explicação DevIN: Atribui um valor à variável PHP $destinatarioEhAtor.
@@ -224,7 +228,7 @@ function resumirConversasChat(array $mensagens, array $ator, array $conversas = 
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
         $contatos[$chave]['ultima_mensagem_id'] = max($contatos[$chave]['ultima_mensagem_id'], $idMensagem); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        if ($destinatarioEhAtor && $mensagem['lida_em'] === null) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        if ($destinatarioEhAtor && ($mensagem['lida_em'] ?? null) === null) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             $contatos[$chave]['nao_lidas']++; // Explicação DevIN: Continua expressão ou bloco pertencente a função resumirConversasChat.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -236,7 +240,7 @@ function resumirConversasChat(array $mensagens, array $ator, array $conversas = 
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
 // Detalhe DevIN: Método resumirArmazenamentoChat: encapsula uma responsabilidade reutilizável do módulo no contexto de operar mensagens do sistema. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-function resumirArmazenamentoChat(array $ator): array // Explicação DevIN: Declara função/método resumirArmazenamentoChat, com seus parâmetros e comportamento.
+function resumirArmazenamentoChat(mysqli $conn, array $ator): array // Explicação DevIN: Declara função/método resumirArmazenamentoChat, com seus parâmetros e comportamento.
 { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     $mensagens = acessarArmazenamentoMensagens(static fn (array &$armazenadas): array => $armazenadas); // Explicação DevIN: Atribui um valor à variável PHP $mensagens.
     $conversas = acessarArmazenamentoMensagens( // Explicação DevIN: Atribui um valor à variável PHP $conversas.
@@ -244,7 +248,9 @@ function resumirArmazenamentoChat(array $ator): array // Explicação DevIN: Dec
         'conversas' // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
     ); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-    return resumirConversasChat($mensagens, $ator, $conversas); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+    $resumo = resumirConversasChat($mensagens, $ator, $conversas); // Explicação DevIN: Resume as conversas existentes no armazenamento.
+    $resumo['nao_lidas'] = array_sum(array_column($resumo['contatos'], 'nao_lidas'));
+    return $resumo;
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
 // Detalhe DevIN: Método buscarUsuarioChat: encapsula uma responsabilidade reutilizável do módulo no contexto de operar mensagens do sistema. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
@@ -286,11 +292,22 @@ function destinatarioValido(mysqli $conn, array $ator, string $tipo, int $id): a
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
 // Detalhe DevIN: Método atorTemConversaChat: encapsula uma responsabilidade reutilizável do módulo no contexto de operar mensagens do sistema. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-function atorTemConversaChat(array $ator, string $tipo, int $id): bool // Explicação DevIN: Declara função/método atorTemConversaChat, com seus parâmetros e comportamento.
+function atorTemConversaChat(mysqli $conn, array $ator, string $tipo, int $id): bool // Explicação DevIN: Declara função/método atorTemConversaChat, com seus parâmetros e comportamento.
 { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    $resumo = resumirArmazenamentoChat($ator); // Explicação DevIN: Atribui um valor à variável PHP $resumo.
+    $resumo = resumirArmazenamentoChat($conn, $ator); // Explicação DevIN: Atribui um valor à variável PHP $resumo.
     return isset($resumo['contatos'][$tipo . ':' . $id]); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+function validarConversaChat(mysqli $conn, array $ator, string $tipo, int $id): void
+{
+    if (!validarTipoChat($tipo) || $id < 1 || ($tipo === $ator['tipo'] && $id === $ator['id'])) {
+        throw new InvalidArgumentException('Parâmetros da conversa inválidos.');
+    }
+
+    if (buscarUsuarioChat($conn, $tipo, $id) === null && !atorTemConversaChat($conn, $ator, $tipo, $id)) {
+        responderMensagens(['sucesso' => false, 'mensagem' => 'Este perfil não está disponível.'], 404);
+    }
+}
 
 try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
     $ator = requireWebAuth(); // Explicação DevIN: Atribui um valor à variável PHP $ator.
@@ -311,23 +328,22 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
                 if ( // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                     ($tipo === $ator['tipo'] && $id === $ator['id']) // Explicação DevIN: Continua expressão ou bloco pertencente a função atorTemConversaChat.
-                    || !atorTemConversaChat($ator, $tipo, $id) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+                    || !atorTemConversaChat($conn, $ator, $tipo, $id) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                 ) { // Explicação DevIN: Continua expressão ou bloco pertencente a função atorTemConversaChat.
                     responderMensagens(['sucesso' => false, 'mensagem' => 'Este perfil não está disponível.'], 404); // Explicação DevIN: Continua expressão ou bloco pertencente a função atorTemConversaChat.
                 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
                 $perfil = buscarUsuarioChat($conn, $tipo, $id); // Explicação DevIN: Atribui um valor à variável PHP $perfil.
-                if ($perfil === null) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                    responderMensagens(['sucesso' => false, 'mensagem' => 'Este perfil não está disponível.'], 404); // Explicação DevIN: Continua expressão ou bloco pertencente a função atorTemConversaChat.
-                } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+                $contaExcluida = $perfil === null;
 
                 responderMensagens([ // Explicação DevIN: Continua expressão ou bloco pertencente a função atorTemConversaChat.
                     'sucesso' => true, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                     'perfil' => [ // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-                        'id' => (int) $perfil['id'], // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+                        'id' => $id, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                         'tipo' => $tipo, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-                        'nome' => (string) $perfil['nome'], // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+                        'nome' => $contaExcluida ? 'Conta excluída' : (string) $perfil['nome'],
                         'rotulo' => $tipo === 'pessoa' ? 'Pessoa' : 'Empresa', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+                        'excluida' => $contaExcluida,
                     ], // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
                 ]); // Explicação DevIN: Finaliza expressão, lista, função ou bloco sintático.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -344,7 +360,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
                 if ( // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                     ($tipo !== $ator['tipo'] || $id !== $ator['id']) // Explicação DevIN: Continua expressão ou bloco pertencente a função atorTemConversaChat.
-                    && !atorTemConversaChat($ator, $tipo, $id) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+                    && !atorTemConversaChat($conn, $ator, $tipo, $id) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                 ) { // Explicação DevIN: Continua expressão ou bloco pertencente a função atorTemConversaChat.
                     http_response_code(404); // Explicação DevIN: Ajusta cabeçalho, sessão ou resposta HTTP do servidor.
                     exit; // Explicação DevIN: Continua expressão ou bloco pertencente a função atorTemConversaChat.
@@ -440,14 +456,12 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
             if ($acao === 'contatos') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                $resumo = resumirArmazenamentoChat($ator); // Explicação DevIN: Atribui um valor à variável PHP $resumo.
+                $resumo = resumirArmazenamentoChat($conn, $ator); // Explicação DevIN: Atribui um valor à variável PHP $resumo.
                 $contatos = []; // Explicação DevIN: Atribui um valor à variável PHP $contatos.
                 foreach ($resumo['contatos'] as $chave => $infoContato) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
                     [$tipoContato, $idContato] = explode(':', $chave, 2); // Explicação DevIN: Continua expressão ou bloco pertencente a função atorTemConversaChat.
                     $usuario = buscarUsuarioChat($conn, $tipoContato, (int) $idContato); // Explicação DevIN: Atribui um valor à variável PHP $usuario.
-                    if ($usuario === null) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                        continue; // Explicação DevIN: Controla a continuação ou saída de laço/seleção.
-                    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+                    $contaExcluida = $usuario === null;
                     switch ($tipoContato) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
                         case 'pessoa': // Explicação DevIN: Define um dos caminhos possíveis de uma seleção de casos.
                             $rotuloContato = 'Pessoa'; // Explicação DevIN: Atribui um valor à variável PHP $rotuloContato.
@@ -462,12 +476,13 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                             $rotuloContato = 'Contato'; // Explicação DevIN: Atribui um valor à variável PHP $rotuloContato.
                     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
                     $contatos[] = [ // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-                        'id' => (int) $usuario['id'], // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+                        'id' => (int) $idContato, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                         'tipo' => $tipoContato, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-                        'nome' => (string) $usuario['nome'], // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+                        'nome' => $contaExcluida ? 'Conta excluída' : (string) $usuario['nome'],
                         'rotulo' => $rotuloContato, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                         'ultima_mensagem_id' => $infoContato['ultima_mensagem_id'], // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                         'nao_lidas' => $infoContato['nao_lidas'], // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+                        'excluida' => $contaExcluida,
                     ]; // Explicação DevIN: Finaliza expressão, lista, função ou bloco sintático.
                 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
@@ -483,7 +498,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
             if ($acao === 'nao_lidas') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                $resumo = resumirArmazenamentoChat($ator); // Explicação DevIN: Atribui um valor à variável PHP $resumo.
+                $resumo = resumirArmazenamentoChat($conn, $ator); // Explicação DevIN: Atribui um valor à variável PHP $resumo.
                 responderMensagens(['sucesso' => true, 'nao_lidas' => $resumo['nao_lidas']]); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
@@ -495,7 +510,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                     throw new InvalidArgumentException('Parâmetros da conversa inválidos.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
                 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
                 if (!($tipo === 'sistema' && $id === 0)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                    destinatarioValido($conn, $ator, $tipo, $id); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
+                    validarConversaChat($conn, $ator, $tipo, $id);
                 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
                 $resultado = acessarArmazenamentoMensagens(static function (array &$armazenadas) use ($ator, $tipo, $id, $depoisDe): array { // Explicação DevIN: Define função anônima usada como operação ou callback.
@@ -524,7 +539,6 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                     foreach ($armazenadas as &$mensagem) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
                         if ( // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                             !isset($mensagem['remetente_tipo'], $mensagem['remetente_id'], $mensagem['destinatario_tipo'], $mensagem['destinatario_id']) // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-                            || !array_key_exists('lida_em', $mensagem) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                         ) { // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
                             continue; // Explicação DevIN: Controla a continuação ou saída de laço/seleção.
                         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -534,7 +548,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                             && (int) $mensagem['remetente_id'] === $id // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                             && $mensagem['destinatario_tipo'] === $ator['tipo'] // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                             && (int) $mensagem['destinatario_id'] === $ator['id'] // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-                            && $mensagem['lida_em'] === null // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+                            && ($mensagem['lida_em'] ?? null) === null // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
                         ) { // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
                             $mensagem['lida_em'] = date(DATE_ATOM); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -601,7 +615,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
             if ( // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 ($tipo === $ator['tipo'] && $id === $ator['id']) // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-                || !atorTemConversaChat($ator, $tipo, $id) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+                || !atorTemConversaChat($conn, $ator, $tipo, $id) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
             ) { // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
                 responderMensagens(['sucesso' => false, 'mensagem' => 'Este perfil não está disponível para denúncia.'], 404); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -649,8 +663,17 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 throw new InvalidArgumentException('Parâmetros da conversa inválidos.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-            $destinatario = destinatarioValido($conn, $ator, $tipo, $id); // Explicação DevIN: Atribui um valor à variável PHP $destinatario.
-            registrarConversaChat($ator, $tipo, $id); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
+            $destinatario = buscarUsuarioChat($conn, $tipo, $id);
+            $contaExcluida = $destinatario === null;
+            if ($contaExcluida) {
+                if (!atorTemConversaChat($conn, $ator, $tipo, $id)) {
+                    responderMensagens(['sucesso' => false, 'mensagem' => 'Este perfil não está disponível.'], 404);
+                }
+                $destinatario = ['nome' => 'Conta excluída'];
+            } else {
+                $destinatario = destinatarioValido($conn, $ator, $tipo, $id);
+                registrarConversaChat($ator, $tipo, $id);
+            }
             responderMensagens([ // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
                 'sucesso' => true, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                 'contato' => [ // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -660,6 +683,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                     'rotulo' => $tipo === 'pessoa' ? 'Pessoa' : 'Empresa', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                     'nao_lidas' => 0, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                     'ultima_mensagem_id' => 0, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+                    'excluida' => $contaExcluida,
                 ], // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
             ]); // Explicação DevIN: Finaliza expressão, lista, função ou bloco sintático.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -760,7 +784,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 throw new InvalidArgumentException('Parâmetros da conversa inválidos.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
             if (!($tipo === 'sistema' && $id === 0)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                destinatarioValido($conn, $ator, $tipo, $id); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
+                validarConversaChat($conn, $ator, $tipo, $id);
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
             acessarArmazenamentoMensagens(static function (array &$armazenadas) use ($ator, $tipo, $id): void { // Explicação DevIN: Define função anônima usada como operação ou callback.

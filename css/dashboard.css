@@ -1345,7 +1345,7 @@ a { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de eleme
     gap: 4px; /* Explicação DevIN: Define espaçamento entre itens por meio da propriedade CSS gap. */
     color: #334155; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
     font-size: 12px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-    font-weight: 600; /* Explicação DevIN: Define peso tipográfico por meio da propriedade CSS font-weight. */
+    font-weight: 500; /* Explicação DevIN: Define peso tipográfico por meio da propriedade CSS font-weight. */
 } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
 
 .create-job-form input, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
@@ -1356,12 +1356,18 @@ a { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de eleme
     padding: 8px; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
     font: inherit; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS font. */
     font-size: 12px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
+    font-weight: 400;
 } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
 
 .create-job-form textarea { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
     min-height: 80px; /* Explicação DevIN: Define altura mínima por meio da propriedade CSS min-height. */
     resize: vertical; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS resize. */
 } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+
+.create-job-form input::placeholder,
+.create-job-form textarea::placeholder {
+    font-weight: 400;
+}
 
 .create-job-form .btn { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
     justify-self: start; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS justify-self. */
@@ -1425,8 +1431,9 @@ a { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de eleme
     box-shadow: 0 12px 24px rgba(15, 23, 42, .16); /* Explicação DevIN: Define sombra por meio da propriedade CSS box-shadow. */
 } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
 
-.edit-job-form label { display: grid; gap: 4px; font-size: 11px; font-weight: 600; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.edit-job-form input, .edit-job-form textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px; font: inherit; font-size: 11px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.edit-job-form label { display: grid; gap: 4px; font-size: 11px; font-weight: 500; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.edit-job-form input, .edit-job-form textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px; font: inherit; font-size: 11px; font-weight: 400; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.edit-job-form input::placeholder, .edit-job-form textarea::placeholder { font-weight: 400; }
 .edit-job-form textarea { min-height: 70px; resize: vertical; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .edit-job-form .btn { justify-self: start; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 

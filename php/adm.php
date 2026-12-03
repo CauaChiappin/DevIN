@@ -14,6 +14,7 @@ declare(strict_types=1); // Explicação DevIN: Habilita a verificação estrita
 require_once __DIR__ . '/middlewares/auth.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/ProfileController.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/JobReports.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
+require_once __DIR__ . '/controllers/JobSchema.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/ProfileReports.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/helpers.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/controllers/Security/AdminGate.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
@@ -24,14 +25,15 @@ $usuarioAtual = requireWebAuth('adm'); // Explicação DevIN: Atribui um valor �
 $tipo    = 'adm'; // Explicação DevIN: Atribui um valor à variável PHP $tipo.
 $nome    = $_SESSION['usuario_nome']  ?? 'Administrador'; // Explicação DevIN: Atribui um valor à variável PHP $nome.
 $email   = $_SESSION['usuario_email'] ?? 'adm@devin.com'; // Explicação DevIN: Atribui um valor à variável PHP $email.
-$pagina  = requestString($_GET, 'pagina'); // Explicação DevIN: Atribui um valor à variável PHP $pagina.
+$pagina  = requestString($_GET, 'pagina'); // Detalhe DevIN: Identifica a página solicitada na navegação ADM.
+if ($pagina === 'estatisticas') $pagina = 'inicio'; // Detalhe DevIN: Links antigos de Estatísticas exibem o novo Início do ADM.
 $categoriaReport = requestString($_GET, 'categoria'); // Explicação DevIN: Atribui um valor à variável PHP $categoriaReport.
 $categoriasReport = ['vagas', 'empresas', 'pessoas']; // Explicação DevIN: Atribui um valor à variável PHP $categoriasReport.
 if (!in_array($categoriaReport, $categoriasReport, true)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     $categoriaReport = 'vagas'; // Explicação DevIN: Atribui um valor à variável PHP $categoriaReport.
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-$paginasPermitidas = ['inicio', 'estatisticas', 'candidatos', 'posts', 'reports', 'suporte', 'sobre', 'perfil']; // Explicação DevIN: Atribui um valor à variável PHP $paginasPermitidas.
+$paginasPermitidas = ['inicio', 'empresas', 'candidatos', 'posts', 'reports', 'suporte', 'sobre', 'perfil']; // Detalhe DevIN: Atribui um valor à variável PHP $paginasPermitidas.
 if (!in_array($pagina, $paginasPermitidas, true)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     // Usa uma lista permitida para evitar que a URL selecione páginas arbitrárias.
     $pagina = 'inicio'; // Explicação DevIN: Atribui um valor à variável PHP $pagina.
@@ -84,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
             $_SESSION['admin_success'] = 'Registro excluído com sucesso.'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            header('Location: adm.php?pagina=' . ($action === 'admin_delete_vaga' ? 'posts' : ($action === 'admin_delete_empresa' ? 'inicio' : 'candidatos'))); // Explicação DevIN: Ajusta cabeçalho, sessão ou resposta HTTP do servidor.
+            header('Location: adm.php?pagina=' . ($action === 'admin_delete_vaga' ? 'posts' : ($action === 'admin_delete_empresa' ? 'empresas' : 'candidatos'))); // Detalhe DevIN: Ajusta cabeçalho, sessão ou resposta HTTP do servidor.
             exit; // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
@@ -166,7 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Explicação DevIN: Inicia desvi
             header('Location: adm.php?pagina=' . rawurlencode($pagina) . '&configuracoes=1'); // Explicação DevIN: Ajusta cabeçalho, sessão ou resposta HTTP do servidor.
         } elseif (str_starts_with($action, 'admin_delete_')) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             $_SESSION['admin_error'] = 'Não foi possível excluir o registro. Ele pode possuir dados vinculados no sistema.'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            header('Location: adm.php?pagina=' . ($action === 'admin_delete_vaga' ? 'posts' : ($action === 'admin_delete_empresa' ? 'inicio' : 'candidatos'))); // Explicação DevIN: Ajusta cabeçalho, sessão ou resposta HTTP do servidor.
+            header('Location: adm.php?pagina=' . ($action === 'admin_delete_vaga' ? 'posts' : ($action === 'admin_delete_empresa' ? 'empresas' : 'candidatos'))); // Detalhe DevIN: Ajusta cabeçalho, sessão ou resposta HTTP do servidor.
         } elseif ($action === 'resolve_job_report') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             $_SESSION['admin_error'] = $exception instanceof InvalidArgumentException // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 ? $exception->getMessage() // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
@@ -240,8 +242,10 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
 
         // Consulta as vagas apenas na aba responsável por moderá-las.
         if ($pagina === 'posts') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            ensureJobCompensationSchema($conn); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
             $resultVagas = $conn->query("
-                SELECT v.id_vaga AS id, v.titulo, COALESCE(v.descricao, '') AS descricao, e.nome AS empresa
+                SELECT v.id_vaga AS id, v.titulo, COALESCE(v.descricao, '') AS descricao, e.nome AS empresa,
+                       v.salario_mensal, v.limite_aprovados, v.tempo_vaga, v.data_encerramento, v.encerrada_em
                 FROM vagas v
                 INNER JOIN empresa e ON e.id_empresa = v.id_empresa
                 ORDER BY v.id_vaga DESC
@@ -340,8 +344,8 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
             </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
 
             <nav class="menu-principal" aria-label="Menu principal"> <!-- Explicação DevIN: Declara navegação. Inclui atributos de acessibilidade. -->
-                <a class="<?= ativo($pagina, 'inicio') ?>" href="adm.php?pagina=inicio"><?= dashboardIcon('building') ?><span class="menu-text">Empresas</span></a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
-                <a class="<?= ativo($pagina, 'estatisticas') ?>" href="adm.php?pagina=estatisticas"><?= dashboardIcon('file') ?><span class="menu-text">Estatísticas</span></a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
+                <a class="<?= ativo($pagina, 'inicio') ?>" href="adm.php?pagina=inicio" aria-current="<?= $pagina === 'inicio' ? 'page' : 'false' ?>"><?= dashboardIcon('home') ?><span class="menu-text">Início</span></a> <!-- Detalhe DevIN: Abre o painel estatístico como página inicial com ícone de casinha. -->
+                <a class="<?= ativo($pagina, 'empresas') ?>" href="adm.php?pagina=empresas"><?= dashboardIcon('building') ?><span class="menu-text">Empresas</span></a> <!-- Detalhe DevIN: Mantém as empresas em uma seção administrativa exclusiva. -->
                 <a class="<?= ativo($pagina, 'posts') ?>" href="adm.php?pagina=posts"><?= dashboardIcon('briefcase') ?><span class="menu-text">Vagas</span></a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                 <a class="<?= ativo($pagina, 'candidatos') ?>" href="adm.php?pagina=candidatos"><?= dashboardIcon('user') ?><span class="menu-text">Pessoas</span></a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                 <a class="<?= ativo($pagina, 'reports') ?>" href="adm.php?pagina=reports"><?= dashboardIcon('flag') ?><span class="menu-text">Reports</span></a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
@@ -354,8 +358,8 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 <details class="perfil-dropdown"> <!-- Explicação DevIN: Declara elemento de marcação. -->
                     <summary class="perfil-link"><?= profileAvatar($perfilAtual, 'avatar-mini') ?><span class="menu-text">Perfil</span></summary> <!-- Explicação DevIN: Declara elemento de marcação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                     <div class="perfil-menu"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <button type="button" data-open-profile><?= profileAvatar($perfilAtual, 'avatar-foto') ?><span class="menu-text">Meu perfil</span></button> <!-- Explicação DevIN: Declara botão de ação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
-                        <button type="button" data-open-settings><?= dashboardIcon('settings') ?><span class="menu-text">Configurações</span></button> <!-- Explicação DevIN: Declara botão de ação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
+                        <button type="button" data-open-profile aria-label="Meu perfil"><?= profileAvatar($perfilAtual, 'avatar-foto') ?><span class="menu-text">Meu perfil</span></button> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
+                        <button type="button" data-open-settings aria-label="Configurações"><?= dashboardIcon('settings') ?><span class="menu-text">Configurações</span></button> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                         <a href="JarvisT.php"><?= dashboardIcon('settings') ?><span class="menu-text">Configurar Token 2</span></a> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. A linha reúne múltiplos elementos. -->
                     </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
                 </details> <!-- Explicação DevIN: Fecha elemento details do documento. -->
@@ -377,14 +381,14 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
             <?php endif; ?>
 
-            <?php if (!in_array($pagina, ['sobre', 'suporte', 'estatisticas'], true)): ?>
+            <?php if (!in_array($pagina, ['sobre', 'suporte', 'inicio'], true)): ?> <!-- Detalhe DevIN: Compõe a navegação autorizada do dashboard. -->
                 <?= dashboardListHeader( // Explicação DevIN: Combina execução de código com conteúdo HTML gerado dinamicamente.
                     $pagina, // Explicação DevIN: Continua expressão ou bloco pertencente a marcação button.
                     $pagina === 'candidatos' ? 'Pessoas' : ($pagina === 'posts' ? 'Vagas' : ($pagina === 'reports' ? 'Reports de ' . $categoriaReport : ($pagina === 'perfil' ? 'Perfil' : 'Empresas'))), // Explicação DevIN: Atribui um valor à variável PHP $pagina.
-                    $pagina === 'inicio' ? 'Pesquisar empresas por nome ou e-mail...' : ($pagina === 'posts' ? 'Pesquisar vagas por título ou empresa...' : 'Pesquisar por nome ou habilidade...'), // Explicação DevIN: Atribui um valor à variável PHP $pagina.
-                    $pagina === 'candidatos' ? count($usuariosAdmin) . ' candidatos' : ($pagina === 'posts' ? count($vagasAdmin) . ' vagas' : ($pagina === 'reports' ? $totalReportsAdmin . ' reports' : ($pagina === 'inicio' ? count($empresasAdmin) . ' empresas' : ''))) // Explicação DevIN: Atribui um valor à variável PHP $pagina.
+                    $pagina === 'empresas' ? 'Pesquisar empresas por nome ou e-mail...' : ($pagina === 'posts' ? 'Pesquisar vagas por título ou empresa...' : 'Pesquisar por nome ou habilidade...'), // Detalhe DevIN: Atribui um valor à variável PHP $pagina.
+                    $pagina === 'candidatos' ? count($usuariosAdmin) . ' candidatos' : ($pagina === 'posts' ? count($vagasAdmin) . ' vagas' : ($pagina === 'reports' ? $totalReportsAdmin . ' reports' : ($pagina === 'empresas' ? count($empresasAdmin) . ' empresas' : ''))) // Detalhe DevIN: Atribui um valor à variável PHP $pagina.
                 ) ?>
-                <?php if (in_array($pagina, ['inicio', 'candidatos', 'posts', 'reports'], true)): ?>
+                <?php if (in_array($pagina, ['empresas', 'candidatos', 'posts', 'reports'], true)): ?> <!-- Detalhe DevIN: Compõe a navegação autorizada do dashboard. -->
                     <?php if ($pagina === 'reports'): ?>
                         <nav class="report-folders" aria-label="Categorias de denúncias"> <!-- Explicação DevIN: Declara navegação. Inclui atributos de acessibilidade. -->
                             <a class="<?= $categoriaReport === 'vagas' ? 'ativo' : '' ?>" href="adm.php?pagina=reports&categoria=vagas"> <!-- Explicação DevIN: Declara link de navegação. Contém dado dinâmico processado pelo PHP. -->
@@ -404,7 +408,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 <?php endif; ?>
             <?php endif; ?>
 
-            <?php if ($pagina === 'estatisticas'): ?>
+            <?php if ($pagina === 'inicio'): ?> <!-- Detalhe DevIN: Compõe a navegação autorizada do dashboard. -->
                 <?php require __DIR__ . '/components/admin-overview.php'; ?>
             <?php elseif ($pagina === 'suporte'): ?>
                 <?php require __DIR__ . '/components/support-admin.php'; ?>
@@ -429,7 +433,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 <?php if (!$usuariosAdmin): ?><p class="empty-state">Nenhum candidato cadastrado.</p><?php endif; ?>
                 <?php foreach ($usuariosAdmin as $usuario): ?>
                     <?php $detalhesCandidato = dashboardCandidateDetails($usuario); ?>
-                    <article class="item-card" data-detail="<?= h($detalhesCandidato['summary']) ?>" data-detail-name="<?= h($detalhesCandidato['name']) ?>" data-detail-summary="<?= h($detalhesCandidato['summary']) ?>" data-detail-role="Candidato DevIN" data-detail-tags="<?= h($detalhesCandidato['tags']) ?>" data-detail-experience="<?= h($detalhesCandidato['experience']) ?>" data-detail-action-label="Excluir registro"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
+                    <article class="item-card" data-detail="<?= h($detalhesCandidato['summary']) ?>" data-detail-name="<?= h($detalhesCandidato['name']) ?>" data-detail-summary="<?= h($detalhesCandidato['summary']) ?>" data-detail-role="Candidato DevIN" data-detail-tags="<?= h($detalhesCandidato['tags']) ?>" data-filter-tags="<?= h('Candidato|' . ($usuario['grau_de_escolaridade'] ?: 'Formação não informada')) ?>" data-detail-experience="<?= h($detalhesCandidato['experience']) ?>" data-detail-action-label="Excluir registro"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
                         <span class="card-avatar"><?= dashboardIcon('user') ?></span> <!-- Explicação DevIN: Declara trecho em linha. Contém dado dinâmico processado pelo PHP. -->
                         <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
                             <h2><?= h($usuario['nome']) ?></h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. Contém dado dinâmico processado pelo PHP. -->
@@ -447,12 +451,18 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
             <?php elseif ($pagina === 'posts'): ?>
                 <?php if (!$vagasAdmin): ?><p class="empty-state">Nenhuma vaga publicada.</p><?php endif; ?>
                 <?php foreach ($vagasAdmin as $vaga): ?>
-                    <article class="item-card" data-detail="<?= h($vaga['descricao'] ?: 'Sem descrição informada.') ?>" data-job-title="<?= h($vaga['titulo']) ?>" data-detail-role="<?= h('Vaga publicada por ' . $vaga['empresa']) ?>" data-detail-tags="Vaga|<?= h($vaga['empresa']) ?>" data-detail-experience="Publicação::Registro da vaga na plataforma" data-detail-action-label="Excluir vaga"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
+                    <?php // Explicação DevIN: Abre código PHP interpretado no servidor.
+                    $salarioExibido = (float)$vaga['salario_mensal'] > 0 ? 'R$ ' . number_format((float)$vaga['salario_mensal'], 2, ',', '.') : 'A combinar'; // Explicação DevIN: Atribui um valor à variável PHP $salarioExibido.
+                    $limiteExibido = (int)$vaga['limite_aprovados'] > 0 ? (string)$vaga['limite_aprovados'] : 'Sem limite'; // Explicação DevIN: Atribui um valor à variável PHP $limiteExibido.
+                    $encerramentoExibido = !empty($vaga['data_encerramento']) ? date('d/m/Y H:i', strtotime($vaga['data_encerramento'])) : 'Sem prazo'; // Explicação DevIN: Atribui um valor à variável PHP $encerramentoExibido.
+                    $vagaStatus = !empty($vaga['encerrada_em']) ? 'Encerrada' : 'Publicada'; // Explicação DevIN: Atribui um valor à variável PHP $vagaStatus.
+                    ?>
+                    <article class="item-card" data-detail="<?= h($vaga['descricao'] ?: 'Sem descrição informada.') ?>" data-job-title="<?= h($vaga['titulo']) ?>" data-detail-role="<?= h('Vaga publicada por ' . $vaga['empresa']) ?>" data-detail-tags="Vaga|<?= h($vaga['empresa'] . '|' . $vagaStatus) ?>" data-detail-meta="<?= h($vagaStatus) ?>" data-detail-experience="<?= h('Publicação::' . date('d/m/Y', strtotime($vaga['tempo_vaga'])) . '|Salário mensal::' . $salarioExibido . '|Limite de vagas::' . $limiteExibido . '|Encerramento::' . $encerramentoExibido) ?>" data-detail-action-label="Excluir vaga"> <!-- Explicação DevIN: Declara conteúdo independente. Contém dado dinâmico processado pelo PHP. -->
                         <span class="card-avatar"><?= dashboardIcon('briefcase') ?></span> <!-- Explicação DevIN: Declara trecho em linha. Contém dado dinâmico processado pelo PHP. -->
                         <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
                             <h2><?= h($vaga['titulo']) ?></h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. Contém dado dinâmico processado pelo PHP. -->
                             <p><?= h($vaga['empresa']) ?> · <?= h($vaga['descricao'] ?: 'Sem descrição informada.') ?></p> <!-- Explicação DevIN: Declara parágrafo. Contém dado dinâmico processado pelo PHP. -->
-                            <?= dashboardCardTags('Vaga|' . $vaga['empresa']) ?>
+                            <?= dashboardCardTags('Vaga|' . $vaga['empresa'] . '|' . $vagaStatus) ?>
                         </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
                         <form method="post" onsubmit="return confirm('Excluir esta vaga?');"> <!-- Explicação DevIN: Declara formulário de entrada de dados. Vincula um evento da interface. -->
                             <input type="hidden" name="action" value="admin_delete_vaga"> <!-- Explicação DevIN: Declara campo de entrada. -->
@@ -547,23 +557,23 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                         ?>
                         <article class="item-card report-card profile-report-card"
                             data-detail="<?= h($report['detalhes']) ?>"
-                            data-detail-name="<?= h($report['nome_denunciado']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-card <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-report-id="<?= (int) $report['id'] ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-report-created-at="<?= h(date('d/m/Y H:i', strtotime($report['criado_em']))) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-report-target-id="<?= (int) $report['id_denunciado'] ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-role="<?= h($rotuloPerfilReport) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reporter="<?= h($report['nome_denunciante']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reporter-email="<?= h($report['email_denunciante'] ?? '') ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reporter-type="<?= h($tipoDenunciante) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reporter-id="<?= (int) $report['id_denunciante'] ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-target-email="<?= h($report['email_denunciado'] ?? '') ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-target-cnpj="<?= h($report['cnpj_denunciado'] ?? '') ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-reason="<?= h($motivosPerfilReport[$report['motivo']] ?? $report['motivo']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-message="<?= h($report['detalhes']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-profile-report-analysis="<?= h($report['status'] === 'pendente' ? 'Aguardando decisão' : (string) $report['parecer']) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-detail-tags="<?= h($rotuloPerfilReport . '|' . $statusPerfilReport) ?>" <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                            data-report-decision="<?= $report['status'] === 'pendente' ? 'true' : 'false' ?>"> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                            data-detail-name="<?= h($report['nome_denunciado']) ?>"
+                            data-profile-report-card
+                            data-report-id="<?= (int) $report['id'] ?>"
+                            data-report-created-at="<?= h(date('d/m/Y H:i', strtotime($report['criado_em']))) ?>"
+                            data-report-target-id="<?= (int) $report['id_denunciado'] ?>"
+                            data-profile-report-role="<?= h($rotuloPerfilReport) ?>"
+                            data-profile-report-reporter="<?= h($report['nome_denunciante']) ?>"
+                            data-profile-report-reporter-email="<?= h($report['email_denunciante'] ?? '') ?>"
+                            data-profile-report-reporter-type="<?= h($tipoDenunciante) ?>"
+                            data-profile-report-reporter-id="<?= (int) $report['id_denunciante'] ?>"
+                            data-profile-report-target-email="<?= h($report['email_denunciado'] ?? '') ?>"
+                            data-profile-report-target-cnpj="<?= h($report['cnpj_denunciado'] ?? '') ?>"
+                            data-profile-report-reason="<?= h($motivosPerfilReport[$report['motivo']] ?? $report['motivo']) ?>"
+                            data-profile-report-message="<?= h($report['detalhes']) ?>"
+                            data-profile-report-analysis="<?= h($report['status'] === 'pendente' ? 'Aguardando decisão' : (string) $report['parecer']) ?>"
+                            data-detail-tags="<?= h($rotuloPerfilReport . '|' . $statusPerfilReport) ?>"
+                            data-report-decision="<?= $report['status'] === 'pendente' ? 'true' : 'false' ?>">
                             <span class="card-avatar"><?= dashboardIcon($tipoPerfilReport === 'empresa' ? 'building' : 'user') ?></span> <!-- Explicação DevIN: Declara trecho em linha. Contém dado dinâmico processado pelo PHP. -->
                             <div class="report-card-content"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
                                 <h2><?= h($report['nome_denunciado']) ?></h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. Contém dado dinâmico processado pelo PHP. -->
@@ -636,7 +646,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
             </dialog> <!-- Explicação DevIN: Fecha elemento dialog do documento. -->
         <?php endif; ?>
 
-        <?php if ($pagina === 'estatisticas'): ?>
+        <?php if ($pagina === 'inicio'): ?> <!-- Detalhe DevIN: Compõe a navegação autorizada do dashboard. -->
             <!-- Estatísticas ocupam toda a área sem painel de detalhes de registros. -->
         <?php elseif ($pagina !== 'sobre' && $pagina !== 'perfil'): ?>
             <?= dashboardDetailPanel() ?>
@@ -743,7 +753,7 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
         <script src="../js/support-ui.js?v=<?= filemtime(__DIR__ . '/../js/support-ui.js') ?>" defer></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
     <?php endif; ?>
  <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
-    <script src="../js/site-navigation.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
+    <script src="../js/site-navigation.js?v=<?= filemtime(__DIR__ . '/../js/site-navigation.js') ?>"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
     <!-- Badge de atendimento visível em todas as telas do administrador. -->
     <script src="../js/support-badge.js?v=<?= filemtime(__DIR__ . '/../js/support-badge.js') ?>" defer></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. Contém dado dinâmico processado pelo PHP. -->
     <script src="../js/dashboard-menu.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->

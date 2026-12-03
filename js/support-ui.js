@@ -122,7 +122,15 @@
             options.body = payload; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             if (!payload.has('csrf_token')) payload.set('csrf_token', csrf); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        const response = await fetch(url.toString(), options); // Explicação DevIN: Inicia solicitação HTTP assíncrona a um endereço configurado.
+        let response; // Explicação DevIN: Declara variável JavaScript response para reutilizar valor ou resultado.
+        try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
+            response = await fetch(url.toString(), options); // Explicação DevIN: Inicia solicitação HTTP assíncrona a um endereço configurado.
+        } catch (error) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
+            // A gravação pode ter ocorrido mesmo se a resposta não chegou; nunca reenviar automaticamente.
+            throw new Error(t(payload // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
+                ? 'Não foi possível confirmar o envio. Verifique o histórico antes de tentar novamente.' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+                : 'Não foi possível conectar ao suporte. Verifique sua conexão e tente novamente.')); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         const data = await response.json().catch(() => null); // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
         if (!response.ok || !data?.sucesso) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             const failure = new Error(t(data?.mensagem || 'O servidor não conseguiu atender agora.')); // Apresenta erro amigável.
@@ -310,7 +318,13 @@
                 messageForm.hidden = ticket.status === 'fechado'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 messageForm.dataset.ticketId = String(id); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 const close = messageForm.querySelector('[data-support-close]'); // Explicação DevIN: Declara variável JavaScript close para reutilizar valor ou resultado.
-                if (close) close.disabled = ticket.status === 'fechado'; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                if (close) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                    close.disabled = ticket.status === 'fechado' || replies.length === 0; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+                    close.title = replies.length === 0 ? t('Registre uma resposta antes de encerrar o chamado.') : ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+                } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+                if (!replies.length && ticket.status !== 'fechado') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                    detail.append(node('p', t('Registre uma resposta antes de encerrar o chamado.'), 'support-hint')); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
+                } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         } catch (error) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
             detail.replaceChildren(node('p', error.message, 'support-error')); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
@@ -367,6 +381,22 @@
         try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
             const data = new FormData(createForm); // Explicação DevIN: Declara variável JavaScript data para reutilizar valor ou resultado.
             data.set('action','create'); // Explicação DevIN: Continua expressão ou bloco pertencente a função refresh.
+            // Copia os bytes antes do fetch: arquivos de provedores Android podem perder acesso
+            // depois da seleção. Mantém nome, MIME e conteúdo, sem trocar a validação do servidor.
+            if (file) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                let bytes; // Explicação DevIN: Declara variável JavaScript bytes para reutilizar valor ou resultado.
+                try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
+                    bytes = await file.arrayBuffer(); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+                } catch (error) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
+                    throw new Error(t('Não foi possível ler o anexo. Selecione o arquivo novamente.')); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
+                } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+                if (bytes.byteLength !== file.size) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                    throw new Error(t('Não foi possível ler o anexo. Selecione o arquivo novamente.')); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
+                } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+                data.set('attachment', new Blob([bytes], {type:file.type || 'application/octet-stream'}), file.name); // Explicação DevIN: Continua expressão ou bloco pertencente a função refresh.
+            } else { // Explicação DevIN: Define ramo alternativo para condição anterior.
+                data.delete('attachment'); // Explicação DevIN: Continua expressão ou bloco pertencente a função refresh.
+            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
             const response = await request({},data); // Explicação DevIN: Declara variável JavaScript response para reutilizar valor ou resultado.
             createForm.reset(); // Explicação DevIN: Continua expressão ou bloco pertencente a função refresh.
             updateAttachment(); // Remove a prévia do arquivo que foi enviado com sucesso.

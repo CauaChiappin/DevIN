@@ -64,6 +64,28 @@ test('decisão com sentença humana é preservada nos reports e não muda o flux
   } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+test('editor do currículo mantém os dados originais quando ainda não há geração pela IA', () => { // Detalhe DevIN: Protege os candidatos que cadastraram o currículo antes de usar IA.
+  const person = read('php/pessoa.php'); // Detalhe DevIN: Confere os dados apresentados no painel do candidato.
+  assert.equal((person.match(/\$resumeContent = json_decode\(/g) || []).length, 1, 'A segunda leitura descartava os dados do currículo original'); // Detalhe DevIN: Impede a antiga sobrescrita do editor.
+  assert.equal((person.match(/ResumeDocument::find\(\$conn, \$idPessoaAtual\)/g) || []).length, 1, 'A consulta duplicada pode ocultar regressões'); // Detalhe DevIN: Elimina leituras redundantes.
+  assert.match(person, /if \(\$resumeContent === \[\] && !empty\(\$curriculoAtual\['id_curriculo'\]\)\)/); // Detalhe DevIN: Exige fallback do currículo manual.
+  for (const legacyField of ['grau_de_escolaridade', 'experiencia', 'cursos', 'idiomas']) { // Detalhe DevIN: Abrange todos os campos profissionais do cadastro.
+    assert.ok(person.includes("$curriculoAtual['" + legacyField + "']"), legacyField); // Detalhe DevIN: Confirma que os dados originais continuam visíveis.
+  } // Detalhe DevIN: Finaliza validação do mapeamento legado.
+  assert.match(person, /<textarea name="resume\[<\?= h\(\$field\) \?>\]" maxlength="6000"><\?= h\(\(string\) \(\$resumeContent\[\$field\] \?\? ''\)\) \?><\/textarea>/); // Detalhe DevIN: As textareas devem receber o conteúdo escapado do servidor.
+  const preview = person.indexOf('$hasResumePreview ='); // Detalhe DevIN: Identifica o ponto em que a prévia já está montada.
+  assert.ok(preview >= 0 && !person.slice(preview).includes('$resumeContent = json_decode(')); // Detalhe DevIN: Impede reintroduzir a limpeza depois do fallback.
+}); // Detalhe DevIN: Encerra o teste de regressão do editor.
+
+test('modelo Gemini funcional aparece nas configurações e na geração/revisão de currículo', () => { // Detalhe DevIN: Evita voltar ao modelo que retornava HTTP 404 no servidor.
+  const paths = ['php/gerar_curriculo_api.php', 'php/analisar_curriculo_abnt_api.php', 'php/resume_ai_readiness.php', '.env.example', 'docs/ENV_HOSTINGER_MODELO_PREENCHER.txt', 'README.md']; // Detalhe DevIN: Enumera arquivos que devem concordar sobre o modelo.
+  for (const file of paths) { // Detalhe DevIN: Revisa cada referência de configuração.
+    const content = read(file); // Detalhe DevIN: Recupera o conteúdo local versionado.
+    assert.match(content, /gemini-3\.5-flash-lite/, file + ' deve usar o novo modelo'); // Detalhe DevIN: Exige o modelo validado em homologação pela Hostinger.
+    assert.doesNotMatch(content, /gemini-2\.5-flash-lite/, file + ' ainda menciona o modelo antigo'); // Detalhe DevIN: Impede regressão para modelo indisponível.
+  } // Detalhe DevIN: Finaliza a revisão da lista.
+}); // Detalhe DevIN: Termina teste de sincronização Gemini.
+
 test('diagnóstico da IA de currículo não consulta chave nem expõe documento', () => { // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
   const status = read('php/resume_ai_readiness.php'); // Explicação DevIN: Declara variável JavaScript status para reutilizar valor ou resultado.
   const generate = read('php/gerar_curriculo_api.php'); // Explicação DevIN: Declara variável JavaScript generate para reutilizar valor ou resultado.
@@ -72,7 +94,11 @@ test('diagnóstico da IA de currículo não consulta chave nem expõe documento'
   assert.match(status, /DEVIN_GEMINI_API_KEY/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
   assert.doesNotMatch(status, /'key'\s*=>\s*\$key|api_key'\s*=>\s*\$key/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
   assert.match(generate, /responseMimeType/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-  assert.match(generate, /ResumeDocument::saveGenerated/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+  assert.match(generate, /ResumeDocument::saveGenerated/); // Detalhe DevIN: Confirma que o currículo gerado é persistido.
+  for (const code of ['GEMINI_MODEL', 'GEMINI_ACCESS', 'GEMINI_QUOTA', 'GEMINI_NETWORK', 'GEMINI_REQUEST']) { // Detalhe DevIN: Exige classificação explícita de falhas do Google.
+    assert.ok(generate.includes(code), 'Diagnóstico ausente: ' + code); // Detalhe DevIN: Impede o retorno ao erro genérico.
+  } // Detalhe DevIN: Fecha validação de erros do Gemini.
+  assert.doesNotMatch(generate, /error_log\([^\n]*\$responseBody/); // Detalhe DevIN: Evita vazar conteúdo retornado ou dados pessoais nos logs.
   assert.match(review, /resume_abnt_consent/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
   assert.match(review, /ResumeReviewResult::normalize/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.

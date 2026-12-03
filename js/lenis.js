@@ -240,7 +240,7 @@ revelar('.lista-etapas, .marquee-empresas, .acao-empresas', { // Explicação De
   opacity: 0 // Explicação DevIN: Continua expressão ou bloco pertencente a função atualizarHeader.
 }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-revelarGrupo('.perguntas', { // Explicação DevIN: Continua expressão ou bloco pertencente a função atualizarHeader.
+revelar('.perguntas', { // FAQ deve permanecer visível após entrar na tela; não animar a saída ao continuar rolando.
   y: 45, // Explicação DevIN: Continua expressão ou bloco pertencente a função atualizarHeader.
   opacity: 0 // Explicação DevIN: Continua expressão ou bloco pertencente a função atualizarHeader.
 }, { // Explicação DevIN: Continua expressão ou bloco pertencente a função atualizarHeader.

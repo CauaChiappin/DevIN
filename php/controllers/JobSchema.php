@@ -136,6 +136,17 @@ function atualizarVagasEncerradas(mysqli $conn): void // Explicação DevIN: Dec
 // Detalhe DevIN: Método validarSalarioMensal: encapsula uma responsabilidade reutilizável do módulo no contexto de adaptar consultas ao esquema real de vagas. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
 function validarSalarioMensal(string $valor): string // Explicação DevIN: Declara função/método validarSalarioMensal, com seus parâmetros e comportamento.
 { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    $valor = trim($valor);
+    if (str_contains($valor, ',')) {
+        if (!preg_match('/^(?:\d{1,8}|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/D', $valor)) {
+            throw new InvalidArgumentException('Informe um salário mensal válido, com até duas casas decimais.');
+        }
+
+        $valor = str_replace(',', '.', str_replace('.', '', $valor));
+    } elseif (preg_match('/^\d{1,3}(?:\.\d{3})+$/D', $valor)) {
+        $valor = str_replace('.', '', $valor);
+    }
+
     if (!preg_match('/^\d{1,8}(?:\.\d{1,2})?$/D', $valor) || (float) $valor > 99999999.99) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         throw new InvalidArgumentException('Informe um salário mensal válido, com até duas casas decimais.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.

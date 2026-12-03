@@ -66,6 +66,9 @@ document.addEventListener('submit', (event) => { // Explicação DevIN: Registra
     // Intercepta envios repetidos e marca o formulário como ocupado sem cancelar validações nativas.
     const form = event.target; // Explicação DevIN: Declara variável JavaScript form para reutilizar valor ou resultado.
     if (!(form instanceof HTMLFormElement)) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    // Formulários assíncronos controlam seus próprios estados de envio.
+    if (form.matches('[data-chat-form]') || form.closest('#jarvisAdmin, [data-support-root]')) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    if (event.defaultPrevented) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 
     if (form.dataset.submitPending === 'true') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         event.preventDefault(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
@@ -81,4 +84,4 @@ document.addEventListener('submit', (event) => { // Explicação DevIN: Registra
             button.disabled = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-}, true); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+}, false); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
