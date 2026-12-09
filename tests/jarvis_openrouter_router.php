@@ -132,3 +132,63 @@ ModelProvider::chatWithMeta($messages, static function ($url, $key, $body) use (
 assertRouter($calls === 1, 'modelo configurado usa uma chamada'); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
 
 echo "JARVIS OpenRouter dual-key mock: OK\n"; // Explicação DevIN: Produz saída ou conteúdo da resposta do programa.
+
+
+// Offline tests for the local/hybrid boundary; dummy credentials only.
+$_ENV['DEVIN_JARVIS_MODE'] = 'local';
+$_ENV['DEVIN_JARVIS_LOCAL_ENDPOINT'] = 'http://127.0.0.1:11434/v1/chat/completions';
+$_ENV['DEVIN_JARVIS_LOCAL_MODEL'] = 'qwen3:4b';
+$_ENV['DEVIN_JARVIS_LOCAL_API_KEY'] = '';
+$_ENV['DEVIN_JARVIS_PREFER_ULTRA'] = '0';
+$calls = [];
+$result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
+    $calls[] = [$url,$key,$body['model']];
+    return ['status'=>200,'body'=>'{"choices":[{"message":{"content":"Local OK"}}]}'];
+});
+assertRouter($calls === [['http://127.0.0.1:11434/v1/chat/completions','','qwen3:4b']], 'local without remote credentials');
+assertRouter($result['provider'] === 'local' && $result['reply'] === 'Local OK', 'local metadata');
+$calls = 0;
+try {
+    ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
+        ++$calls;
+        return ['status'=>503,'body'=>'{}'];
+    });
+    throw new RuntimeException('Local mode should fail without fallback');
+} catch (JarvisModelException $e) {
+    assertRouter($calls === 1 && $e->reason === 'provider', 'local-only cannot leak to remote');
+}
+$_ENV['DEVIN_JARVIS_LOCAL_ENDPOINT'] = 'http://192.168.1.2:11434/v1/chat/completions';
+assertRouter(!ModelProvider::configured(), 'unencrypted network server rejected');
+$_ENV['DEVIN_JARVIS_LOCAL_ENDPOINT'] = 'https://llm.example.test/v1/chat/completions';
+assertRouter(!ModelProvider::configured(), 'remote local server needs its own token');
+$_ENV['DEVIN_JARVIS_LOCAL_API_KEY'] = 'DUMMY_LOCAL_TOKEN';
+assertRouter(ModelProvider::configured(), 'authenticated TLS accepted');
+$_ENV['DEVIN_JARVIS_MODE'] = 'hybrid';
+$_ENV['DEVIN_JARVIS_MODEL'] = 'openrouter/free';
+$_ENV['DEVIN_JARVIS_PREFER_ULTRA'] = '1';
+$calls = [];
+$result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
+    $calls[] = [$url,$key,$body['model']];
+    return count($calls) === 1
+        ? ['status'=>503,'body'=>'{}']
+        : ['status'=>200,'body'=>'{"choices":[{"message":{"content":"Ultra OK"}}]}'];
+});
+assertRouter(count($calls) === 2 && $calls[0][1] === 'DUMMY_LOCAL_TOKEN'
+    && $calls[1][1] === $primaryKey && $calls[1][2] === 'nvidia/nemotron-3-ultra-550b-a55b:free',
+    'hybrid credentials isolated and Ultra preferred');
+assertRouter($result['provider'] === 'openrouter' && $result['fallback_used'], 'fallback metadata');
+$calls = 0;
+try {
+    ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
+        ++$calls;
+        return ['status'=>401,'body'=>'{}'];
+    });
+    throw new RuntimeException('Local authorization error must not trigger remote');
+} catch (JarvisModelException $e) {
+    assertRouter($calls === 1 && $e->reason === 'auth', 'authorization failure stays local');
+}
+$_ENV['DEVIN_JARVIS_MODEL'] = 'openai/gpt-6';
+assertRouter(!ModelProvider::configured(), 'paid hybrid model rejected');
+$_ENV['DEVIN_JARVIS_MODE'] = 'unknown';
+assertRouter(!ModelProvider::configured(), 'unknown mode fails closed');
+echo "JARVIS hybrid routing mock: OK\n";
