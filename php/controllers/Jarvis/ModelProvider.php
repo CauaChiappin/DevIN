@@ -43,7 +43,8 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
     // Detalhe DevIN: Método setting: encapsula uma responsabilidade reutilizável do módulo no contexto de conectar provedores de IA e tratar respostas. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
     private static function setting(string $name): string // Explicação DevIN: Declara função/método setting, com seus parâmetros e comportamento.
     { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        return trim((string) ($_ENV[$name] ?? $_SERVER[$name] ?? getenv($name) ?: '')); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+        $value = $_ENV[$name] ?? $_SERVER[$name] ?? getenv($name);
+        return $value === false ? '' : trim((string) $value); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     // Detalhe DevIN: Método configured: encapsula uma responsabilidade reutilizável do módulo no contexto de conectar provedores de IA e tratar respostas. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
@@ -73,8 +74,7 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
             return ['endpoint'=>$url, 'model'=>$model, 'key'=>$key];
         }
         // Remote self-hosted servers must use TLS and their own bearer token.
-        if ($scheme !== 'https' || $host === '' || $key === ''
-            || preg_match('/[\r\n]/', $key)) return null;
+        if ($scheme !== 'https' || $host === '' || $key === '') return null;
         return ['endpoint'=>$url, 'model'=>$model, 'key'=>$key];
     }
 
