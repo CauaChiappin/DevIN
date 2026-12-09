@@ -88,7 +88,7 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
         $model = self::setting('DEVIN_JARVIS_MODEL');
         if (strtolower(self::setting('DEVIN_JARVIS_PROVIDER')) === 'openrouter'
             && $model === 'openrouter/free'
-            && self::setting('DEVIN_JARVIS_PREFER_ULTRA') === '1') {
+            && in_array(self::setting('DEVIN_JARVIS_PREFER_ULTRA'), ['', '1'], true)) {
             return 'nvidia/nemotron-3-ultra-550b-a55b:free';
         }
         return $model;
@@ -296,7 +296,8 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
         foreach ($keys as $index => $credential) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
             foreach ($attempts as $routeIndex => $attemptBody) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
                 // Não repetir chamadas em erros de conta, cota ou rede.
-                if ($routeIndex > 0 && $lastReason !== 'model') break; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                if ($routeIndex > 0 && $lastReason !== 'model'
+                    && !($lastReason === 'invalid_response' && $models[0] === 'nvidia/nemotron-3-ultra-550b-a55b:free')) break; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
                     $attemptJson = json_encode($attemptBody, // Explicação DevIN: Converte dados entre estrutura interna e representação JSON.
                         JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR); // Explicação DevIN: Continua expressão ou bloco pertencente a função chatWithMeta.
