@@ -1,0 +1,30 @@
+name: JARVIS hybrid focused checks
+on:
+  push:
+    branches:
+      - feature/jarvis-hybrid-local-20261209
+  pull_request:
+    paths:
+      - 'php/controllers/Jarvis/**'
+      - 'php/api/jarvis/**'
+      - 'tests/jarvis_openrouter_router.php'
+      - '.github/workflows/jarvis-hybrid-checks.yml'
+permissions:
+  contents: read
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, mbstring
+      - run: |
+          php -l php/controllers/Jarvis/ModelProvider.php
+          php -l php/api/jarvis/readiness.php
+          php tests/jarvis_openrouter_router.php
+          php tests/jarvis_admin_smoke.php
