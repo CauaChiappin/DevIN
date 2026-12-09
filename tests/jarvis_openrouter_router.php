@@ -20,6 +20,8 @@ function assertRouter(bool $condition, string $message): void // Explicação De
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 $primaryKey = 'DUMMY_PRIMARY_NOT_A_REAL_KEY'; // Explicação DevIN: Atribui um valor à variável PHP $primaryKey.
 $backupKey = 'DUMMY_BACKUP_NOT_A_REAL_KEY'; // Explicação DevIN: Atribui um valor à variável PHP $backupKey.
+$_ENV['DEVIN_JARVIS_MODE'] = 'remote';
+$_ENV['DEVIN_JARVIS_PREFER_ULTRA'] = '0';
 $_ENV['DEVIN_JARVIS_PROVIDER'] = 'openrouter'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
 $_ENV['DEVIN_JARVIS_MODEL'] = 'z-ai/glm-5.3-flash:free'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
 $_ENV['DEVIN_JARVIS_API_KEY'] = $primaryKey; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -165,7 +167,9 @@ $_ENV['DEVIN_JARVIS_LOCAL_API_KEY'] = 'DUMMY_LOCAL_TOKEN';
 assertRouter(ModelProvider::configured(), 'authenticated TLS accepted');
 $_ENV['DEVIN_JARVIS_MODE'] = 'hybrid';
 $_ENV['DEVIN_JARVIS_MODEL'] = 'openrouter/free';
-$_ENV['DEVIN_JARVIS_PREFER_ULTRA'] = '1';
+unset($_ENV['DEVIN_JARVIS_PREFER_ULTRA'], $_SERVER['DEVIN_JARVIS_PREFER_ULTRA']);
+putenv('DEVIN_JARVIS_PREFER_ULTRA');
+assertRouter(ModelProvider::remoteModel() === 'nvidia/nemotron-3-ultra-550b-a55b:free', 'existing free router automatically prefers Ultra');
 $calls = [];
 $result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
     $calls[] = [$url,$key,$body['model']];
