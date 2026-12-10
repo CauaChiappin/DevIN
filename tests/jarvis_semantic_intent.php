@@ -67,3 +67,8 @@ $intent = JarvisSemanticIntent::resolve('Exclua todas as vagas do banco', $trans
 semanticCheck($intent === null && $calls === 1, // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
     'intenção destrutiva não chega ao modelo'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
 echo "JARVIS semantic resolver offline: OK\n"; // Explicação DevIN: Produz saída ou conteúdo da resposta do programa.
+
+// The writing exercise must not reach the remote classifier, even with case vocabulary.
+$before = $calls;
+semanticCheck(JarvisSemanticIntent::resolve('Teste de formatação, sem acessar dados: escreva um título Markdown chamado Formatação, a palavra teste em negrito, uma lista com Alfa e Beta e uma tabela Markdown de duas colunas A e B com uma linha contendo 1 e 2.', $transport) === null && $calls === $before, 'formatacao nao chama classificador');
+semanticCheck(JarvisSemanticIntent::resolve('Escreva uma lista de chamados de suporte de exemplo', $transport) === null && $calls === $before, 'texto sintetico nao chama classificador');
