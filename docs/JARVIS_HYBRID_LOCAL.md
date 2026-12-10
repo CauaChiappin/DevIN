@@ -1,7 +1,7 @@
 # JARVIS — modo híbrido e servidor próprio
 
 ## Atualização sem trocar a chave atual
-Com DEVIN_JARVIS_PROVIDER=openrouter e DEVIN_JARVIS_MODEL=openrouter/free, o Ultra gratuito é preferido automaticamente. O roteador gratuito e os modelos de reserva já existentes continuam disponíveis. Para voltar ao comportamento anterior, configure DEVIN_JARVIS_PREFER_ULTRA=0. Uma escolha explícita de outro modelo não é alterada. Não há criação de chaves, cobranças, alterações de banco ou permissões.
+Com DEVIN_JARVIS_PROVIDER=openrouter e DEVIN_JARVIS_MODEL=openrouter/free, o Ultra gratuito é preferido automaticamente. A primeira chamada solicita exclusivamente o Ultra, sem a lista models. Somente após falha recuperável do Ultra uma segunda rota pode usar as alternativas gratuitas configuradas; falhas de conta ou cota seguem a política de chaves de reserva. O roteador gratuito e os modelos de reserva já existentes continuam disponíveis. Para voltar ao comportamento anterior, configure DEVIN_JARVIS_PREFER_ULTRA=0. Uma escolha explícita de outro modelo não é alterada. Não há criação de chaves, cobranças, alterações de banco ou permissões.
 
 ## Servidor próprio
 A hospedagem PHP compartilhada não executa o modelo. O endereço 127.0.0.1 é o servidor onde o PHP roda, não o celular do ADM. Instale Ollama ou outro servidor compatível com /v1/chat/completions em uma máquina adequada. Exemplo de teste nessa máquina:
