@@ -17,6 +17,7 @@ if (is_file($envDirectory . '/.env')) { // Explicação DevIN: Inicia desvio con
     Dotenv\Dotenv::createImmutable($envDirectory)->safeLoad(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+require_once __DIR__ . '/controllers/AuthController.php'; // Reutiliza a inicialização completa de sessão do login.
 require_once __DIR__ . '/config/security.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/config/database.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
 require_once __DIR__ . '/middlewares/auth.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
@@ -205,10 +206,17 @@ switch ($acao) { // Explicação DevIN: Inicia repetição ou seleção de casos
 
             $idUsuario = (int) $usuario['id']; // Explicação DevIN: Atribui um valor à variável PHP $idUsuario.
             // Detalhe DevIN: Prepara SQL para receber valores vinculados; evita interpolar dados do usuário na consulta.
-            $stmt = $conn->prepare("UPDATE {$usuario['tabela']} SET token_recuperacao = NULL, token_expiracao = NULL WHERE {$usuario['id_coluna']} = ?"); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-            $stmt->bind_param('i', $idUsuario); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-            $stmt->execute(); // Explicação DevIN: Prepara, parametriza ou executa operação SQL por interface do banco.
-            $stmt->close(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            $stmt = $conn->prepare("UPDATE {$usuario['tabela']} SET token_recuperacao = NULL, token_expiracao = NULL WHERE {$usuario['id_coluna']} = ? AND token_recuperacao = ? AND token_expiracao > NOW()");
+            $stmt->bind_param('is', $idUsuario, $codigoHash);
+            $stmt->execute();
+            $consumed = $stmt->affected_rows === 1;
+            $stmt->close();
+            if (!$consumed) {
+                unset($_SESSION['codigo_recuperacao_hash'], $_SESSION['recuperacao_verificada']);
+                $_SESSION['erro_codigo'] = 'Código incorreto ou expirado.';
+                header('Location: codigo-senha.php');
+                exit;
+            }
 
             $_SESSION['recuperacao_verificada'] = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             $_SESSION['recuperacao_id'] = $idUsuario; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -360,14 +368,14 @@ switch ($acao) { // Explicação DevIN: Inicia repetição ou seleção de casos
             $emailAvisoEnviado = filter_var($emailUsuario, FILTER_VALIDATE_EMAIL) // Explicação DevIN: Atribui um valor à variável PHP $emailAvisoEnviado.
                 && MailerHelper::enviarAvisoAlteracaoSenha($emailUsuario, $nomeUsuario, $idiomaEmail); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
 
-            secureSessionRegenerate(); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-            $_SESSION['logado'] = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            $_SESSION['usuario_id'] = $idUsuario; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            $_SESSION['usuario_tipo'] = $tipo; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            $_SESSION['usuario_nome'] = $nomeUsuario; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            $_SESSION['usuario_email'] = $emailUsuario; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            $_SESSION['idioma'] = $idiomaEmail; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            unset($_SESSION['recuperacao_verificada'], $_SESSION['recuperacao_id'], $_SESSION['recuperacao_tipo'], $_SESSION['recuperacao_email'], $_SESSION['recuperacao_nome']); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+            // Consome os dados da recuperação; a sessão comum renova ID, tempos, JWT e privilégios temporários.
+            unset($_SESSION['recuperacao_verificada'], $_SESSION['recuperacao_id'], $_SESSION['recuperacao_tipo'],
+                $_SESSION['recuperacao_email'], $_SESSION['recuperacao_nome'], $_SESSION['codigo_recuperacao_hash'],
+                $_SESSION['ultimo_envio_codigo'], $_SESSION['sucesso_codigo']);
+            AuthController::establishRecoveredSession([
+                'id'=>$idUsuario, 'tipo'=>$tipo, 'nome'=>$nomeUsuario,
+                'email'=>$emailUsuario, 'idioma'=>$idiomaEmail,
+            ]);
             $_SESSION['sucesso_login'] = 'Senha alterada com sucesso.'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             if (!$emailAvisoEnviado) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 $_SESSION['erro_email_senha'] = 'A senha foi alterada, mas não foi possível enviar o aviso por e-mail.'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
