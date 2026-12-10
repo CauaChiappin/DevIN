@@ -73,3 +73,9 @@ test('interface não aceita ações criadas pelo LLM nem encaminha argumentos',(
   assert.match(widget,/data-semantic="api\/jarvis\/intent.php"/); // Explicação DevIN: Continua expressão ou bloco pertencente a tipo não.
   assert.ok(page.indexOf('jarvis-semantic.js')<page.indexOf('jarvis-admin.js')); // Explicação DevIN: Continua expressão ou bloco pertencente a tipo não.
 }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+test('pedido de formatação não aciona o classificador de consultas',()=>{
+  assert.equal(semantic.eligible("Teste de formatação, sem acessar dados: escreva um título Markdown chamado Formatação, a palavra teste em negrito, uma lista com Alfa e Beta e uma tabela Markdown de duas colunas A e B com uma linha contendo 1 e 2."),false);
+  assert.equal(semantic.eligible('Escreva uma lista de chamados de suporte de exemplo'),false);
+  assert.equal(semantic.eligible('Não consulte o banco, liste chamados de exemplo'),false);
+});
