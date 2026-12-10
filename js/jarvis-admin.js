@@ -27,7 +27,8 @@
   let localCaseLog = null; // Fila de mensagens locais associadas à conversa atualmente aberta.
   let busy = false; // Explicação DevIN: Declara variável JavaScript busy para reutilizar valor ou resultado.
   let activeTab = 'chat'; // Explicação DevIN: Declara variável JavaScript activeTab para reutilizar valor ou resultado.
-  let searchTimer = null; // Explicação DevIN: Declara variável JavaScript searchTimer para reutilizar valor ou resultado.
+  let searchTimer = null;
+  let conversationSearchVersion = 0; // Explicação DevIN: Declara variável JavaScript searchTimer para reutilizar valor ou resultado.
 
   // Persistência local: salva apenas lado e altura proporcional, nunca credenciais.
   const docking = window.DevInJarvisDock; // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
@@ -364,8 +365,11 @@
     }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-  async function loadConversations(search = '') { // Explicação DevIN: Declara função/método loadConversations, com seus parâmetros e comportamento.
+  async function loadConversations(search = '') {
+    const version = ++conversationSearchVersion; // Explicação DevIN: Declara função/método loadConversations, com seus parâmetros e comportamento.
     const data = await api(root.dataset.conversations + '?q=' + encodeURIComponent(search)); // Explicação DevIN: Declara variável JavaScript data para reutilizar valor ou resultado.
+    if (version !== conversationSearchVersion) return;
+    $('[data-jarvis-search-status]').textContent = search ? (data.conversations.length ? data.conversations.length + ' conversa(s) encontrada(s).' : 'Nenhuma conversa encontrada.') : '';
     const previous = String(conversationId ?? ''); // Explicação DevIN: Declara variável JavaScript previous para reutilizar valor ou resultado.
     conversationSelect.replaceChildren(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadConversations.
     const empty = document.createElement('option'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
@@ -381,13 +385,22 @@
     conversationSelect.value = previous; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     const restore = !historyRestored && !search && !conversationId && data.conversations.length > 0; // Explicação DevIN: Declara variável JavaScript restore para reutilizar valor ou resultado.
     historyRestored = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-    if (restore) await loadConversation(String(data.conversations[0].id)); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    if (restore && !input.value.trim() && !busy) await loadConversation(String(data.conversations[0].id)); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
   } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+  // Confirm before losing unsent text; never transfer it across conversation IDs.
+  function mayLeaveDraft() {
+    return !input.value.trim() || window.confirm('Descartar o texto ainda não enviado desta conversa?');
+  }
+  function clearComposerDraft() {
+    input.value = '';
+    resize();
+  }
   async function loadConversation(id) { // Explicação DevIN: Declara função/método loadConversation, com seus parâmetros e comportamento.
     if (localCaseLog) await localCaseLog.pending; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     localCaseLog = null; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     caseChat?.reset(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadConversation.
     if (!id) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+      clearComposerDraft();
       conversationId = null; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       caseChat?.reset(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadConversation.
       clearMessages(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadConversation.
@@ -395,6 +408,7 @@
       return; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     const data = await api(root.dataset.conversations + '?id=' + encodeURIComponent(String(id))); // Explicação DevIN: Declara variável JavaScript data para reutilizar valor ou resultado.
+    clearComposerDraft();
     conversationId = Number(id); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     clearMessages(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadConversation.
     data.messages.forEach(m => addMessage(m.role, m.content)); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadConversation.
@@ -1274,7 +1288,9 @@
     positionPanelNearLauncher(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadAudit.
   }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   root.querySelectorAll('[data-jarvis-tab]').forEach(button => button.addEventListener('click', () => tab(button.dataset.jarvisTab))); // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-  $('[data-jarvis-new]').addEventListener('click', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
+  $('[data-jarvis-new]').addEventListener('click', () => {
+    if (busy || !mayLeaveDraft()) return;
+    clearComposerDraft(); // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
     historyRestored = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     localCaseLog = null; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     caseChat?.reset(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadAudit.
@@ -1285,9 +1301,10 @@
     input.focus(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadAudit.
   }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   $('[data-jarvis-delete]').addEventListener('click', async () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-    if (busy || !conversationId || !window.confirm('Excluir esta conversa salva?')) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    if (busy || !conversationId || !window.confirm('Excluir esta conversa salva?') || !mayLeaveDraft()) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
-      await api(root.dataset.conversations, {action: 'delete', conversation_id: conversationId}); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadAudit.
+      await api(root.dataset.conversations, {action: 'delete', conversation_id: conversationId});
+      clearComposerDraft(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadAudit.
       conversationId = null; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       localCaseLog = null; // Isola os registros da conversa recém-excluída.
       caseChat?.reset(); // Não reutiliza o caso selecionado após excluir a conversa.
@@ -1296,14 +1313,22 @@
       status.textContent = 'Conversa excluída.'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     } catch (error) {status.textContent = error.message;} // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
   }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-  conversationSelect.addEventListener('change', async () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-    if (busy) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-    try {await loadConversation(conversationSelect.value);} // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
-    catch (error) {status.textContent = error.message;} // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
-  }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+  conversationSelect.addEventListener('change', async () => {
+    const next = conversationSelect.value;
+    const previous = String(conversationId ?? '');
+    if (next === previous) return;
+    if (busy || !mayLeaveDraft()) { conversationSelect.value = previous; return; }
+    busy = true;
+    send.disabled = true;
+    input.disabled = true;
+    try { await loadConversation(next); }
+    catch (error) { conversationSelect.value = previous; status.textContent = error.message; }
+    finally { busy = false; send.disabled = false; input.disabled = false; }
+  });
   $('[data-jarvis-search]').addEventListener('input', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
     window.clearTimeout(searchTimer); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-    const query = event.target.value.trim(); // Explicação DevIN: Declara variável JavaScript query para reutilizar valor ou resultado.
+    const query = event.target.value.trim();
+    ++conversationSearchVersion; // Explicação DevIN: Declara variável JavaScript query para reutilizar valor ou resultado.
     searchTimer = window.setTimeout(() => loadConversations(query).catch(error => {status.textContent = error.message;}), 350); // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
   }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   $('[data-jarvis-summary]').addEventListener('click', async () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
@@ -1384,6 +1409,7 @@
     // Match the PHP allowlist: a source/privacy qualifier is not a separate intent.
     text = text.replace(/[.!?;,]\s+(?:use (?:a )?consulta (?:do|ao) devin(?: e nao inclua dados pessoais)?|nao inclua dados pessoais|sem dados pessoais|somente dados do devin)[.!?]*$/, '');
     if (/\b(?:exclua|excluir|apague|remova|envie|mande|publique|altere|crie|como|explique|para mim|meu perfil)\b/.test(text)) return false;
+    if (/^(?:jarvis(?:devin)?[,!: ]*)?(?:qual (?:e )?|quais (?:sao )?)(?:a |as )?vagas? (?:da|do|de|das|dos|na|no) ([\p{L}\p{N}][\p{L}\p{N} &.\x27’-]{0,99}?) (?:tem|possui|possuem|oferece|oferecem|com) (?:o )?maior salario[.!?]?$/u.test(text)) return true;
     return /^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|(?:com|possui|possuem|tem|oferece|oferecem) (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativa|ativas|do devin|no devin))*(?: (?:da|do|de|das|dos|na|no) (?:empresa )?[\p{L}\p{N}][\p{L}\p{N} &.'’-]{0,99})?[.!?]?$/u.test(text);
   }
   $('[data-jarvis-form]').addEventListener('submit', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
@@ -1427,8 +1453,13 @@
     button.addEventListener('click', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
       const example = taskExamples[button.dataset.jarvisTaskExample]; // Explicação DevIN: Declara variável JavaScript example para reutilizar valor ou resultado.
       if (!example) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-      $('[data-jarvis-task-title]').value = example.title; // Explicação DevIN: Continua expressão ou bloco pertencente a função semanticFallback.
-      $('[data-jarvis-task-description]').value = example.description; // Explicação DevIN: Continua expressão ou bloco pertencente a função semanticFallback.
+      const titleField = $('[data-jarvis-task-title]');
+      const descriptionField = $('[data-jarvis-task-description]');
+      if ((titleField.value.trim() || descriptionField.value.trim())
+          && (titleField.value !== example.title || descriptionField.value !== example.description)
+          && !window.confirm('Substituir o título e a descrição já preenchidos pelo exemplo?')) return;
+      titleField.value = example.title;
+      descriptionField.value = example.description;
       taskStatus.textContent = 'Exemplo preenchido. Revise e toque em Adicionar à fila.'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       $('[data-jarvis-task-title]').focus(); // Explicação DevIN: Continua expressão ou bloco pertencente a função semanticFallback.
     }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
