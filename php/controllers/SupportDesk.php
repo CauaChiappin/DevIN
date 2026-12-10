@@ -407,4 +407,38 @@ final class SupportDesk // Explicação DevIN: Declara o tipo SupportDesk e inic
         return ['path'=>$file, 'name'=>$data['attachment_name'], // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
             'mime'=>$data['attachment_mime'], 'bytes'=>(int)$data['attachment_bytes']]; // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+    /** Preview never relaxes attachment ownership; only verified raster formats are served inline. */
+    public static function imagePreview(mysqli $db, int $ticketId, array $actor): array
+    {
+        if (($actor['tipo'] ?? '') !== 'adm') {
+            throw new DomainException('Prévia disponível apenas na Central de Suporte ADM.');
+        }
+        return self::validateImagePreview(self::attachment($db, $ticketId, $actor));
+    }
+
+    /** Check recorded metadata and actual bytes, independent of the client-supplied filename. */
+    public static function validateImagePreview(array $attachment): array
+    {
+        $allowed = ['png'=>'image/png','jpg'=>'image/jpeg','jpeg'=>'image/jpeg','webp'=>'image/webp'];
+        $ext = strtolower(pathinfo((string)$attachment['name'], PATHINFO_EXTENSION));
+        $expected = $allowed[$ext] ?? null;
+        $path = (string)$attachment['path'];
+        if ($expected === null || $attachment['mime'] !== $expected || !is_file($path) || is_link($path)) {
+            throw new InvalidArgumentException('Prévia não disponível para este formato. Use Baixar anexo.');
+        }
+        $bytes = filesize($path);
+        if ($bytes === false || $bytes < 1 || $bytes > self::MAX_ATTACHMENT_BYTES || $bytes !== (int)$attachment['bytes']) {
+            throw new InvalidArgumentException('Não foi possível validar a imagem. Use Baixar anexo.');
+        }
+        $actual = (new finfo(FILEINFO_MIME_TYPE))->file($path);
+        $dimensions = @getimagesize($path);
+        if ($actual !== $expected || $dimensions === false || ($dimensions['mime'] ?? '') !== $expected
+            || $dimensions[0] < 1 || $dimensions[1] < 1
+            || (float)$dimensions[0] * (float)$dimensions[1] > 40000000) {
+            throw new InvalidArgumentException('Não foi possível validar a imagem. Use Baixar anexo.');
+        }
+        return ['path'=>$path,'mime'=>$expected,'bytes'=>$bytes];
+    }
+
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
