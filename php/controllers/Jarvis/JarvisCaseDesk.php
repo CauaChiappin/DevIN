@@ -29,15 +29,25 @@ final class JarvisCaseDesk // Explicação DevIN: Declara o tipo JarvisCaseDesk 
     /** Exact open-ticket count and bounded list; the scope is always the authenticated ADM. */
     public static function openSupport(mysqli $db, int $adminId, string $scope, bool $countOnly = false): array
     {
+        return self::supportByStatus($db, $adminId, $scope, 'aberto', $countOnly);
+    }
+
+    /** Only the three stored statuses are accepted. */
+    public static function supportByStatus(mysqli $db, int $adminId, string $scope, string $status, bool $countOnly = false): array
+    {
         self::requireAccess($db, $adminId, 'support');
         SupportDesk::requireSchema($db);
         $mine = $scope === 'mine';
         $ready = SupportRepresentative::ready($db);
         if ($mine && !$ready) throw new DomainException('Atribuição individual de suporte requer a migração 008.');
         // Fixed SQL predicates, with status applied before COUNT and LIMIT.
-        $where = " WHERE status='aberto'" . ($mine ? ' AND assigned_admin_id=?' : '');
+        if (!in_array($status, ['aberto','fechado','respondido'], true)) {
+            throw new InvalidArgumentException('Status de suporte inválido. Use aberto, fechado ou respondido.');
+        }
+        $where = ' WHERE status=?' . ($mine ? ' AND assigned_admin_id=?' : '');
         $count = $db->prepare('SELECT COUNT(*) FROM support_tickets' . $where);
-        if ($mine) $count->bind_param('i', $adminId);
+        if ($mine) $count->bind_param('si', $status, $adminId);
+        else $count->bind_param('s', $status);
         $count->execute();
         $total = (int)$count->get_result()->fetch_row()[0];
         $count->close();
@@ -46,7 +56,8 @@ final class JarvisCaseDesk // Explicação DevIN: Declara o tipo JarvisCaseDesk 
             $columns = $ready ? 'assigned_admin_id' : 'NULL AS assigned_admin_id';
             $stmt = $db->prepare('SELECT id,category,description,status,created_at,' . $columns
                 . ' FROM support_tickets' . $where . ' ORDER BY updated_at DESC,id DESC LIMIT 75');
-            if ($mine) $stmt->bind_param('i', $adminId);
+            if ($mine) $stmt->bind_param('si', $status, $adminId);
+            else $stmt->bind_param('s', $status);
             $stmt->execute();
             $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             $stmt->close();
@@ -60,7 +71,7 @@ final class JarvisCaseDesk // Explicação DevIN: Declara o tipo JarvisCaseDesk 
                     'date'=>(string)$ticket['created_at']];
             }
         }
-        return ['cases'=>$items,'total'=>$total,'status'=>'aberto','unavailable'=>[],
+        return ['cases'=>$items,'total'=>$total,'status'=>$status,'unavailable'=>[],
             'scope'=>$mine ? 'chamados atribuídos ao ADM autenticado' : 'fila compartilhada de suporte'];
     }
 
