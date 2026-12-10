@@ -345,3 +345,84 @@
         min-height:48px;width:100%;justify-self:stretch;white-space:normal; /* Explicação DevIN: Define altura mínima por meio da propriedade CSS min-height. */
     } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
 } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+
+/* Support attachment preview: keep the entire screenshot visible at every width. */
+.support-attachment {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    min-width: 0;
+    max-width: 100%;
+    margin: 12px 0 18px;
+}
+.support-image-thumb {
+    display: block;
+    width: min(100%, 320px);
+    max-width: 100%;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid #a4b7ce;
+    border-radius: 10px;
+    background: #f1f5f9;
+    cursor: zoom-in;
+}
+.support-image-thumb[hidden], .support-image-full[hidden], .support-image-viewer [hidden] {
+    display: none !important;
+}
+.support-image-thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+}
+.support-image-thumb:focus-visible, .support-image-viewer button:focus-visible, .support-image-viewer a:focus-visible {
+    outline: 3px solid #1769ac;
+    outline-offset: 3px;
+}
+.support-image-viewer {
+    box-sizing: border-box;
+    width: min(960px, calc(100% - 24px));
+    max-width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 12px;
+    overflow: auto;
+    color: #18334e;
+    background: #fff;
+    border: 1px solid #a4b7ce;
+    border-radius: 12px;
+}
+.support-image-viewer::backdrop { background: rgba(10, 20, 35, .78); }
+.support-image-viewer[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.support-image-viewer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+.support-image-viewer-head button { min-height: 44px; }
+.support-image-full {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: calc(100vh - 150px);
+    max-height: calc(100dvh - 150px);
+    object-fit: contain;
+}
+.support-image-viewer .support-download, .support-attachment .support-download {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+    .support-image-viewer { padding: 10px; }
+    .support-image-thumbnail { max-height: 190px; }
+}

@@ -177,5 +177,50 @@ $responded = JarvisCaseDesk::supportByStatus($db,102,'mine','respondido');
 supportAssert($responded['total'] === 1 && array_column($responded['cases'],'id') === [$answered],'respondido e responsável');
 supportAssert(JarvisCaseDesk::supportByStatus($db,101,'mine','respondido')['total'] === 0,'respondido vazio');
 supportDenied(static fn()=>JarvisCaseDesk::supportByStatus($db,101,'all','arquivado'),'status inválido sem ampliação');
+// Private temporary storage, synthetic image and document; no production uploads or notifications.
+$previewFolder = sys_get_temp_dir() . '/devin-support-preview-' . bin2hex(random_bytes(8));
+mkdir($previewFolder, 0700);
+$_ENV['DEVIN_SUPPORT_STORAGE_DIR'] = $previewFolder;
+$previewToken = bin2hex(random_bytes(24));
+$previewFile = $previewFolder . '/' . $previewToken;
+$png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j6nEAAAAASUVORK5CYII=', true);
+try {
+    $setAttachment = static function(string $name, string $mime, string $contents) use ($db,$first,$previewToken,$previewFile): void {
+        file_put_contents($previewFile, $contents);
+        clearstatcache(true, $previewFile);
+        $bytes = strlen($contents);
+        $stmt = $db->prepare('UPDATE support_tickets SET attachment_token=?,attachment_name=?,attachment_mime=?,attachment_bytes=? WHERE id=?');
+        $stmt->bind_param('sssii',$previewToken,$name,$mime,$bytes,$first);
+        $stmt->execute();
+        $stmt->close();
+    };
+    $setAttachment('print.png','image/png',$png);
+    $adm = ['tipo'=>'adm','id'=>101];
+    $validated = SupportDesk::imagePreview($db,$first,$adm);
+    supportAssert($validated['mime'] === 'image/png' && $validated['bytes'] === strlen($png),'PNG real validado para prévia ADM');
+    supportAssert(SupportDesk::attachment($db,$first,$ana)['name'] === 'print.png','download dono preservado');
+    supportDenied(static fn()=>SupportDesk::imagePreview($db,$first,$bia),'prévia proibida a outra conta');
+    supportDenied(static fn()=>SupportDesk::imagePreview($db,$first,$ana),'prévia limitada a ADM');
+    $setAttachment('notas.txt','text/plain','Documento de teste.');
+    supportDenied(static fn()=>SupportDesk::imagePreview($db,$first,$adm),'documento sem prévia');
+    supportAssert(SupportDesk::attachment($db,$first,$adm)['name'] === 'notas.txt','documento continua disponível para download');
+    $setAttachment('falso.png','image/png','Isto não é uma imagem.');
+    supportDenied(static fn()=>SupportDesk::imagePreview($db,$first,$adm),'MIME declarado não permite arquivo falso');
+    $setAttachment('print.svg','image/svg+xml','<svg xmlns="http://www.w3.org/2000/svg"/>');
+    supportDenied(static fn()=>SupportDesk::imagePreview($db,$first,$adm),'SVG nunca servido inline');
+    $setAttachment('print.jpg','image/jpeg',$png);
+    supportDenied(static fn()=>SupportDesk::imagePreview($db,$first,$adm),'extensão e conteúdo devem coincidir');
+    // JPEG and WebP are independently checked with real raster fixtures.
+    $previewFixtures = ['jpg'=>'/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAABAAEDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigD//2Q==','webp'=>'UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEAAUAmJaQAA3AA/vuUAAA='];
+    foreach (['jpg'=>'image/jpeg','webp'=>'image/webp'] as $extension=>$mime) {
+        $fixture = base64_decode($previewFixtures[$extension], true);
+        $setAttachment('print.'.$extension,$mime,$fixture);
+        supportAssert(SupportDesk::imagePreview($db,$first,$adm)['mime'] === $mime,'prévia '.$extension.' real');
+    }
+} finally {
+    @unlink($previewFile);
+    @rmdir($previewFolder);
+    unset($_ENV['DEVIN_SUPPORT_STORAGE_DIR']);
+}
 $db->close(); // Explicação DevIN: Continua expressão ou bloco pertencente a função supportDenied.
 echo "SupportDesk MySQL integration: OK\n"; // Explicação DevIN: Produz saída ou conteúdo da resposta do programa.
