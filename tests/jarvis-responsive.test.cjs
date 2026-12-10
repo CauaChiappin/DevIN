@@ -118,3 +118,18 @@ test('busca de conversas vazia tem mensagem acessível independente',()=>{
   assert.match(js,/Nenhuma conversa encontrada\./);
   assert.match(js,/version !== conversationSearchVersion/);
 });
+
+test('troca de conversa pelo histórico ou seletor usa a mesma proteção de rascunho',async()=>{
+  const vm=require('node:vm');
+  const helper=js.slice(js.indexOf('  function mayLeaveDraft()'),js.indexOf('  async function loadConversation(id)'));
+  let approved=false, loaded=[];
+  const context={input:{value:'texto não enviado'},resize(){},window:{confirm:()=>approved},conversationId:24,conversationSelect:{value:'25'},busy:false,send:{},loadConversation:async id=>{loaded.push(id);}};
+  vm.runInNewContext(helper+'\nselect=switchConversation;',context);
+  assert.equal(await context.select('25'),false);
+  assert.equal(context.conversationSelect.value,'24');
+  assert.deepEqual(loaded,[]);
+  approved=true;assert.equal(await context.select('25'),true);
+  assert.deepEqual(loaded,['25']);assert.equal(context.input.disabled,false);
+  assert.match(js,/await switchConversation\(row\.id\)/);
+  assert.match(js,/await switchConversation\(conversationSelect\.value\)/);
+});
