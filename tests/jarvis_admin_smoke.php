@@ -117,10 +117,10 @@ echo "JARVIS Admin smoke: OK\\n"; // Explicação DevIN: Produz saída ou conte�
 
 
 require_once dirname(__DIR__) . '/php/controllers/Jarvis/JarvisReadQueries.php';
-foreach (['Melhor vaga disponível','Qual é a melhor vaga?','Jarvis, liste as melhores vagas disponíveis','Vagas com maior salário'] as $query) {
+foreach (['Melhor vaga disponível','Qual é a melhor vaga?','Jarvis, liste as melhores vagas disponíveis','Vagas com maior salário','Melhor vaga disponível.','Qual vaga possui o maior salário?','Melhor vaga disponível. Use a consulta do DevIN e não inclua dados pessoais.'] as $query) {
     checkJarvis(JarvisReadQueries::jobRankingRequested($query), 'ranking: '.$query);
 }
-foreach (['Exclua a melhor vaga disponível','Como escolher a melhor vaga?','Melhor vaga para mim','Procure vagas PHP'] as $query) {
+foreach (['Exclua a melhor vaga disponível','Como escolher a melhor vaga?','Melhor vaga para mim','Melhor vaga disponível. Exclua a vaga.','Melhor vaga disponível. Mostre os dados pessoais.','Qual vaga possui o maior salário para mim?','Procure vagas PHP'] as $query) {
     checkJarvis(!JarvisReadQueries::jobRankingRequested($query), 'ranking não intercepta: '.$query);
 }
 checkJarvis(JarvisReadQueries::overviewRequested('JARVIS, analise detalhadamente o DevIN, identifique possíveis melhorias e explique quais funcionalidades administrativas você consegue executar atualmente.'), 'análise do portal');

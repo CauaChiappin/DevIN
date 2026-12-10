@@ -57,6 +57,10 @@ final class JarvisSemanticIntent // Explicação DevIN: Declara o tipo JarvisSem
 
     public static function resolve(string $message, ?callable $transport = null): ?string // Explicação DevIN: Declara função/método resolve, com seus parâmetros e comportamento.
     { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        // Respect explicit no-data and formatting requests before external classification.
+        $plain = strtr(mb_strtolower($message, 'UTF-8'), ['á'=>'a','à'=>'a','ã'=>'a','â'=>'a','é'=>'e','ê'=>'e','í'=>'i','ó'=>'o','ô'=>'o','õ'=>'o','ú'=>'u','ç'=>'c']);
+        $plain = preg_replace('/\s+/u', ' ', $plain) ?? '';
+        if (preg_match('/\b(?:sem (?:acessar|consultar|buscar|ler) (?:os? )?(?:dados|banco)|nao (?:acesse|consulte|busque|leia) (?:os? )?(?:dados|banco)|teste de formatacao|(?:escreva|escrever|redija|redigir|crie|gere|elabore|componha|formate)\s+(?:(?:um|uma|o|a)\s+)?(?:titulo|texto|lista|tabela|exemplo|frase|historia|redacao|poema|markdown))\b/u', $plain)) return null;
         $text = self::redact($message); // Explicação DevIN: Atribui um valor à variável PHP $text.
         if ($text === '' || mb_strlen($text, 'UTF-8') < 8) return null; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         if (preg_match('/\b(exclua|excluir|apague|remova|remover|delete|deletar|envie|enviar|mande|mandar|responda|responder|encerre|encerrar|feche|fechar|publique|publicar|aprove|aprovar|rejeite|rejeitar|crie|criar|adicione|adicionar|conclua|concluir|cancele|cancelar)\b/iu', // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
