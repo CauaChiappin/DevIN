@@ -94,8 +94,8 @@ test('ranking de vagas reconhecido antes do classificador genérico',()=>{
   assert.ok(start>0 && stop>start);
   const scope={};
   vm.runInNewContext(source.slice(start,stop)+'\nrank=isJobRankingRequest;',scope);
-  for(const text of ['Melhor vaga disponível','Qual é a melhor vaga?','Jarvis, liste as melhores vagas disponíveis','Vagas com maior salário']) assert.equal(scope.rank(text),true);
-  for(const text of ['Como escolher a melhor vaga?','Exclua a melhor vaga disponível','Melhor vaga para mim']) assert.equal(scope.rank(text),false);
+  for(const text of ['Melhor vaga disponível','Qual é a melhor vaga?','Jarvis, liste as melhores vagas disponíveis','Vagas com maior salário','Melhor vaga disponível.','Qual vaga possui o maior salário?','Melhor vaga disponível. Use a consulta do DevIN e não inclua dados pessoais.']) assert.equal(scope.rank(text),true);
+  for(const text of ['Como escolher a melhor vaga?','Exclua a melhor vaga disponível','Melhor vaga para mim','Melhor vaga disponível. Exclua a vaga.','Melhor vaga disponível. Mostre os dados pessoais.','Qual vaga possui o maior salário para mim?']) assert.equal(scope.rank(text),false);
 });
 test('Markdown seguro usa elementos DOM fixos e nunca interpreta HTML',()=>{
   const start=source.indexOf('  function renderJarvisMarkdown(');
@@ -113,4 +113,13 @@ test('Markdown seguro usa elementos DOM fixos e nunca interpreta HTML',()=>{
   assert.ok(nodes.some(n=>n.tag==='#text'&&n.textContent.includes('<img')));
   assert.ok(!nodes.some(n=>n.tag==='img'));
   assert.doesNotMatch(source.slice(start,stop),/innerHTML|insertAdjacentHTML/);
+});
+
+ test('ranking vem antes dos roteadores de casos e busca genérica',()=>{
+  const handler=source.slice(source.indexOf("  $('[data-jarvis-form]').addEventListener"));
+  const rank=handler.indexOf('if (isJobRankingRequest(value))');
+  const cases=handler.indexOf('caseChat?.matches(value)');
+  const generic=handler.indexOf('parseAdminCommand(value)');
+  const ai=handler.indexOf('semanticFallback(value)');
+  assert.ok(rank>=0 && rank<cases && cases<generic && generic<ai);
 });
