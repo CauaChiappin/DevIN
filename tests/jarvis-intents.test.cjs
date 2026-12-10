@@ -152,3 +152,9 @@ test('consultas reais de suporte permanecem no roteador local',()=>{
   assert.deepEqual(intents.classify('Mostre os chamados de suporte'),{type:'list',filter:'support'});
   assert.deepEqual(intents.classify('Me mostre os chamados da minha jurisdição'),{type:'list',filter:'mine'});
 });
+
+test('homologação: contagem de abertos e responsável mais aberto são filtros separados',()=>{
+  assert.deepEqual(intents.classify('Quantos chamados de suporte estão abertos agora?'),{type:'list',filter:'support',status:'aberto',countOnly:true});
+  assert.deepEqual(intents.classify('Mostre apenas os chamados abertos da minha jurisdição.'),{type:'list',filter:'mine',status:'aberto',countOnly:false});
+  assert.deepEqual(intents.classify('Quantos chamados abertos da minha jurisdicao?'),{type:'list',filter:'mine',status:'aberto',countOnly:true});
+});
