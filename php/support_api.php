@@ -61,6 +61,18 @@ try { // Explicação DevIN: Inicia bloco de operação com tratamento de possí
                 $ticket = SupportDesk::detail($db, $idValue($_GET['id'] ?? null), $actor); // Explicação DevIN: Atribui um valor à variável PHP $ticket.
                 supportJson(200, ['sucesso'=>true] + $ticket); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
             } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+            if ($action === 'preview') {
+                // Same private attachment path and authorization; no public link, no external provider.
+                $attachment = SupportDesk::imagePreview($db, $idValue($_GET['id'] ?? null), $actor);
+                header('Content-Type: ' . $attachment['mime']);
+                header('Content-Length: ' . $attachment['bytes']);
+                header('Content-Disposition: inline');
+                header('Cross-Origin-Resource-Policy: same-origin');
+                header("Content-Security-Policy: default-src 'none'; sandbox");
+                header('Referrer-Policy: no-referrer');
+                readfile($attachment['path']);
+                exit;
+            }
             if ($action === 'download') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 // Nunca fornecer URL direta; o servidor autentica antes de transmitir bytes.
                 $attachment = SupportDesk::attachment($db, $idValue($_GET['id'] ?? null), $actor); // Explicação DevIN: Atribui um valor à variável PHP $attachment.
