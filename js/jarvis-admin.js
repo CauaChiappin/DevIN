@@ -358,7 +358,7 @@
       session.id = Number(saved.conversation_id); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       if (localCaseLog === session) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         conversationId = session.id; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        await loadConversations(''); // Explicação DevIN: Continua expressão ou bloco pertencente a função saveVisibleMessage.
+        await loadConversations($('[data-jarvis-search]').value.trim()); // Explicação DevIN: Continua expressão ou bloco pertencente a função saveVisibleMessage.
       } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     }).catch(error => { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
       if (localCaseLog === session) status.textContent = 'Histórico não salvo: ' + error.message; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
@@ -385,7 +385,7 @@
     conversationSelect.value = previous; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     const restore = !historyRestored && !search && !conversationId && data.conversations.length > 0; // Explicação DevIN: Declara variável JavaScript restore para reutilizar valor ou resultado.
     historyRestored = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-    if (restore && !input.value.trim() && !busy) await loadConversation(String(data.conversations[0].id)); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    if (restore && !input.value.trim() && !busy) await switchConversation(String(data.conversations[0].id)); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
   } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   // Confirm before losing unsent text; never transfer it across conversation IDs.
   function mayLeaveDraft() {
@@ -394,6 +394,17 @@
   function clearComposerDraft() {
     input.value = '';
     resize();
+  }
+  async function switchConversation(id) {
+    const previous = String(conversationId ?? '');
+    if (String(id) === previous) return true;
+    if (busy || !mayLeaveDraft()) { conversationSelect.value = previous; return false; }
+    busy = true;
+    send.disabled = true;
+    input.disabled = true;
+    try { await loadConversation(id); return true; }
+    catch (error) { conversationSelect.value = previous; throw error; }
+    finally { busy = false; send.disabled = false; input.disabled = false; }
   }
   async function loadConversation(id) { // Explicação DevIN: Declara função/método loadConversation, com seus parâmetros e comportamento.
     if (localCaseLog) await localCaseLog.pending; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
@@ -715,7 +726,7 @@
           const choose = actionButton(String(row.title || 'Conversa') + ' #' + row.id, // Explicação DevIN: Declara variável JavaScript choose para reutilizar valor ou resultado.
             async button => { // Explicação DevIN: Continua expressão ou bloco pertencente a função handleAdminCommand.
               button.disabled = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-              try { await loadConversation(row.id); } // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
+              try { await switchConversation(row.id); } // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
               catch (error) { addMessage('assistant', 'Não foi possível abrir a conversa: ' + error.message); } // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
               finally { button.disabled = false; } // Explicação DevIN: Declara limpeza ou finalização executada ao encerrar a tentativa.
             }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -1314,16 +1325,8 @@
     } catch (error) {status.textContent = error.message;} // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
   }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   conversationSelect.addEventListener('change', async () => {
-    const next = conversationSelect.value;
-    const previous = String(conversationId ?? '');
-    if (next === previous) return;
-    if (busy || !mayLeaveDraft()) { conversationSelect.value = previous; return; }
-    busy = true;
-    send.disabled = true;
-    input.disabled = true;
-    try { await loadConversation(next); }
-    catch (error) { conversationSelect.value = previous; status.textContent = error.message; }
-    finally { busy = false; send.disabled = false; input.disabled = false; }
+    try { await switchConversation(conversationSelect.value); }
+    catch (error) { status.textContent = error.message; }
   });
   $('[data-jarvis-search]').addEventListener('input', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
     window.clearTimeout(searchTimer); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
