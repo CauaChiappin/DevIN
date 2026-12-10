@@ -263,7 +263,8 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
             'max_tokens' => 1024, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'stream' => false, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
         ]; // Explicação DevIN: Finaliza expressão, lista, função ou bloco sintático.
-        if ($provider === 'openrouter' && count($models) > 1) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        $strictUltra = $provider === 'openrouter' && $models[0] === 'nvidia/nemotron-3-ultra-550b-a55b:free';
+        if ($provider === 'openrouter' && count($models) > 1 && !$strictUltra) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             // Fallback nativo: 1 solicitação percorre até 3 modelos, sem
             // executar chamadas por modelo nem incorrer em custo de modelo pago.
             $body['models'] = $models; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -289,15 +290,19 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
         $attempts = [$body]; // Explicação DevIN: Atribui um valor à variável PHP $attempts.
         if ($provider === 'openrouter' && $models[0] !== 'openrouter/free') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             $recovery = $body; // Explicação DevIN: Atribui um valor à variável PHP $recovery.
-            $recovery['model'] = 'openrouter/free'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            unset($recovery['models']); // Explicação DevIN: Continua expressão ou bloco pertencente a função chatWithMeta.
+            $recovery['model'] = $strictUltra ? ($models[1] ?? 'openrouter/free') : 'openrouter/free'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            unset($recovery['models']);
+            // Only after a direct Ultra failure can the provider choose a free alternative.
+            if ($strictUltra && count($models) > 2) {
+                $recovery['models'] = array_slice($models, 1);
+            } // Explicação DevIN: Continua expressão ou bloco pertencente a função chatWithMeta.
             $attempts[] = $recovery; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         foreach ($keys as $index => $credential) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
             foreach ($attempts as $routeIndex => $attemptBody) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
                 // Não repetir chamadas em erros de conta, cota ou rede.
                 if ($routeIndex > 0 && $lastReason !== 'model'
-                    && !($lastReason === 'invalid_response' && $models[0] === 'nvidia/nemotron-3-ultra-550b-a55b:free')) break; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                    && !($strictUltra && in_array($lastReason, ['invalid_response','provider','network'], true))) break; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
                     $attemptJson = json_encode($attemptBody, // Explicação DevIN: Converte dados entre estrutura interna e representação JSON.
                         JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR); // Explicação DevIN: Continua expressão ou bloco pertencente a função chatWithMeta.
