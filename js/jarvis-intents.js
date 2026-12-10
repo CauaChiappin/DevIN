@@ -52,7 +52,7 @@
     const original = normalize(value); // Explicação DevIN: Declara variável JavaScript original para reutilizar valor ou resultado.
     if (!original || original.length > 500) return null; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     // A formatting/writing exercise is not a request to retrieve records, even with an active case.
-    if (/\b(?:sem (?:acessar|consultar|buscar|ler) (?:os )?(?:dados|banco)|nao (?:acesse|consulte|busque|leia) (?:os )?(?:dados|banco)|teste de formatacao|formate (?:o|a|um|uma) (?:texto|titulo|lista|tabela))\b/.test(original)) return null;
+    if (/\b(?:sem (?:acessar|consultar|buscar|ler) (?:os? )?(?:dados|banco)|nao (?:acesse|consulte|busque|leia) (?:os? )?(?:dados|banco)|teste de formatacao|formate (?:o|a|um|uma) (?:texto|titulo|lista|tabela))\b/.test(original)) return null;
     const words = tokens(value); // Explicação DevIN: Declara variável JavaScript words para reutilizar valor ou resultado.
     const word = (...choices) => words.some(term => choices.includes(term)); // Explicação DevIN: Declara variável JavaScript word para reutilizar valor ou resultado.
     const text = words.join(' '); // Explicação DevIN: Declara variável JavaScript text para reutilizar valor ou resultado.
