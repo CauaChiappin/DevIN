@@ -17,7 +17,7 @@ final class JarvisReadQueries
         // Accept only explicit read-only qualifiers; never discard arbitrary trailing instructions.
         $text = preg_replace('/[.!?;,]\s+(?:use (?:a )?consulta (?:do|ao) devin(?: e nao inclua dados pessoais)?|nao inclua dados pessoais|sem dados pessoais|somente dados do devin)[.!?]*$/u', '', $text) ?? $text;
         if (preg_match('/\b(?:exclua|excluir|apague|remova|envie|mande|publique|altere|crie|como|explique|para mim|meu perfil)\b/u', $text)) return null;
-        if (!preg_match('/^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|(?:com|possui|possuem|tem|oferece|oferecem) (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativa|ativas|do devin|no devin))*(?: (?:da|do|de|das|dos|na|no) (?:empresa )?([\p{L}\p{N}][\p{L}\p{N} &.'’-]{0,99}?))?[.!?]?$/u', $text, $match)) return null;
+        if (!preg_match('/^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|(?:com|possui|possuem|tem|oferece|oferecem) (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativa|ativas|do devin|no devin))*(?: (?:da|do|de|das|dos|na|no) ([\p{L}\p{N}][\p{L}\p{N} &.'’-]{0,99}?))?[.!?]?$/u', $text, $match)) return null;
         return ['company'=>isset($match[1]) ? trim($match[1]) : null];
     }
 
@@ -42,6 +42,10 @@ final class JarvisReadQueries
         $name = $intent['company'];
         if ($name === null) return self::formatRanking(self::rankedJobs($db));
         $companies = self::resolveCompany($db, $name);
+        // Treat 'empresa' as a qualifier only if the full registered name did not match.
+        if (!$companies && str_starts_with($name, 'empresa ')) {
+            $companies = self::resolveCompany($db, substr($name, 8));
+        }
         if (!$companies) return 'Não encontrei uma empresa cadastrada com esse nome: ' . self::singleLine($name) . '. Nenhum ranking global foi executado.';
         if (count($companies) !== 1) return 'Há mais de uma empresa com esse nome. Consulte a empresa pelo ID antes de comparar vagas. Nenhum ranking global foi executado.';
         $company = $companies[0];
