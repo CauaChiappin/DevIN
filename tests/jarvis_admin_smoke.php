@@ -114,3 +114,17 @@ checkJarvis(JarvisAdminRecords::suggestionScore('DevIN', 'Estágio PHP', 'DevIN'
 checkJarvis(JarvisAdminRecords::suggestionScore('Estagiário', 'Vaga para contabilidade')===0, // Explicação DevIN: Continua expressão ou bloco pertencente a função checkJarvis.
     'nao inventar coincidencias'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
 echo "JARVIS Admin smoke: OK\\n"; // Explicação DevIN: Produz saída ou conteúdo da resposta do programa.
+
+
+require_once dirname(__DIR__) . '/php/controllers/Jarvis/JarvisReadQueries.php';
+foreach (['Melhor vaga disponível','Qual é a melhor vaga?','Jarvis, liste as melhores vagas disponíveis','Vagas com maior salário'] as $query) {
+    checkJarvis(JarvisReadQueries::jobRankingRequested($query), 'ranking: '.$query);
+}
+foreach (['Exclua a melhor vaga disponível','Como escolher a melhor vaga?','Melhor vaga para mim','Procure vagas PHP'] as $query) {
+    checkJarvis(!JarvisReadQueries::jobRankingRequested($query), 'ranking não intercepta: '.$query);
+}
+checkJarvis(JarvisReadQueries::overviewRequested('JARVIS, analise detalhadamente o DevIN, identifique possíveis melhorias e explique quais funcionalidades administrativas você consegue executar atualmente.'), 'análise do portal');
+$context = JarvisReadQueries::aggregateContext(['empresas'=>6,'pessoas'=>34,'top_empresas'=>[['nome'=>'SEGREDO']], 'vagas'=>7]);
+checkJarvis(!str_contains($context,'SEGREDO') && str_contains($context,'"vagas":7') && str_contains($context,'"candidaturas":null'), 'somente métricas agregadas');
+checkJarvis(str_contains(JarvisReadQueries::formatRanking([['id'=>7,'title'=>'Dev PHP','company'=>'Empresa Teste','salary'=>'1234.50']]),'R$ 1.234,50'), 'ranking formatado com remuneração');
+echo "JARVIS read queries: OK\n";
