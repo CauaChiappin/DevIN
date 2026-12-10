@@ -51,11 +51,20 @@
   function classify(value, options = {}) { // Explicação DevIN: Declara função/método classify, com seus parâmetros e comportamento.
     const original = normalize(value); // Explicação DevIN: Declara variável JavaScript original para reutilizar valor ou resultado.
     if (!original || original.length > 500) return null; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    // A formatting/writing exercise is not a request to retrieve records, even with an active case.
+    if (/\b(?:sem (?:acessar|consultar|buscar|ler) (?:os? )?(?:dados|banco)|nao (?:acesse|consulte|busque|leia) (?:os? )?(?:dados|banco)|teste de formatacao|formate (?:o|a|um|uma) (?:texto|titulo|lista|tabela))\b/.test(original)) return null;
     const words = tokens(value); // Explicação DevIN: Declara variável JavaScript words para reutilizar valor ou resultado.
     const word = (...choices) => words.some(term => choices.includes(term)); // Explicação DevIN: Declara variável JavaScript word para reutilizar valor ou resultado.
     const text = words.join(' '); // Explicação DevIN: Declara variável JavaScript text para reutilizar valor ou resultado.
-    const hasSupport = word('suporte','chamado','atendimento','ticket','helpdesk','ocorrencia','ocorrencias','solicitacao','solicitacoes','reclamacao','reclamacoes'); // Explicação DevIN: Declara variável JavaScript hasSupport para reutilizar valor ou resultado.
-    const hasReport = word('denuncia','report','sinalizacao','infracao','moderacao'); // Explicação DevIN: Declara variável JavaScript hasReport para reutilizar valor ou resultado.
+    // A case noun must be the object of a request, not a label such as "titulo chamado X".
+    const supportNouns = new Set(['suporte','chamado','atendimento','ticket','helpdesk','ocorrencia','ocorrencias','solicitacao','solicitacoes','reclamacao','reclamacoes']);
+    const reportNouns = new Set(['denuncia','report','sinalizacao','infracao','moderacao']);
+    const targetPrefix = new Set(['jarvis','jarvisdevin','o','a','os','as','um','uma','meu','meus','minha','minhas','este','esta','esse','essa','deste','desse','outro','outros','outras','todos','todas','algum','alguma','quais','qual','quantos','quantas','mostre','mostra','mostrar','liste','lista','listar','veja','ver','consulte','consultar','busque','buscar','procure','encontre','abra','abrir','detalhe','exiba','exibir','puxe','puxa','puxar','traga','traz','analise','avalie','encerre','encerrar','feche','fechar','responda','exclua','com','de','do','da','no','na']);
+    const targeted = nouns => words.some((term,i) => nouns.has(term) && (i === 0 || targetPrefix.has(words[i-1])));
+    const hasSupport = targeted(supportNouns);
+    const hasReport = targeted(reportNouns);
+    // Do not turn an incidental mention into an unrelated case or overview route.
+    if (words.some(term => supportNouns.has(term) || reportNouns.has(term)) && !hasSupport && !hasReport) return null;
     const my = word('meu','meus','minha','minhas','mim','eu','sou','estou','to','tenho','cuido','cuidando','responsavel', // Explicação DevIN: Declara variável JavaScript my para reutilizar valor ou resultado.
       'representante','responsabilidade','jurisdicao','atribuido','carteira','assumi','assumidos','atendo','atendendo','cuidados','designado') // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
       || /\b(pra mim|para mim|sob meus cuidados|a meu cargo|sob minha conta|comigo)\b/.test(text); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
@@ -74,6 +83,11 @@
       'parecer','veredito','evidencia','evidencias','redija','redigir','escreva','escrever', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
       'resposta','responder','sugestao','sugira','ajude','ajuda','print','imagem','interprete','interpretar','investigacao'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
     const wantsDraft = word('redija','redigir','escreva','escrever','parecer','veredito','resposta','responder','sugestao','sugira'); // Explicação DevIN: Declara variável JavaScript wantsDraft para reutilizar valor ou resultado.
+    // Writing examples about support are not database reads. Preserve actual case replies.
+    if (/\b(?:escreva|escrever|redija|redigir|crie|gere|elabore|componha)\s+(?:(?:um|uma|o|a)\s+)?(?:titulo|texto|lista|tabela|exemplo|frase|historia|redacao|poema|markdown)\b/.test(original)) return null;
+    const readLead = /^(?:(?:jarvis(?:devin)?|por favor)\s+)*(?:(?:voce\s+)?(?:pode|poderia|consegue)\s+|me\s+)?(?:qual|quais|quantos|quantas|quem|o que|mostra|mostre|mostrar|liste|lista|listar|veja|ver|consulte|consultar|quero|preciso|procure|buscar|busque|encontre|tenho|tem|estou|abra|abrir|abre|detalhe|detalhes|visualizar|exiba|exibir|puxa|puxe|puxar|traga|traz|fila|ajuda|ajude|ajudar|diz|passa|da uma olhada)\b/.test(text);
+    const topicLead = /^(?:(?:jarvis(?:devin)?|por favor)\s+)*(?:(?:os|as|meus|minhas|meu|minha|todos|todas)\s+)*(?:suporte|chamado|atendimento|ticket|helpdesk|ocorrencia|ocorrencias|solicitacao|solicitacoes|reclamacao|reclamacoes|denuncia|report|sinalizacao|infracao|moderacao)\b/.test(text);
+    const caseRead = (read && readLead) || topicLead;
 
     // Operações de vagas/contas usam o parser de segurança existente, nunca este roteador.
     if (destructive && !hasSupport && !hasReport) return null; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
@@ -104,11 +118,11 @@
     if (assigned && my && (hasSupport || hasReport || word('caso','casos','pendencia','pendencias','demanda','demandas') || word('jurisdicao'))) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       return {type:'list', filter:'mine'}; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    if (hasSupport && (read || words.length <= 2 || word('todos','todas','meus','minhas') // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    if (hasSupport && (caseRead // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       || /^(?:os |as )?(?:chamado|suporte|atendimento|ticket)(?: de (?:suporte|atendimento))?$/.test(text))) { // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
       return {type:'list', filter: my && (assigned || word('meu','meus','minha','minhas')) ? 'mine' : 'support'}; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    if (hasReport && (read || words.length <= 2 || word('todos','todas'))) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    if (hasReport && caseRead) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       return {type:'list', filter:'report'}; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     if (assigned && my && read) return {type:'list', filter:'mine'}; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
@@ -123,7 +137,7 @@
     if ((hasSupport || hasReport) && destructive) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       return {type:'clarify', message:'Para responder, encerrar ou decidir sobre um caso, primeiro selecione-o na lista. A ação exigirá sua confirmação.'}; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    if ((hasSupport || hasReport) && !explanation && read) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    if ((hasSupport || hasReport) && !explanation && caseRead) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       return {type:'clarify', message:'Você quer consultar seus atendimentos, a fila geral de suporte ou as denúncias?'}; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     return null; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.

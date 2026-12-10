@@ -141,3 +141,14 @@ test('integração: roteador de intenção é carregado antes do módulo de caso
   assert.match(caseJs, /intent\.type === 'overview'/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
   assert.match(caseJs, /intent\.type === 'detail'/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+test('pedido de formatação de homologação não abre suporte, mesmo com caso ativo',()=>{
+  const input="Teste de formatação, sem acessar dados: escreva um título Markdown chamado Formatação, a palavra teste em negrito, uma lista com Alfa e Beta e uma tabela Markdown de duas colunas A e B com uma linha contendo 1 e 2.";
+  assert.equal(intents.classify(input),null);
+  assert.equal(intents.classify(input,{activeCase:{type:'support',id:1}}),null);
+  for(const text of ['Mostre uma lista com um título chamado Formatação','Escreva uma lista de exemplo sobre chamados de suporte','Mostre a palavra chamado','Crie um texto chamado Suporte','Não consulte o banco, liste chamados de exemplo']) assert.equal(intents.classify(text),null,text);
+});
+test('consultas reais de suporte permanecem no roteador local',()=>{
+  assert.deepEqual(intents.classify('Mostre os chamados de suporte'),{type:'list',filter:'support'});
+  assert.deepEqual(intents.classify('Me mostre os chamados da minha jurisdição'),{type:'list',filter:'mine'});
+});
