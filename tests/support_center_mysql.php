@@ -165,5 +165,17 @@ supportDenied(static fn()=>SupportDesk::reply($db,101,$first,'Resposta tardia'),
     'não responder chamado fechado'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
 supportDenied(static fn()=>SupportDesk::attachment($db,$first,$bia), // Explicação DevIN: Continua expressão ou bloco pertencente a função supportDenied.
     'não permitir baixar anexo de outra conta'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+// Existing closed fixtures and a freshly answered fictional ticket, with no real delivery.
+$closed = JarvisCaseDesk::supportByStatus($db,101,'all','fechado',true);
+supportAssert($closed['total'] === 2 && $closed['cases'] === [], 'contagem fechados sem listar conteúdo');
+$mineClosed = JarvisCaseDesk::supportByStatus($db,101,'mine','fechado');
+supportAssert($mineClosed['total'] === 2 && count($mineClosed['cases']) === 2, 'fechados do responsável');
+supportAssert(JarvisCaseDesk::supportByStatus($db,102,'mine','fechado')['total'] === 0,'outro ADM não recebe fechados alheios');
+$answered = SupportDesk::create($db,$empresa,'duvida','Chamado fictício para validar status respondido.',null);
+SupportDesk::reply($db,102,$answered,'Resposta fictícia de teste.');
+$responded = JarvisCaseDesk::supportByStatus($db,102,'mine','respondido');
+supportAssert($responded['total'] === 1 && array_column($responded['cases'],'id') === [$answered],'respondido e responsável');
+supportAssert(JarvisCaseDesk::supportByStatus($db,101,'mine','respondido')['total'] === 0,'respondido vazio');
+supportDenied(static fn()=>JarvisCaseDesk::supportByStatus($db,101,'all','arquivado'),'status inválido sem ampliação');
 $db->close(); // Explicação DevIN: Continua expressão ou bloco pertencente a função supportDenied.
 echo "SupportDesk MySQL integration: OK\n"; // Explicação DevIN: Produz saída ou conteúdo da resposta do programa.

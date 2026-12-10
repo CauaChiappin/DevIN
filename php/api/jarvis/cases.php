@@ -40,9 +40,13 @@ if ($method === 'GET') { // Explicação DevIN: Inicia desvio condicional: execu
     try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
         $db = getDatabaseConnection(); // Explicação DevIN: Atribui um valor à variável PHP $db.
         try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
-            if ($action === 'list' && ($_GET['status'] ?? '') === 'aberto') {
+            if ($action === 'list' && array_key_exists('status', $_GET)) {
                 $scope = ($_GET['scope'] ?? 'all') === 'mine' ? 'mine' : 'all';
-                jarvisJson(200, ['success'=>true] + JarvisCaseDesk::openSupport($db, $adminId, $scope, ($_GET['count_only'] ?? '') === '1'));
+                $status = is_string($_GET['status']) ? $_GET['status'] : '';
+                if (!in_array($status, ['aberto','fechado','respondido'], true)) {
+                    jarvisJson(400, ['success'=>false,'message'=>'Status inválido. Use aberto, fechado ou respondido.']);
+                }
+                jarvisJson(200, ['success'=>true] + JarvisCaseDesk::supportByStatus($db, $adminId, $scope, $status, ($_GET['count_only'] ?? '') === '1'));
             }
             if ($action === 'list') jarvisJson(200, ['success' => true] + JarvisCaseDesk::listing($db, $adminId, ($_GET['scope'] ?? 'all') === 'mine' ? 'mine' : 'all')); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             if ($action === 'detail') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.

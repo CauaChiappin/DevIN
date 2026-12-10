@@ -138,5 +138,7 @@ prove(str_contains($answer,'#32') && str_contains($answer,'#33') && !str_contain
 prove(str_contains(JarvisReadQueries::rankingAnswer($db,['company'=>'desconhecida']),'Nenhum ranking global'),'empresa inexistente sem fallback');
 prove(str_contains(JarvisReadQueries::rankingAnswer($db,['company'=>'empresa sem vagas']),'Não encontrei vagas'),'empresa sem vagas retorna vazio');
 prove(count(JarvisReadQueries::resolveCompany($db,'arvore tecnologia')) === 1,'nome da empresa com variação de acento');
+$alternate = JarvisReadQueries::rankingAnswer($db, JarvisReadQueries::rankingIntent('Qual vaga da Google tem o maior salário?'));
+prove($alternate === $answer,'ordem alternativa usa exatamente o mesmo ranking');
 $db->close(); // Explicação DevIN: Continua expressão ou bloco pertencente a função forbidden.
 echo "JARVIS ações, notificações oficiais e auditoria: OK\n"; // Explicação DevIN: Produz saída ou conteúdo da resposta do programa.

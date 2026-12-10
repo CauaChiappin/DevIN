@@ -17,6 +17,8 @@ final class JarvisReadQueries
         // Accept only explicit read-only qualifiers; never discard arbitrary trailing instructions.
         $text = preg_replace('/[.!?;,]\s+(?:use (?:a )?consulta (?:do|ao) devin(?: e nao inclua dados pessoais)?|nao inclua dados pessoais|sem dados pessoais|somente dados do devin)[.!?]*$/u', '', $text) ?? $text;
         if (preg_match('/\b(?:exclua|excluir|apague|remova|envie|mande|publique|altere|crie|como|explique|para mim|meu perfil)\b/u', $text)) return null;
+        // Alternate natural order: company before the salary criterion.
+        if (preg_match('/^(?:jarvis(?:devin)?[,!: ]*)?(?:qual (?:e )?|quais (?:sao )?)(?:a |as )?vagas? (?:da|do|de|das|dos|na|no) ([\p{L}\p{N}][\p{L}\p{N} &.\x27’-]{0,99}?) (?:tem|possui|possuem|oferece|oferecem|com) (?:o )?maior salario[.!?]?$/u', $text, $companyFirst)) return ['company'=>trim($companyFirst[1])];
         if (!preg_match('/^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|(?:com|possui|possuem|tem|oferece|oferecem) (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativa|ativas|do devin|no devin))*(?: (?:da|do|de|das|dos|na|no) ([\p{L}\p{N}][\p{L}\p{N} &.\x27’-]{0,99}?))?[.!?]?$/u', $text, $match)) return null;
         return ['company'=>isset($match[1]) ? trim($match[1]) : null];
     }

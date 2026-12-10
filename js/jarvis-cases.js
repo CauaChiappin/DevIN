@@ -34,18 +34,20 @@
       currentDraft = null; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       root.classList.remove('is-case-focused'); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
       const filter = requestedFilter || scopeFilter(original); // Explicação DevIN: Declara variável JavaScript filter para reutilizar valor ou resultado.
-      const openOnly = intent.status === 'aberto' && (filter === 'mine' || filter === 'support');
+      const filtered = intent.status !== undefined && (filter === 'mine' || filter === 'support');
+      const statusLabels = {aberto:'abertos',fechado:'fechados',respondido:'respondidos'};
+      if (filtered && !Object.hasOwn(statusLabels, intent.status)) throw new Error('Status de suporte não reconhecido.');
       const response = await api(endpoint + '?action=list&scope=' + (filter === 'mine' ? 'mine' : 'all')
-        + (openOnly ? '&status=aberto&count_only=' + (intent.countOnly ? '1' : '0') : ''));
-      if (openOnly && !Number.isInteger(response.total)) throw new Error('Contagem de chamados abertos indisponível.');
-      const openHeading = openOnly ? 'Chamados abertos' + (filter === 'mine' ? ' sob sua responsabilidade' : ' de suporte') + ': ' + response.total + '.' : '';
-      if (openOnly && intent.countOnly) {
-        addMessage('assistant', openHeading, {source:'local'});
+        + (filtered ? '&status=' + encodeURIComponent(intent.status) + '&count_only=' + (intent.countOnly ? '1' : '0') : ''));
+      if (filtered && !Number.isInteger(response.total)) throw new Error('Contagem de chamados por status indisponível.');
+      const statusHeading = filtered ? 'Chamados ' + statusLabels[intent.status] + (filter === 'mine' ? ' sob sua responsabilidade' : ' de suporte') + ': ' + response.total + '.' : '';
+      if (filtered && intent.countOnly) {
+        addMessage('assistant', statusHeading, {source:'local'});
         return true;
       } // Explicação DevIN: Declara variável JavaScript response para reutilizar valor ou resultado.
       const records = (response.cases || []).filter(item => // Explicação DevIN: Declara variável JavaScript records para reutilizar valor ou resultado.
         filter === 'all' || filter === 'mine' || (filter === 'support' ? item.type === 'support' : item.type !== 'support')); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-      const heading = openOnly ? openHeading + (response.total > records.length ? ' Exibindo até 75 chamados.' : '') : filter === 'mine' // Explicação DevIN: Declara variável JavaScript heading para reutilizar valor ou resultado.
+      const heading = filtered ? statusHeading + (response.total > records.length ? ' Exibindo até 75 chamados.' : '') : filter === 'mine' // Explicação DevIN: Declara variável JavaScript heading para reutilizar valor ou resultado.
         ? (records.length ? 'Chamados sob sua responsabilidade: ' + records.length + '.' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
             : 'Você ainda não representa nenhum chamado. Escolha um na fila compartilhada e assuma o atendimento.') // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
         : (records.length ? 'Casos disponíveis: ' + records.length + '. O suporte é compartilhado e possui representantes individuais.' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
