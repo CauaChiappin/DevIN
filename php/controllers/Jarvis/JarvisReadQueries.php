@@ -15,7 +15,7 @@ final class JarvisReadQueries
     {
         $text = self::normalized($message);
         if (preg_match('/\b(?:exclua|excluir|apague|remova|envie|mande|publique|altere|crie|como|explique|para mim|meu perfil)\b/u', $text)) return false;
-        return preg_match('/^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|com (?:o )?maior salario|mais bem pagas?))(?: (?:disponiveis?|ativas?|do devin|no devin))*[.!?]?$/u', $text) === 1;
+        return preg_match('/^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|com (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativas?|do devin|no devin))*[.!?]?$/u', $text) === 1;
     }
 
     public static function overviewRequested(string $message): bool
