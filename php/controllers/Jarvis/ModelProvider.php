@@ -24,10 +24,10 @@ final class JarvisModelException extends RuntimeException // Explicação DevIN:
         public readonly int $httpStatus = 0 // Explicação DevIN: Define membro, visibilidade ou método de uma classe.
     ) { // Explicação DevIN: Continua expressão ou bloco pertencente a função __construct.
         $labels = [ // Explicação DevIN: Atribui um valor à variável PHP $labels.
-            'auth' => 'A chave da OpenRouter foi recusada.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-            'credits' => 'A conta ou a chave da OpenRouter está sem saldo ou orçamento autorizado.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-            'rate_limit' => 'Limite de uso da OpenRouter atingido.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-            'network' => 'O servidor não conseguiu se conectar à OpenRouter.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'auth' => 'A credencial do provedor de IA foi recusada.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'credits' => 'O provedor de IA está sem saldo ou orçamento autorizado.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'rate_limit' => 'Limite de uso do provedor de IA atingido.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'network' => 'O servidor não conseguiu se conectar ao provedor de IA.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'provider' => 'O serviço de IA está temporariamente indisponível.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'model' => 'O modelo solicitado não está disponível.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'invalid_response' => 'O provedor retornou uma resposta inválida ou vazia.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -43,21 +43,112 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
     // Detalhe DevIN: Método setting: encapsula uma responsabilidade reutilizável do módulo no contexto de conectar provedores de IA e tratar respostas. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
     private static function setting(string $name): string // Explicação DevIN: Declara função/método setting, com seus parâmetros e comportamento.
     { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        return trim((string) ($_ENV[$name] ?? $_SERVER[$name] ?? getenv($name) ?: '')); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+        $value = $_ENV[$name] ?? $_SERVER[$name] ?? getenv($name);
+        return $value === false ? '' : trim((string) $value); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     // Detalhe DevIN: Método configured: encapsula uma responsabilidade reutilizável do módulo no contexto de conectar provedores de IA e tratar respostas. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function configured(): bool // Explicação DevIN: Declara função/método configured, com seus parâmetros e comportamento.
-    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        $provider = strtolower(self::setting('DEVIN_JARVIS_PROVIDER')); // Explicação DevIN: Atribui um valor à variável PHP $provider.
-        return in_array($provider, ['groq', 'openrouter', 'openai'], true) // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-            && self::setting('DEVIN_JARVIS_MODEL') !== '' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            && self::setting('DEVIN_JARVIS_API_KEY') !== ''; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    public static function mode(): string
+    {
+        $mode = strtolower(self::setting('DEVIN_JARVIS_MODE'));
+        return $mode === '' ? 'remote' : $mode;
+    }
+
+    /** The only accepted endpoint path is the OpenAI-compatible chat route. */
+    private static function localConfig(): ?array
+    {
+        $url = self::setting('DEVIN_JARVIS_LOCAL_ENDPOINT');
+        $model = self::setting('DEVIN_JARVIS_LOCAL_MODEL');
+        $key = self::setting('DEVIN_JARVIS_LOCAL_API_KEY');
+        $parts = parse_url($url);
+        if (!is_array($parts) || !ModelRouter::validModel($model)
+            || isset($parts['user']) || isset($parts['pass']) || isset($parts['query'])
+            || isset($parts['fragment']) || ($parts['path'] ?? '') !== '/v1/chat/completions') {
+            return null;
+        }
+        $host = strtolower($parts['host'] ?? '');
+        $scheme = strtolower($parts['scheme'] ?? '');
+        if (preg_match('/[\r\n]/', $key)) return null;
+        $loopback = in_array($host, ['127.0.0.1', '[::1]'], true);
+        if ($scheme === 'http' && $loopback) {
+            return ['endpoint'=>$url, 'model'=>$model, 'key'=>$key];
+        }
+        // Remote self-hosted servers must use TLS and their own bearer token.
+        if ($scheme !== 'https' || $host === '' || $key === '') return null;
+        return ['endpoint'=>$url, 'model'=>$model, 'key'=>$key];
+    }
+
+    public static function localConfigured(): bool
+    {
+        return self::localConfig() !== null;
+    }
+
+    public static function remoteModel(): string
+    {
+        $model = self::setting('DEVIN_JARVIS_MODEL');
+        if (strtolower(self::setting('DEVIN_JARVIS_PROVIDER')) === 'openrouter'
+            && $model === 'openrouter/free'
+            && in_array(self::setting('DEVIN_JARVIS_PREFER_ULTRA'), ['', '1'], true)) {
+            return 'nvidia/nemotron-3-ultra-550b-a55b:free';
+        }
+        return $model;
+    }
+
+    private static function remoteConfigured(): bool
+    {
+        $provider = strtolower(self::setting('DEVIN_JARVIS_PROVIDER'));
+        return in_array($provider, ['groq', 'openrouter', 'openai'], true)
+            && self::remoteModel() !== ''
+            && self::setting('DEVIN_JARVIS_API_KEY') !== '';
+    }
+
+    public static function configured(): bool
+    {
+        return match (self::mode()) {
+            'local' => self::localConfigured(),
+            'hybrid' => self::localConfigured() && self::remoteConfigured()
+                && strtolower(self::setting('DEVIN_JARVIS_PROVIDER')) === 'openrouter'
+                && ModelRouter::isFree(self::remoteModel()),
+            'remote' => self::remoteConfigured(),
+            default => false,
+        };
+    }
+
+    /** No remote key is ever sent to the local endpoint. */
+    private static function chatLocal(array $messages, ?callable $transport): array
+    {
+        $config = self::localConfig();
+        if ($config === null || $messages === []) {
+            throw new JarvisModelException('configuration');
+        }
+        $body = ['model'=>$config['model'], 'messages'=>$messages,
+            'temperature'=>0.3, 'max_tokens'=>1024, 'stream'=>false];
+        try {
+            $result = $transport
+                ? $transport($config['endpoint'], $config['key'], $body)
+                : self::send($config['endpoint'], $config['key'],
+                    json_encode($body, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR),
+                    true);
+        } catch (Throwable $error) {
+            throw new JarvisModelException('network');
+        }
+        $status = (int)($result['status'] ?? 0);
+        if ($status < 200 || $status >= 300) {
+            throw new JarvisModelException(self::category($status), $status);
+        }
+        $data = json_decode((string)($result['body'] ?? ''), true, 20);
+        $answer = $data['choices'][0]['message']['content'] ?? null;
+        if (!is_string($answer) || trim($answer) === '') {
+            throw new JarvisModelException('invalid_response', $status);
+        }
+        return ['reply'=>mb_substr(trim($answer), 0, 12000, 'UTF-8'),
+            'model'=>$config['model'], 'provider'=>'local', 'fallback_used'=>false,
+            'key_used'=>'local'];
+    }
 
     /** @return array{status:int,body:string} */
     // Detalhe DevIN: Método send: coordena entrega, limite de uso e tratamento de falhas no contexto de conectar provedores de IA e tratar respostas. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    private static function send(string $endpoint, string $key, string $json): array // Explicação DevIN: Declara função/método send, com seus parâmetros e comportamento.
+    private static function send(string $endpoint, string $key, string $json, bool $local = false): array // Explicação DevIN: Declara função/método send, com seus parâmetros e comportamento.
     { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         if (!function_exists('curl_init')) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             throw new JarvisModelException('configuration'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
@@ -71,17 +162,18 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
                 CURLOPT_POST => true, // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 CURLOPT_POSTFIELDS => $json, // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 CURLOPT_HTTPHEADER => [ // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-                    'Authorization: Bearer ' . $key, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+                    ...($key === '' ? [] : ['Authorization: Bearer ' . $key]), // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                     'Content-Type: application/json', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                     'Accept: application/json', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
                 ], // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
                 CURLOPT_RETURNTRANSFER => true, // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 CURLOPT_CONNECTTIMEOUT => 5, // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-                CURLOPT_TIMEOUT => 25, // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+                CURLOPT_TIMEOUT => $local ? 20 : 25, // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 CURLOPT_SSL_VERIFYPEER => true, // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 CURLOPT_SSL_VERIFYHOST => 2, // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
                 CURLOPT_FOLLOWLOCATION => false, // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             ]); // Explicação DevIN: Finaliza expressão, lista, função ou bloco sintático.
+            if ($local) curl_setopt($curl, CURLOPT_PROXY, ''); // Local traffic never uses an environment proxy.
             $response = curl_exec($curl); // Explicação DevIN: Atribui um valor à variável PHP $response.
             return [ // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
                 'status' => (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE), // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -115,6 +207,28 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
     // Detalhe DevIN: Método chatWithMeta: encapsula uma responsabilidade reutilizável do módulo no contexto de conectar provedores de IA e tratar respostas. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
     public static function chatWithMeta(array $messages, ?callable $transport = null): array // Explicação DevIN: Declara função/método chatWithMeta, com seus parâmetros e comportamento.
     { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if (!self::configured()) throw new JarvisModelException('configuration');
+        $mode = self::mode();
+        if ($mode === 'local') return self::chatLocal($messages, $transport);
+        if ($mode === 'hybrid') {
+            try {
+                return self::chatLocal($messages, $transport);
+            } catch (JarvisModelException $error) {
+                // Hybrid mode is an explicit opt-in to external processing.
+                // Do not send messages externally on local authorization/configuration errors.
+                if (!in_array($error->reason, ['network','provider','rate_limit','invalid_response','model'], true)) {
+                    throw $error;
+                }
+                $result = self::chatRemote($messages, $transport);
+                $result['fallback_used'] = true;
+                return $result;
+            }
+        }
+        return self::chatRemote($messages, $transport);
+    }
+
+    private static function chatRemote(array $messages, ?callable $transport): array
+    {
         $endpoints = [ // Explicação DevIN: Atribui um valor à variável PHP $endpoints.
             'groq' => 'https://api.groq.com/openai/v1/chat/completions', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'openrouter' => 'https://openrouter.ai/api/v1/chat/completions', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -123,7 +237,7 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
         $provider = strtolower(self::setting('DEVIN_JARVIS_PROVIDER')); // Explicação DevIN: Atribui um valor à variável PHP $provider.
         $endpoint = $endpoints[$provider] ?? null; // Explicação DevIN: Atribui um valor à variável PHP $endpoint.
         $primaryKey = self::setting('DEVIN_JARVIS_API_KEY'); // Explicação DevIN: Atribui um valor à variável PHP $primaryKey.
-        $primary = self::setting('DEVIN_JARVIS_MODEL'); // Explicação DevIN: Atribui um valor à variável PHP $primary.
+        $primary = self::remoteModel(); // Explicação DevIN: Atribui um valor à variável PHP $primary.
 
         if (!$endpoint || $primaryKey === '' || $primary === '') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             throw new JarvisModelException('configuration'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
@@ -149,7 +263,8 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
             'max_tokens' => 1024, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'stream' => false, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
         ]; // Explicação DevIN: Finaliza expressão, lista, função ou bloco sintático.
-        if ($provider === 'openrouter' && count($models) > 1) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        $strictUltra = $provider === 'openrouter' && $models[0] === 'nvidia/nemotron-3-ultra-550b-a55b:free';
+        if ($provider === 'openrouter' && count($models) > 1 && !$strictUltra) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             // Fallback nativo: 1 solicitação percorre até 3 modelos, sem
             // executar chamadas por modelo nem incorrer em custo de modelo pago.
             $body['models'] = $models; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -175,14 +290,20 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
         $attempts = [$body]; // Explicação DevIN: Atribui um valor à variável PHP $attempts.
         if ($provider === 'openrouter' && $models[0] !== 'openrouter/free') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             $recovery = $body; // Explicação DevIN: Atribui um valor à variável PHP $recovery.
-            $recovery['model'] = 'openrouter/free'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            unset($recovery['models']); // Explicação DevIN: Continua expressão ou bloco pertencente a função chatWithMeta.
+            $recovery['model'] = 'openrouter/free';
+            if ($strictUltra) $recovery['model'] = $models[1] ?? 'openrouter/free'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            unset($recovery['models']);
+            // Only after a direct Ultra failure can the provider choose a free alternative.
+            if ($strictUltra && count($models) > 2) {
+                $recovery['models'] = array_slice($models, 1);
+            } // Explicação DevIN: Continua expressão ou bloco pertencente a função chatWithMeta.
             $attempts[] = $recovery; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         foreach ($keys as $index => $credential) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
             foreach ($attempts as $routeIndex => $attemptBody) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
                 // Não repetir chamadas em erros de conta, cota ou rede.
-                if ($routeIndex > 0 && $lastReason !== 'model') break; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                if ($routeIndex > 0 && $lastReason !== 'model'
+                    && !($strictUltra && in_array($lastReason, ['invalid_response','provider','network'], true))) break; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
                     $attemptJson = json_encode($attemptBody, // Explicação DevIN: Converte dados entre estrutura interna e representação JSON.
                         JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR); // Explicação DevIN: Continua expressão ou bloco pertencente a função chatWithMeta.
