@@ -220,6 +220,97 @@
         }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+    // Native modal keeps the selected ticket and the reply form mounted.
+    let activeImageViewer = null;
+    function closeImageViewer() {
+        if (activeImageViewer?.open) activeImageViewer.close();
+    }
+
+    function supportAttachment(ticket, id) {
+        const section = node('section', '', 'support-attachment');
+        const link = node('a', t('Baixar anexo:') + ' ' + ticket.attachment_name, 'support-download');
+        const url = new URL(endpoint, location.href);
+        url.searchParams.set('action', 'download');
+        url.searchParams.set('id', String(id));
+        link.href = url.toString();
+        link.rel = 'nofollow';
+        // The MIME from the detail is only a hint; preview API revalidates the bytes.
+        const types = {png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'};
+        const extension = String(ticket.attachment_name).split('.').pop().toLowerCase();
+        if (admin && Object.hasOwn(types, extension) && types[extension] === ticket.attachment_mime
+            && url.origin === location.origin) {
+            const preview = new URL(url);
+            preview.searchParams.set('action', 'preview');
+            const thumb = node('button', '', 'support-image-thumb');
+            thumb.type = 'button';
+            thumb.setAttribute('aria-label', t('Ampliar imagem anexada'));
+            thumb.setAttribute('aria-haspopup', 'dialog');
+            const image = node('img', '', 'support-image-thumbnail');
+            image.alt = t('Imagem anexada ao chamado');
+            image.referrerPolicy = 'no-referrer';
+            const hint = node('span', t('Carregando prévia da imagem…'), 'support-hint');
+            thumb.disabled = true;
+            const fail = () => {
+                thumb.hidden = true;
+                hint.textContent = t('Prévia indisponível. Use Baixar anexo.');
+            };
+            image.addEventListener('load', () => {
+                thumb.disabled = false;
+                hint.textContent = t('Toque ou pressione Enter para ampliar.');
+            });
+            image.addEventListener('error', fail);
+            thumb.append(image);
+            section.append(thumb, hint);
+            thumb.addEventListener('click', () => {
+                if (activeImageViewer || thumb.disabled || !thumb.isConnected) return;
+                const dialog = node('dialog', '', 'support-image-viewer');
+                if (typeof dialog.showModal !== 'function') {
+                    hint.textContent = t('Visualizador indisponível. Use Baixar anexo.');
+                    return;
+                }
+                dialog.setAttribute('aria-label', t('Imagem anexada ao chamado'));
+                const header = node('div', '', 'support-image-viewer-head');
+                const title = node('strong', t('Imagem anexada ao chamado'));
+                const close = button(t('Fechar'), () => dialog.close());
+                close.autofocus = true;
+                header.append(title, close);
+                const enlarged = node('img', '', 'support-image-full');
+                enlarged.alt = image.alt;
+                enlarged.referrerPolicy = 'no-referrer';
+                const fallback = node('p', '', 'support-hint');
+                fallback.hidden = true;
+                const viewerDownload = link.cloneNode(true);
+                enlarged.addEventListener('error', () => {
+                    enlarged.hidden = true;
+                    fallback.hidden = false;
+                    fallback.textContent = t('Prévia indisponível. Use Baixar anexo.');
+                });
+                dialog.append(header, enlarged, fallback, viewerDownload);
+                dialog.addEventListener('close', () => {
+                    if (activeImageViewer === dialog) activeImageViewer = null;
+                    dialog.remove();
+                    if (thumb.isConnected) thumb.focus({preventScroll:true});
+                }, {once:true});
+                root.append(dialog);
+                activeImageViewer = dialog;
+                try {
+                    dialog.showModal();
+                    close.focus();
+                    enlarged.src = preview.toString();
+                } catch (_) {
+                    activeImageViewer = null;
+                    dialog.remove();
+                    hint.textContent = t('Visualizador indisponível. Use Baixar anexo.');
+                    thumb.focus({preventScroll:true});
+                }
+            });
+            // Load automatically, without a download or click.
+            image.src = preview.toString();
+        }
+        section.append(link);
+        return section;
+    }
+
     // Reconsulta detalhes com verificação de propriedade no PHP.
     async function loadDetail(id, revealMobile = false) { // Explicação DevIN: Declara função/método loadDetail, com seus parâmetros e comportamento.
         // Ao tocar em um cartão, mostrar o detalhe na segunda aba do celular.
@@ -227,6 +318,7 @@
             if (!admin) setHistoryView('detail'); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             setMobileView(admin ? 'detail' : 'history', true); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        closeImageViewer();
         selectedId = id; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
         renderList(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
         detail.hidden = false; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -277,15 +369,7 @@
             detail.append(node('p', t('Aberto em:') + ' ' + ticket.created_at, 'support-hint')); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
             detail.append(node('h4',t('Descrição enviada'))); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
             detail.append(node('p', ticket.description, 'support-description')); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
-            if (ticket.attachment_name) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                const link = node('a',t('Baixar anexo:') + ' ' + ticket.attachment_name, 'support-download'); // Explicação DevIN: Declara variável JavaScript link para reutilizar valor ou resultado.
-                const url = new URL(endpoint, location.href); // Explicação DevIN: Declara variável JavaScript url para reutilizar valor ou resultado.
-                url.searchParams.set('action','download'); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
-                url.searchParams.set('id', String(id)); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
-                link.href = url.toString(); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-                link.rel = 'nofollow'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-                detail.append(link); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
-            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+            if (ticket.attachment_name) detail.append(supportAttachment(ticket, id));
             detail.append(node('h4',t('Histórico do atendimento'))); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
             if (!replies.length) detail.append(node('p',t('Ainda não há respostas da equipe.'),'support-hint')); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             replies.forEach(reply => { // Explicação DevIN: Continua expressão ou bloco pertencente a função loadDetail.
