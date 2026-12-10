@@ -26,6 +26,44 @@ final class JarvisCaseDesk // Explicação DevIN: Declara o tipo JarvisCaseDesk 
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+    /** Exact open-ticket count and bounded list; the scope is always the authenticated ADM. */
+    public static function openSupport(mysqli $db, int $adminId, string $scope, bool $countOnly = false): array
+    {
+        self::requireAccess($db, $adminId, 'support');
+        SupportDesk::requireSchema($db);
+        $mine = $scope === 'mine';
+        $ready = SupportRepresentative::ready($db);
+        if ($mine && !$ready) throw new DomainException('Atribuição individual de suporte requer a migração 008.');
+        // Fixed SQL predicates, with status applied before COUNT and LIMIT.
+        $where = " WHERE status='aberto'" . ($mine ? ' AND assigned_admin_id=?' : '');
+        $count = $db->prepare('SELECT COUNT(*) FROM support_tickets' . $where);
+        if ($mine) $count->bind_param('i', $adminId);
+        $count->execute();
+        $total = (int)$count->get_result()->fetch_row()[0];
+        $count->close();
+        $items = [];
+        if (!$countOnly) {
+            $columns = $ready ? 'assigned_admin_id' : 'NULL AS assigned_admin_id';
+            $stmt = $db->prepare('SELECT id,category,description,status,created_at,' . $columns
+                . ' FROM support_tickets' . $where . ' ORDER BY updated_at DESC,id DESC LIMIT 75');
+            if ($mine) $stmt->bind_param('i', $adminId);
+            $stmt->execute();
+            $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+            $stmt->close();
+            foreach ($rows as $ticket) {
+                $items[] = ['type'=>'support','id'=>(int)$ticket['id'],
+                    'title'=>'Suporte #' . $ticket['id'] . ' · ' . $ticket['category'],
+                    'status'=>(string)$ticket['status'],
+                    'preview'=>mb_substr(trim((string)$ticket['description']),0,180,'UTF-8'),
+                    'assigned_admin_id'=>$ticket['assigned_admin_id'] === null ? null : (int)$ticket['assigned_admin_id'],
+                    'assigned_to_me'=>(int)($ticket['assigned_admin_id'] ?? 0) === $adminId,
+                    'date'=>(string)$ticket['created_at']];
+            }
+        }
+        return ['cases'=>$items,'total'=>$total,'status'=>'aberto','unavailable'=>[],
+            'scope'=>$mine ? 'chamados atribuídos ao ADM autenticado' : 'fila compartilhada de suporte'];
+    }
+
     public static function listing(mysqli $db, int $adminId, string $scope = 'all'): array // Explicação DevIN: Declara função/método listing, com seus parâmetros e comportamento.
     { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         $items = []; // Explicação DevIN: Atribui um valor à variável PHP $items.

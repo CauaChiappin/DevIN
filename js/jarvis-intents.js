@@ -88,6 +88,11 @@
     const readLead = /^(?:(?:jarvis(?:devin)?|por favor)\s+)*(?:(?:voce\s+)?(?:pode|poderia|consegue)\s+|me\s+)?(?:qual|quais|quantos|quantas|quem|o que|mostra|mostre|mostrar|liste|lista|listar|veja|ver|consulte|consultar|quero|preciso|procure|buscar|busque|encontre|tenho|tem|estou|abra|abrir|abre|detalhe|detalhes|visualizar|exiba|exibir|puxa|puxe|puxar|traga|traz|fila|ajuda|ajude|ajudar|diz|passa|da uma olhada)\b/.test(text);
     const topicLead = /^(?:(?:jarvis(?:devin)?|por favor)\s+)*(?:(?:os|as|meus|minhas|meu|minha|todos|todas)\s+)*(?:suporte|chamado|atendimento|ticket|helpdesk|ocorrencia|ocorrencias|solicitacao|solicitacoes|reclamacao|reclamacoes|denuncia|report|sinalizacao|infracao|moderacao)\b/.test(text);
     const caseRead = (read && readLead) || topicLead;
+    // Status aberto follows the dashboard definition, not all non-closed cases.
+    const openSupport = hasSupport && word('aberto','abertos','aberta','abertas');
+    const supportList = filter => openSupport
+      ? {type:'list',filter,status:'aberto',countOnly:word('quantos','quantas','total','contagem')}
+      : {type:'list',filter};
 
     // Operações de vagas/contas usam o parser de segurança existente, nunca este roteador.
     if (destructive && !hasSupport && !hasReport) return null; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
@@ -116,16 +121,16 @@
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     // "Meus reports na minha jurisdição" historicamente significam suporte representado.
     if (assigned && my && (hasSupport || hasReport || word('caso','casos','pendencia','pendencias','demanda','demandas') || word('jurisdicao'))) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-      return {type:'list', filter:'mine'}; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+      return supportList('mine'); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     if (hasSupport && (caseRead // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       || /^(?:os |as )?(?:chamado|suporte|atendimento|ticket)(?: de (?:suporte|atendimento))?$/.test(text))) { // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-      return {type:'list', filter: my && (assigned || word('meu','meus','minha','minhas')) ? 'mine' : 'support'}; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+      return supportList(my && (assigned || word('meu','meus','minha','minhas')) ? 'mine' : 'support'); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     if (hasReport && caseRead) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       return {type:'list', filter:'report'}; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    if (assigned && my && read) return {type:'list', filter:'mine'}; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    if (assigned && my && read) return supportList('mine'); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     if (my && (word('pendencia','pendencias','demanda','demandas')) && (read || words.length <= 3)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       return {type:'clarify', message:'Você quer ver os chamados que representa, a fila geral ou as denúncias pendentes?'}; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.

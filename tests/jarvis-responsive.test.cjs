@@ -76,3 +76,16 @@ test('mobile permanece fullscreen e tem ajuste especial para 320px', () => { // 
   assert.match(css,/@media\s*\(max-width:360px\)/); // Explicação DevIN: Continua expressão ou bloco pertencente a função hasRule.
   assert.ok(hasRule('.jarvis-admin__composer button[data-jarvis-send]',/width\s*:\s*42px/)); // Explicação DevIN: Continua expressão ou bloco pertencente a função hasRule.
 }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+test('controle de tamanho mantém botão nativo acionável pelo teclado e atualiza estado',()=>{
+  assert.match(html,/<button[^>]*type="button"[^>]*aria-label="Expandir chat"[^>]*aria-pressed="false"[^>]*aria-controls="jarvisAdminPanel"[^>]*data-jarvis-expand/);
+  const start=js.indexOf("  $('[data-jarvis-expand]').addEventListener('click', () => {");
+  const end=js.indexOf("\n  });",start)+6;
+  assert.ok(start>=0 && end>start);
+  let expanded=false, callback;
+  const attrs={};
+  const button={addEventListener(type,fn){assert.equal(type,'click');callback=fn;},setAttribute(k,v){attrs[k]=v;}};
+  require('node:vm').runInNewContext(js.slice(start,end),{$:()=>button,panel:{classList:{toggle(){expanded=!expanded;return expanded;}}},positionPanelNearLauncher(){}});
+  callback(); assert.equal(attrs['aria-label'],'Restaurar tamanho');assert.equal(attrs['aria-pressed'],'true');
+  callback(); assert.equal(attrs['aria-label'],'Expandir chat');assert.equal(attrs['aria-pressed'],'false');
+});

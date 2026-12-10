@@ -94,6 +94,18 @@
     const readPrefix=/^(?:procure|procurar|pesquise|pesquisar|busque|buscar|encontre|encontrar|localize|localizar|mostra|mostre|mostrar|liste|listar|veja|ver|consulte|consultar|ache|achar|exiba|exibir|quero ver|quero achar|quero encontrar|me mostra|me mostre|me passe|traga)\s+/i; // Explicação DevIN: Declara variável JavaScript readPrefix para reutilizar valor ou resultado.
     const read=readPrefix.exec(input); // Explicação DevIN: Declara variável JavaScript read para reutilizar valor ou resultado.
     const rest=read ? input.slice(read[0].length).trim() : input; // Explicação DevIN: Declara variável JavaScript rest para reutilizar valor ou resultado.
+    // Explicit job-title searches use literal title lookup, not token similarity.
+    // Preserve accents and case in the extracted value; only strip command syntax.
+    if (read) {
+      const titleFirst = /^(?:(?:a|as|o|os|uma|um)\s+)?(?:vagas?|an[úu]ncios?|oportunidades?)\s+(?:com\s+(?:o\s+)?t[íi]tulo|(?:pelo|por|de)\s+t[íi]tulo)\s*[:=]?\s+(.+)$/i.exec(rest);
+      const valueFirst = /^(?:por\s+)?(.+?)\s+(?:nas?|nos?|em|entre\s+as)\s+(?:vagas?|an[úu]ncios?|oportunidades?)\s*[.!?]?$/i.exec(rest);
+      const explicit = titleFirst || valueFirst;
+      if (explicit) {
+        const term = explicit[1].trim().replace(/[.!?]+$/, '').trim().replace(/^["“](.+)["”]$/, '$1').trim();
+        if (term && term.length <= 100) return {type:'search',...target(term,'vaga'),titleOnly:true};
+        return {type:'incomplete',message:'Informe o título da vaga em até 100 caracteres.'};
+      }
+    }
     const category = new RegExp('^(?:(?:a|o|as|os|uma|um|todas as|todos os)\\s+)?'+kinds+'(?:\\s+(.+))?$','i').exec(rest); // Explicação DevIN: Declara variável JavaScript category para reutilizar valor ou resultado.
     const explicitQuestion=/^(?:quais|quantas?|tem|existe|existem|ha)\s+(?:(?:as|os|alguma|algum|uma|um|todas|todos)\s+)?/i.exec(input); // Explicação DevIN: Declara variável JavaScript explicitQuestion para reutilizar valor ou resultado.
     const questionRest=explicitQuestion?input.slice(explicitQuestion[0].length):''; // Explicação DevIN: Declara variável JavaScript questionRest para reutilizar valor ou resultado.

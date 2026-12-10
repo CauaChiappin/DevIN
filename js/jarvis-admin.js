@@ -767,7 +767,7 @@
     // Detalhe DevIN: Nomes e títulos podem se repetir: mostra alternativas em vez de escolher automaticamente a primeira.
     if(command.name && !selected || command.type==='search') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       // Detalhe DevIN: Explica que a ordenação por similaridade é heurística; não é uma porcentagem confiável de identificação.
-      const resultsCard=chatActionCard('Pesquisando no banco DevIN: "'+(command.name || command.id)+'". Os resultados abaixo são ordenados por similaridade, não representam uma probabilidade de acerto.'); // Explicação DevIN: Declara variável JavaScript resultsCard para reutilizar valor ou resultado.
+      const resultsCard=chatActionCard('Pesquisando no banco DevIN: "'+(command.name || command.id)+'". '+(command.titleOnly ? 'Consulta literal de título ou ID.' : 'Os resultados abaixo são ordenados por similaridade, não representam uma probabilidade de acerto.')); // Explicação DevIN: Declara variável JavaScript resultsCard para reutilizar valor ou resultado.
       const results=document.createElement('div'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
       results.className='jarvis-admin__tool-results'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       resultsCard.append(results); // Explicação DevIN: Continua expressão ou bloco pertencente a função handleAdminCommand.
@@ -778,8 +778,9 @@
       try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
         // Detalhe DevIN: Consulta cada categoria aprovada separadamente para impedir consulta SQL genérica construída a partir da frase do ADM.
         for(const kind of kinds) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
-          const answer=await api(root.dataset.tools+'?action=suggest&kind='+encodeURIComponent(kind)+'&q='+encodeURIComponent(command.name || String(command.id))); // Explicação DevIN: Declara variável JavaScript answer para reutilizar valor ou resultado.
-          choices.push(...answer.records); // Explicação DevIN: Continua expressão ou bloco pertencente a função handleAdminCommand.
+          const literalTitle = command.type==='search' && kind==='vaga' && command.titleOnly===true;
+          const answer=await api(root.dataset.tools+'?action='+(literalTitle?'search':'suggest')+'&kind='+encodeURIComponent(kind)+'&q='+encodeURIComponent(command.name || String(command.id))); // Explicação DevIN: Declara variável JavaScript answer para reutilizar valor ou resultado.
+          choices.push(...(literalTitle ? answer.records.map(record=>({...record,kind:'vaga',score:100,match:'Título ou ID encontrado'})) : answer.records)); // Explicação DevIN: Continua expressão ou bloco pertencente a função handleAdminCommand.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
       }catch(error) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
         addMessage('assistant','Falha na pesquisa de nomes: '+error.message); // Explicação DevIN: Continua expressão ou bloco pertencente a função handleAdminCommand.
@@ -1264,7 +1265,12 @@
   }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   $('[data-jarvis-close]').addEventListener('click', () => open(false)); // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
   $('[data-jarvis-expand]').addEventListener('click', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-    panel.classList.toggle('is-expanded'); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadAudit.
+    const expanded = panel.classList.toggle('is-expanded');
+    const control = $('[data-jarvis-expand]');
+    const label = expanded ? 'Restaurar tamanho' : 'Expandir chat';
+    control.setAttribute('aria-label', label);
+    control.setAttribute('aria-pressed', String(expanded));
+    control.title = label; // Explicação DevIN: Continua expressão ou bloco pertencente a função loadAudit.
     positionPanelNearLauncher(); // Explicação DevIN: Continua expressão ou bloco pertencente a função loadAudit.
   }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   root.querySelectorAll('[data-jarvis-tab]').forEach(button => button.addEventListener('click', () => tab(button.dataset.jarvisTab))); // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
@@ -1378,7 +1384,7 @@
     // Match the PHP allowlist: a source/privacy qualifier is not a separate intent.
     text = text.replace(/[.!?;,]\s+(?:use (?:a )?consulta (?:do|ao) devin(?: e nao inclua dados pessoais)?|nao inclua dados pessoais|sem dados pessoais|somente dados do devin)[.!?]*$/, '');
     if (/\b(?:exclua|excluir|apague|remova|envie|mande|publique|altere|crie|como|explique|para mim|meu perfil)\b/.test(text)) return false;
-    return /^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|(?:com|possui|possuem|tem|tem|oferece|oferecem) (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativa|ativas|do devin|no devin))*[.!?]?$/.test(text);
+    return /^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|(?:com|possui|possuem|tem|oferece|oferecem) (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativa|ativas|do devin|no devin))*(?: (?:da|do|de|das|dos|na|no) (?:empresa )?[\p{L}\p{N}][\p{L}\p{N} &.'’-]{0,99})?[.!?]?$/u.test(text);
   }
   $('[data-jarvis-form]').addEventListener('submit', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
     event.preventDefault(); // Explicação DevIN: Continua expressão ou bloco pertencente a função semanticFallback.

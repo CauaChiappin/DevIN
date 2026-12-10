@@ -28,16 +28,24 @@
       return route(value)?.filter || 'all'; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-    async function listing(original, requestedFilter = null) { // Explicação DevIN: Declara função/método listing, com seus parâmetros e comportamento.
+    async function listing(original, requestedFilter = null, intent = {}) { // Explicação DevIN: Declara função/método listing, com seus parâmetros e comportamento.
       activeCase = null; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       currentConsent = null; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       currentDraft = null; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       root.classList.remove('is-case-focused'); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
       const filter = requestedFilter || scopeFilter(original); // Explicação DevIN: Declara variável JavaScript filter para reutilizar valor ou resultado.
-      const response = await api(endpoint + '?action=list&scope=' + (filter === 'mine' ? 'mine' : 'all')); // Explicação DevIN: Declara variável JavaScript response para reutilizar valor ou resultado.
+      const openOnly = intent.status === 'aberto' && (filter === 'mine' || filter === 'support');
+      const response = await api(endpoint + '?action=list&scope=' + (filter === 'mine' ? 'mine' : 'all')
+        + (openOnly ? '&status=aberto&count_only=' + (intent.countOnly ? '1' : '0') : ''));
+      if (openOnly && !Number.isInteger(response.total)) throw new Error('Contagem de chamados abertos indisponível.');
+      const openHeading = openOnly ? 'Chamados abertos' + (filter === 'mine' ? ' sob sua responsabilidade' : ' de suporte') + ': ' + response.total + '.' : '';
+      if (openOnly && intent.countOnly) {
+        addMessage('assistant', openHeading, {source:'local'});
+        return true;
+      } // Explicação DevIN: Declara variável JavaScript response para reutilizar valor ou resultado.
       const records = (response.cases || []).filter(item => // Explicação DevIN: Declara variável JavaScript records para reutilizar valor ou resultado.
         filter === 'all' || filter === 'mine' || (filter === 'support' ? item.type === 'support' : item.type !== 'support')); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-      const heading = filter === 'mine' // Explicação DevIN: Declara variável JavaScript heading para reutilizar valor ou resultado.
+      const heading = openOnly ? openHeading + (response.total > records.length ? ' Exibindo até 75 chamados.' : '') : filter === 'mine' // Explicação DevIN: Declara variável JavaScript heading para reutilizar valor ou resultado.
         ? (records.length ? 'Chamados sob sua responsabilidade: ' + records.length + '.' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
             : 'Você ainda não representa nenhum chamado. Escolha um na fila compartilhada e assuma o atendimento.') // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
         : (records.length ? 'Casos disponíveis: ' + records.length + '. O suporte é compartilhado e possui representantes individuais.' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
@@ -302,7 +310,7 @@
         await selectCase(intent.caseType, intent.id); // Explicação DevIN: Continua expressão ou bloco pertencente a função handle.
         return true; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
       } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-      if (intent.type === 'list') return listing(value, intent.filter); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+      if (intent.type === 'list') return listing(value, intent.filter, intent); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       if (intent.type === 'overview') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         if (!root.dataset.tools || root.dataset.toolsEnabled !== '1') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
           addMessage('assistant', 'A consulta de indicadores está indisponível nesta sessão ADM.'); // Explicação DevIN: Continua expressão ou bloco pertencente a função handle.

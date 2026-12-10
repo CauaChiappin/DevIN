@@ -128,3 +128,10 @@ $context = JarvisReadQueries::aggregateContext(['empresas'=>6,'pessoas'=>34,'top
 checkJarvis(!str_contains($context,'SEGREDO') && str_contains($context,'"vagas":7') && str_contains($context,'"candidaturas":null'), 'somente métricas agregadas');
 checkJarvis(str_contains(JarvisReadQueries::formatRanking([['id'=>7,'title'=>'Dev PHP','company'=>'Empresa Teste','salary'=>'1234.50']]),'R$ 1.234,50'), 'ranking formatado com remuneração');
 echo "JARVIS read queries: OK\n";
+
+foreach (['Qual é a vaga com maior salário da Google?','Qual e a vaga com maior salario da Google?','Melhor vaga da Google.'] as $question) {
+    checkJarvis(JarvisReadQueries::rankingIntent($question) === ['company'=>'google'], 'empresa no ranking: '.$question);
+}
+checkJarvis(JarvisReadQueries::rankingIntent('Melhor vaga disponível do DevIN.') === ['company'=>null], 'ranking geral preservado');
+checkJarvis(JarvisReadQueries::rankingIntent('Melhor vaga da Empresa Inexistente?') === ['company'=>'empresa inexistente'], 'empresa desconhecida mantém escopo');
+checkJarvis(str_contains(JarvisReadQueries::formatRanking([], 'Google'),'na empresa Google'), 'resultado vazio mantém escopo');
