@@ -290,7 +290,8 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
         $attempts = [$body]; // Explicação DevIN: Atribui um valor à variável PHP $attempts.
         if ($provider === 'openrouter' && $models[0] !== 'openrouter/free') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             $recovery = $body; // Explicação DevIN: Atribui um valor à variável PHP $recovery.
-            $recovery['model'] = $strictUltra ? ($models[1] ?? 'openrouter/free') : 'openrouter/free'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            $recovery['model'] = 'openrouter/free';
+            if ($strictUltra) $recovery['model'] = $models[1] ?? 'openrouter/free'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
             unset($recovery['models']);
             // Only after a direct Ultra failure can the provider choose a free alternative.
             if ($strictUltra && count($models) > 2) {
