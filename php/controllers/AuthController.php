@@ -107,6 +107,25 @@ class AuthController // Explicação DevIN: Declara o tipo AuthController e inic
             throw new RuntimeException('E-mail ou senha inválidos.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+        return self::authenticationResult($usuario);
+    }
+
+    /**
+     * A recuperação já verificou o código e gravou o hash para a conta identificada.
+     * Reutiliza exatamente a sessão e o cookie JWT do login, sem nova busca por e-mail
+     * (que poderia selecionar outro tipo de conta).
+     */
+    public static function establishRecoveredSession(array $usuario): void
+    {
+        if (!in_array($usuario['tipo'] ?? '', ['pessoa', 'empresa'], true)
+            || (int)($usuario['id'] ?? 0) < 1) {
+            throw new InvalidArgumentException('Conta de recuperação inválida.');
+        }
+        self::establishSession(self::authenticationResult($usuario));
+    }
+
+    private static function authenticationResult(array $usuario): array
+    {
         // Geração do Payload JWT
         // O JWT contém emissor, início, validade e ID/tipo; o middleware verifica esses campos em cada uso.
         $now = time(); // Explicação DevIN: Atribui um valor à variável PHP $now.
