@@ -22,7 +22,7 @@ $toolsEnabled = (string) ($_ENV['DEVIN_JARVIS_ACTIONS_ENABLED'] // Explicação 
         <header class="jarvis-admin__header"> <!-- Explicação DevIN: Declara cabeçalho da seção ou página. -->
             <img class="jarvis-admin__jd-image" src="../img/jarvisdevin-jd.webp?v=<?= filemtime(__DIR__ . '/../../img/jarvisdevin-jd.webp') ?>" alt="" draggable="false" aria-hidden="true"> <!-- Explicação DevIN: Declara imagem na interface. Inclui atributos de acessibilidade. Contém dado dinâmico processado pelo PHP. -->
             <div class="jarvis-admin__identity"><strong>JarvisDevIn</strong><small>Copiloto administrativo · DevIN</small></div> <!-- Explicação DevIN: Declara agrupamento de elementos. A linha reúne múltiplos elementos. -->
-            <button type="button" class="jarvis-admin__icon-button" aria-label="Expandir chat" title="Expandir chat" data-jarvis-expand>⛶</button> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. -->
+            <button type="button" class="jarvis-admin__icon-button" aria-label="Expandir chat" aria-pressed="false" aria-controls="jarvisAdminPanel" title="Expandir chat" data-jarvis-expand>⛶</button> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. -->
             <button type="button" class="jarvis-admin__icon-button" aria-label="Fechar chat" data-jarvis-close>×</button> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. -->
         </header> <!-- Explicação DevIN: Fecha elemento header do documento. -->
         <nav class="jarvis-admin__tabs" aria-label="Seções do JARVIS"> <!-- Explicação DevIN: Declara navegação. Inclui atributos de acessibilidade. -->
