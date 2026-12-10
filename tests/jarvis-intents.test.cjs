@@ -18,7 +18,6 @@ const sameOwner = [ // Explicação DevIN: Declara variável JavaScript sameOwne
   'Estou atendendo quais chamados?', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
   'Quais casos estão na minha carteira?', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
   'Me ajuda com os reports da minha jurisdição', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-  'Meus chamados pendentes', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
   'Me traga minha fila de suporte', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
   'Me diz os suportes atribuídos a mim', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
   'Me mostra os atendimetos que estou atendendo', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
@@ -157,4 +156,15 @@ test('homologação: contagem de abertos e responsável mais aberto são filtros
   assert.deepEqual(intents.classify('Quantos chamados de suporte estão abertos agora?'),{type:'list',filter:'support',status:'aberto',countOnly:true});
   assert.deepEqual(intents.classify('Mostre apenas os chamados abertos da minha jurisdição.'),{type:'list',filter:'mine',status:'aberto',countOnly:false});
   assert.deepEqual(intents.classify('Quantos chamados abertos da minha jurisdicao?'),{type:'list',filter:'mine',status:'aberto',countOnly:true});
+});
+
+test('suporte: status fechado, respondido, escopo e contagem',()=>{
+  for(const [query,filter,status,countOnly] of [
+    ['Mostre apenas os chamados de suporte fechados.','support','fechado',false],
+    ['Quantos chamados de suporte estão fechados?','support','fechado',true],
+    ['Mostre os chamados respondidos da minha jurisdição.','mine','respondido',false],
+    ['Quantos chamados respondidos da minha jurisdicao?','mine','respondido',true],
+    ['Liste os chamados encerrados','support','fechado',false],
+  ]) assert.deepEqual(intents.classify(query),{type:'list',filter,status,countOnly},query);
+  for(const query of ['Meus chamados pendentes','Mostre chamados de suporte com status arquivado','Mostre chamados de suporte em andamento','Mostre chamados abertos e fechados','Mostre chamados não fechados','Mostre chamados de suporte com status desconhecido']) assert.equal(intents.classify(query)?.type,'clarify',query);
 });
