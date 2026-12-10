@@ -89,3 +89,32 @@ test('controle de tamanho mantém botão nativo acionável pelo teclado e atuali
   callback(); assert.equal(attrs['aria-label'],'Restaurar tamanho');assert.equal(attrs['aria-pressed'],'true');
   callback(); assert.equal(attrs['aria-label'],'Expandir chat');assert.equal(attrs['aria-pressed'],'false');
 });
+
+test('novo chat preserva rascunho se cancelado e limpa se confirmado',()=>{
+  const vm=require('node:vm');
+  const helper=js.slice(js.indexOf('  function mayLeaveDraft()'),js.indexOf('  async function loadConversation(id)'));
+  const start=js.indexOf("  $('[data-jarvis-new]').addEventListener('click', () => {");
+  const end=js.indexOf("\n  });",start)+6;
+  let callback, approved=false, cleared=0;
+  const input={value:'Rascunho de outra conversa',focus(){}};
+  const context={input,window:{confirm:()=>approved},resize(){},busy:false,historyRestored:false,localCaseLog:null,caseChat:null,conversationId:24,conversationSelect:{value:'24'},clearMessages(){cleared++;},status:{},$:()=>({addEventListener(_,fn){callback=fn;}})};
+  vm.runInNewContext(helper+js.slice(start,end),context);
+  callback();assert.equal(input.value,'Rascunho de outra conversa');assert.equal(context.conversationId,24);assert.equal(cleared,0);
+  approved=true;callback();assert.equal(input.value,'');assert.equal(context.conversationId,null);assert.equal(cleared,1);
+});
+test('exemplo de atividade pede confirmação antes de substituir campos',()=>{
+  const vm=require('node:vm');
+  const start=js.indexOf("  root.querySelectorAll('[data-jarvis-task-example]')");
+  const end=js.indexOf("  $('[data-jarvis-task-form]')",start);
+  let callback,approved=false;
+  const title={value:'Título próprio',focus(){}},description={value:'Descrição própria'};
+  const button={dataset:{jarvisTaskExample:'jobs'},addEventListener(_,fn){callback=fn;}};
+  vm.runInNewContext(js.slice(start,end),{root:{querySelectorAll(){return [button];}},taskExamples:{jobs:{title:'Exemplo',description:'Descrição exemplo'}},taskStatus:{},window:{confirm:()=>approved},$:key=>key.includes('title')?title:description});
+  callback();assert.equal(title.value,'Título próprio');assert.equal(description.value,'Descrição própria');
+  approved=true;callback();assert.equal(title.value,'Exemplo');assert.equal(description.value,'Descrição exemplo');
+});
+test('busca de conversas vazia tem mensagem acessível independente',()=>{
+  assert.match(html,/role="status" aria-live="polite" data-jarvis-search-status/);
+  assert.match(js,/Nenhuma conversa encontrada\./);
+  assert.match(js,/version !== conversationSearchVersion/);
+});
