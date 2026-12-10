@@ -162,7 +162,7 @@ test('histórico do chat de casos utiliza API protegida e preserva conta ADM', (
   assert.match(widget, /action: 'append'/); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
   assert.match(widget, /saveVisibleMessage\('user', message\)/); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
   assert.match(widget, /addMessage: addCaseMessage/); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
-  assert.match(widget, /if \(restore\) await loadConversation/); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
+  assert.match(widget, /if \(restore && !input\.value\.trim\(\) && !busy\) await loadConversation/); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
   assert.match(api, /if \(\$action === 'append'\)/); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
   assert.match(api, /ConversationRepository::belongsTo\(\$db, \$adminId, \$conversationId\)/); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
   assert.match(api, /jarvisCsrf\(\)/); // Explicação DevIN: Continua expressão ou bloco pertencente a função listing.
