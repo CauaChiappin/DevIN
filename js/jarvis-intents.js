@@ -88,11 +88,26 @@
     const readLead = /^(?:(?:jarvis(?:devin)?|por favor)\s+)*(?:(?:voce\s+)?(?:pode|poderia|consegue)\s+|me\s+)?(?:qual|quais|quantos|quantas|quem|o que|mostra|mostre|mostrar|liste|lista|listar|veja|ver|consulte|consultar|quero|preciso|procure|buscar|busque|encontre|tenho|tem|estou|abra|abrir|abre|detalhe|detalhes|visualizar|exiba|exibir|puxa|puxe|puxar|traga|traz|fila|ajuda|ajude|ajudar|diz|passa|da uma olhada)\b/.test(text);
     const topicLead = /^(?:(?:jarvis(?:devin)?|por favor)\s+)*(?:(?:os|as|meus|minhas|meu|minha|todos|todas)\s+)*(?:suporte|chamado|atendimento|ticket|helpdesk|ocorrencia|ocorrencias|solicitacao|solicitacoes|reclamacao|reclamacoes|denuncia|report|sinalizacao|infracao|moderacao)\b/.test(text);
     const caseRead = (read && readLead) || topicLead;
-    // Status aberto follows the dashboard definition, not all non-closed cases.
-    const openSupport = hasSupport && word('aberto','abertos','aberta','abertas');
-    const supportList = filter => openSupport
-      ? {type:'list',filter,status:'aberto',countOnly:word('quantos','quantas','total','contagem')}
-      : {type:'list',filter};
+    // Explicit support status is a closed vocabulary matching the database.
+    const statuses = [
+      ['aberto', ['aberto','abertos','aberta','abertas']],
+      ['fechado', ['fechado','fechados','fechada','fechadas','encerrado','encerrados','encerrada','encerradas']],
+      ['respondido', ['respondido','respondidos','respondida','respondidas']],
+    ].filter(([,terms]) => word(...terms)).map(([status]) => status);
+    const statusSpecified = /\bstatus\b|\b(?:pendentes?|resolvid[oa]s?|cancelad[oa]s?|arquivad[oa]s?|reabert[oa]s?|em andamento|em analise|aguardando resposta|em atendimento|nao (?:abert[oa]s?|fechad[oa]s?|encerrad[oa]s?|respondid[oa]s?))\b/.test(text);
+    const supportList = filter => {
+      if (statuses.length > 1 || (statusSpecified && statuses.length !== 1)
+          || /\b(?:nao|exceto|menos|sem)\s+(?:abert[oa]s?|fechad[oa]s?|encerrad[oa]s?|respondid[oa]s?)\b/.test(text)) {
+        return {type:'clarify',message:'Qual status deseja consultar? Escolha apenas aberto, fechado ou respondido.'};
+      }
+      // An explicit status qualifier with a foreign value must not broaden the query.
+      if (/\bstatus\b/.test(text) && !/\bstatus\s+(?:abert[oa]s?|fechad[oa]s?|encerrad[oa]s?|respondid[oa]s?)\b/.test(text)) {
+        return {type:'clarify',message:'Status não reconhecido. Use aberto, fechado ou respondido.'};
+      }
+      return statuses.length === 1
+        ? {type:'list',filter,status:statuses[0],countOnly:word('quantos','quantas','total','contagem')}
+        : {type:'list',filter};
+    };
 
     // Operações de vagas/contas usam o parser de segurança existente, nunca este roteador.
     if (destructive && !hasSupport && !hasReport) return null; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
