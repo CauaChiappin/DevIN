@@ -195,4 +195,32 @@ $_ENV['DEVIN_JARVIS_MODEL'] = 'openai/gpt-6';
 assertRouter(!ModelProvider::configured(), 'paid hybrid model rejected');
 $_ENV['DEVIN_JARVIS_MODE'] = 'unknown';
 assertRouter(!ModelProvider::configured(), 'unknown mode fails closed');
+// Ultra must be requested alone; alternatives are allowed only after a failure.
+$_ENV['DEVIN_JARVIS_MODE'] = 'remote';
+$_ENV['DEVIN_JARVIS_MODEL'] = 'openrouter/free';
+$_ENV['DEVIN_JARVIS_PREFER_ULTRA'] = '1';
+$_ENV['DEVIN_JARVIS_FALLBACK_MODELS'] = 'google/gemma-4-31b-it:free,openrouter/free';
+$ultra = 'nvidia/nemotron-3-ultra-550b-a55b:free';
+$calls = [];
+$result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls,$ultra) {
+    $calls[] = $body;
+    return ['status'=>200,'body'=>json_encode(['model'=>$ultra,'choices'=>[['message'=>['content'=>'OK']]]])];
+});
+assertRouter(count($calls) === 1 && $calls[0]['model'] === $ultra && !isset($calls[0]['models']),
+    'Ultra receives an exclusive first request');
+assertRouter($result['model'] === $ultra && !$result['fallback_used'], 'direct Ultra success');
+foreach ([404,503,200] as $failure) {
+    $calls = [];
+    $result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls,$failure) {
+        $calls[] = $body;
+        if (count($calls) === 1) return ['status'=>$failure,'body'=>'{}'];
+        return ['status'=>200,'body'=>'{"model":"google/gemma-4-31b-it:free","choices":[{"message":{"content":"OK"}}]}'];
+    });
+    assertRouter(count($calls) === 2 && !isset($calls[0]['models']) && $calls[0]['model'] === $ultra,
+        'fallback occurs only after direct Ultra failure');
+    assertRouter($calls[1]['model'] === 'google/gemma-4-31b-it:free' && !in_array($ultra,$calls[1]['models'] ?? [],true),
+        'fallback excludes failed primary and respects configured alternatives');
+    assertRouter($result['fallback_used'] && $result['model'] === 'google/gemma-4-31b-it:free',
+        'fallback metadata reflects actual response');
+}
 echo "JARVIS hybrid routing mock: OK\n";
