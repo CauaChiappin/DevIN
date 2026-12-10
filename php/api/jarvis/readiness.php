@@ -19,7 +19,11 @@ $modelProvider=strtolower(trim((string)($_ENV['DEVIN_JARVIS_PROVIDER'] // Explic
     ?? $_SERVER['DEVIN_JARVIS_PROVIDER'] ?? getenv('DEVIN_JARVIS_PROVIDER') ?: ''))); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
 $modelId=trim((string)($_ENV['DEVIN_JARVIS_MODEL'] // Explicação DevIN: Atribui um valor à variável PHP $modelId.
     ?? $_SERVER['DEVIN_JARVIS_MODEL'] ?? getenv('DEVIN_JARVIS_MODEL') ?: '')); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-$modelDiagnostic=[ // Explicação DevIN: Atribui um valor à variável PHP $modelDiagnostic.
+$modelDiagnostic=[
+    'mode'=>ModelProvider::mode(),
+    'local_configured'=>ModelProvider::localConfigured(),
+    'effective_remote_model'=>mb_substr(ModelProvider::remoteModel(),0,120,'UTF-8'),
+    'remote_fallback_enabled'=>ModelProvider::mode()==='hybrid' && ModelProvider::configured(), // Explicação DevIN: Atribui um valor à variável PHP $modelDiagnostic.
     'provider'=>$modelProvider, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
     'model'=>mb_substr($modelId,0,120,'UTF-8'), // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
     'model_identifier_valid'=>ModelRouter::validModel($modelId), // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.

@@ -7,6 +7,8 @@ function semanticCheck(bool $value, string $label): void // Explicação DevIN: 
 { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     if (!$value) throw new RuntimeException('JARVIS semantic: ' . $label); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+$_ENV['DEVIN_JARVIS_MODE'] = 'remote';
+$_ENV['DEVIN_JARVIS_PREFER_ULTRA'] = '1';
 $_ENV['DEVIN_JARVIS_PROVIDER'] = 'openrouter'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
 $_ENV['DEVIN_JARVIS_MODEL'] = 'openrouter/free'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
 $_ENV['DEVIN_JARVIS_API_KEY'] = 'sk-or-v1-offline-fixture'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -46,12 +48,13 @@ $transport = static function (string $url, string $key, array $body) use (&$call
     $calls++; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
     semanticCheck($url === 'https://openrouter.ai/api/v1/chat/completions', 'endpoint fixo'); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
     semanticCheck($key === 'sk-or-v1-offline-fixture', 'chave usada só em memória'); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-    semanticCheck(($body['model'] ?? null) === 'openrouter/free', 'somente roteador gratuito'); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
+    semanticCheck(($body['model'] ?? null) === 'nvidia/nemotron-3-ultra-550b-a55b:free', 'Ultra gratuito priorizado');
+    foreach ($body['models'] ?? [] as $model) semanticCheck(ModelRouter::isFree($model), 'reservas gratuitas'); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
     semanticCheck(count($body['messages']) === 2, 'sem histórico nem banco enviados à IA'); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
     semanticCheck(!str_contains(json_encode($body), 'joao@exemplo.com'), 'e-mail ausente'); // Explicação DevIN: Converte dados entre estrutura interna e representação JSON.
     return [ // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
         'status' => 200, // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-        'body' => json_encode(['model'=>'openrouter/free', // Explicação DevIN: Converte dados entre estrutura interna e representação JSON.
+        'body' => json_encode(['model'=>'nvidia/nemotron-3-ultra-550b-a55b:free', // Explicação DevIN: Converte dados entre estrutura interna e representação JSON.
             'choices'=>[['message'=>['content'=>$valid]]]], JSON_THROW_ON_ERROR), // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
     ]; // Explicação DevIN: Finaliza expressão, lista, função ou bloco sintático.
 }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.

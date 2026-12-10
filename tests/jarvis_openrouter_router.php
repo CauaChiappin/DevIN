@@ -20,6 +20,8 @@ function assertRouter(bool $condition, string $message): void // Explicação De
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 $primaryKey = 'DUMMY_PRIMARY_NOT_A_REAL_KEY'; // Explicação DevIN: Atribui um valor à variável PHP $primaryKey.
 $backupKey = 'DUMMY_BACKUP_NOT_A_REAL_KEY'; // Explicação DevIN: Atribui um valor à variável PHP $backupKey.
+$_ENV['DEVIN_JARVIS_MODE'] = 'remote';
+$_ENV['DEVIN_JARVIS_PREFER_ULTRA'] = '0';
 $_ENV['DEVIN_JARVIS_PROVIDER'] = 'openrouter'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
 $_ENV['DEVIN_JARVIS_MODEL'] = 'z-ai/glm-5.3-flash:free'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
 $_ENV['DEVIN_JARVIS_API_KEY'] = $primaryKey; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
@@ -132,3 +134,93 @@ ModelProvider::chatWithMeta($messages, static function ($url, $key, $body) use (
 assertRouter($calls === 1, 'modelo configurado usa uma chamada'); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
 
 echo "JARVIS OpenRouter dual-key mock: OK\n"; // Explicação DevIN: Produz saída ou conteúdo da resposta do programa.
+
+
+// Offline tests for the local/hybrid boundary; dummy credentials only.
+$_ENV['DEVIN_JARVIS_MODE'] = 'local';
+$_ENV['DEVIN_JARVIS_LOCAL_ENDPOINT'] = 'http://127.0.0.1:11434/v1/chat/completions';
+$_ENV['DEVIN_JARVIS_LOCAL_MODEL'] = 'qwen3:4b';
+$_ENV['DEVIN_JARVIS_LOCAL_API_KEY'] = '';
+$_ENV['DEVIN_JARVIS_PREFER_ULTRA'] = '0';
+$calls = [];
+$result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
+    $calls[] = [$url,$key,$body['model']];
+    return ['status'=>200,'body'=>'{"choices":[{"message":{"content":"Local OK"}}]}'];
+});
+assertRouter($calls === [['http://127.0.0.1:11434/v1/chat/completions','','qwen3:4b']], 'local without remote credentials');
+assertRouter($result['provider'] === 'local' && $result['reply'] === 'Local OK', 'local metadata');
+$calls = 0;
+try {
+    ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
+        ++$calls;
+        return ['status'=>503,'body'=>'{}'];
+    });
+    throw new RuntimeException('Local mode should fail without fallback');
+} catch (JarvisModelException $e) {
+    assertRouter($calls === 1 && $e->reason === 'provider', 'local-only cannot leak to remote');
+}
+$_ENV['DEVIN_JARVIS_LOCAL_ENDPOINT'] = 'http://192.168.1.2:11434/v1/chat/completions';
+assertRouter(!ModelProvider::configured(), 'unencrypted network server rejected');
+$_ENV['DEVIN_JARVIS_LOCAL_ENDPOINT'] = 'https://llm.example.test/v1/chat/completions';
+assertRouter(!ModelProvider::configured(), 'remote local server needs its own token');
+$_ENV['DEVIN_JARVIS_LOCAL_API_KEY'] = 'DUMMY_LOCAL_TOKEN';
+assertRouter(ModelProvider::configured(), 'authenticated TLS accepted');
+$_ENV['DEVIN_JARVIS_MODE'] = 'hybrid';
+$_ENV['DEVIN_JARVIS_MODEL'] = 'openrouter/free';
+unset($_ENV['DEVIN_JARVIS_PREFER_ULTRA'], $_SERVER['DEVIN_JARVIS_PREFER_ULTRA']);
+putenv('DEVIN_JARVIS_PREFER_ULTRA');
+assertRouter(ModelProvider::remoteModel() === 'nvidia/nemotron-3-ultra-550b-a55b:free', 'existing free router automatically prefers Ultra');
+$calls = [];
+$result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
+    $calls[] = [$url,$key,$body['model']];
+    return count($calls) === 1
+        ? ['status'=>503,'body'=>'{}']
+        : ['status'=>200,'body'=>'{"choices":[{"message":{"content":"Ultra OK"}}]}'];
+});
+assertRouter(count($calls) === 2 && $calls[0][1] === 'DUMMY_LOCAL_TOKEN'
+    && $calls[1][1] === $primaryKey && $calls[1][2] === 'nvidia/nemotron-3-ultra-550b-a55b:free',
+    'hybrid credentials isolated and Ultra preferred');
+assertRouter($result['provider'] === 'openrouter' && $result['fallback_used'], 'fallback metadata');
+$calls = 0;
+try {
+    ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
+        ++$calls;
+        return ['status'=>401,'body'=>'{}'];
+    });
+    throw new RuntimeException('Local authorization error must not trigger remote');
+} catch (JarvisModelException $e) {
+    assertRouter($calls === 1 && $e->reason === 'auth', 'authorization failure stays local');
+}
+$_ENV['DEVIN_JARVIS_MODEL'] = 'openai/gpt-6';
+assertRouter(!ModelProvider::configured(), 'paid hybrid model rejected');
+$_ENV['DEVIN_JARVIS_MODE'] = 'unknown';
+assertRouter(!ModelProvider::configured(), 'unknown mode fails closed');
+// Ultra must be requested alone; alternatives are allowed only after a failure.
+$_ENV['DEVIN_JARVIS_MODE'] = 'remote';
+$_ENV['DEVIN_JARVIS_MODEL'] = 'openrouter/free';
+$_ENV['DEVIN_JARVIS_PREFER_ULTRA'] = '1';
+$_ENV['DEVIN_JARVIS_FALLBACK_MODELS'] = 'google/gemma-4-31b-it:free,openrouter/free';
+$ultra = 'nvidia/nemotron-3-ultra-550b-a55b:free';
+$calls = [];
+$result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls,$ultra) {
+    $calls[] = $body;
+    return ['status'=>200,'body'=>json_encode(['model'=>$ultra,'choices'=>[['message'=>['content'=>'OK']]]])];
+});
+assertRouter(count($calls) === 1 && $calls[0]['model'] === $ultra && !isset($calls[0]['models']),
+    'Ultra receives an exclusive first request');
+assertRouter($result['model'] === $ultra && !$result['fallback_used'], 'direct Ultra success');
+foreach ([404,503,200] as $failure) {
+    $calls = [];
+    $result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls,$failure) {
+        $calls[] = $body;
+        if (count($calls) === 1) return ['status'=>$failure,'body'=>'{}'];
+        return ['status'=>200,'body'=>'{"model":"google/gemma-4-31b-it:free","choices":[{"message":{"content":"OK"}}]}'];
+    });
+    assertRouter(count($calls) === 2 && !isset($calls[0]['models']) && $calls[0]['model'] === $ultra,
+        'fallback occurs only after direct Ultra failure');
+    assertRouter($calls[1]['model'] === 'google/gemma-4-31b-it:free' && !in_array($ultra,$calls[1]['models'] ?? [],true),
+        'fallback excludes failed primary and respects configured alternatives');
+    assertRouter($result['fallback_used'] && $result['model'] === 'google/gemma-4-31b-it:free',
+        'fallback metadata reflects actual response');
+}
+echo "JARVIS hybrid routing mock: OK\n";

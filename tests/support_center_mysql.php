@@ -139,6 +139,13 @@ SupportRepresentative::assign($db,$other,102,'release'); // Explicação DevIN: 
 supportAssert(SupportRepresentative::myTickets($db,102) === [], // Explicação DevIN: Continua expressão ou bloco pertencente a função supportDenied.
     'ADM 102 não retém o chamado liberado'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
 SupportRepresentative::assign($db,$other,101,'claim'); // Explicação DevIN: Continua expressão ou bloco pertencente a função supportDenied.
+supportDenied(static fn()=>SupportRepresentative::close($db,$other,101),
+    'responsável não pode encerrar sem resposta');
+supportDenied(static fn()=>SupportDesk::close($db,$other),
+    'encerramento legado também exige resposta');
+supportAssert(SupportDesk::detail($db,$other,$bia)['ticket']['status'] !== 'fechado',
+    'chamado permanece aberto quando falta resposta');
+SupportDesk::reply($db,101,$other,'Olá, Bia. Vamos verificar seu histórico.');
 SupportRepresentative::close($db,$other,101); // Explicação DevIN: Continua expressão ou bloco pertencente a função supportDenied.
 supportAssert(SupportDesk::detail($db,$other,$bia)['ticket']['status'] === 'fechado', // Explicação DevIN: Continua expressão ou bloco pertencente a função supportDenied.
     'responsável pode encerrar'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
