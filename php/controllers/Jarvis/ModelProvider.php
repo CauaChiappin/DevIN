@@ -298,12 +298,20 @@ final class ModelProvider // Explicação DevIN: Declara o tipo ModelProvider e 
                 $recovery['models'] = array_slice($models, 1);
             } // Explicação DevIN: Continua expressão ou bloco pertencente a função chatWithMeta.
             $attempts[] = $recovery; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+            // Last resort when all explicitly configured free models disappear.
+            if ($strictUltra && !in_array('openrouter/free', $models, true)) {
+                $lastFree = $body;
+                $lastFree['model'] = 'openrouter/free';
+                unset($lastFree['models']);
+                $attempts[] = $lastFree;
+            }
         } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         foreach ($keys as $index => $credential) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
             foreach ($attempts as $routeIndex => $attemptBody) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
                 // Não repetir chamadas em erros de conta, cota ou rede.
                 if ($routeIndex > 0 && $lastReason !== 'model'
                     && !($strictUltra && in_array($lastReason, ['invalid_response','provider','network'], true))) break; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                if ($routeIndex > 1 && !in_array($lastReason, ['model','invalid_response'], true)) break;
                 try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
                     $attemptJson = json_encode($attemptBody, // Explicação DevIN: Converte dados entre estrutura interna e representação JSON.
                         JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR); // Explicação DevIN: Continua expressão ou bloco pertencente a função chatWithMeta.
