@@ -224,3 +224,16 @@ foreach ([404,503,200] as $failure) {
         'fallback metadata reflects actual response');
 }
 echo "JARVIS hybrid routing mock: OK\n";
+
+
+// All named alternatives may disappear at once. The free router gets one final chance.
+$_ENV['DEVIN_JARVIS_FALLBACK_MODELS'] = 'google/gemma-4-31b-it:free';
+$calls = [];
+$result = ModelProvider::chatWithMeta($messages, static function ($url,$key,$body) use (&$calls) {
+    $calls[] = $body['model'];
+    return count($calls)<3 ? ['status'=>404,'body'=>'{}'] :
+        ['status'=>200,'body'=>'{"model":"openrouter/free","choices":[{"message":{"content":"OK"}}]}'];
+});
+assertRouter($calls === [$ultra,'google/gemma-4-31b-it:free','openrouter/free'], 'one final free router recovery');
+assertRouter($result['fallback_used'], 'final recovery marked');
+echo "JARVIS last free recovery: OK\n";
