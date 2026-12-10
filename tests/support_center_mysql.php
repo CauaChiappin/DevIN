@@ -127,6 +127,13 @@ supportAssert($transfer['assigned_admin_id'] === 102,'transferência explícita 
 $jarvisB = JarvisCaseDesk::detail($db,102,'support',$other); // Explicação DevIN: Atribui um valor à variável PHP $jarvisB.
 supportAssert($jarvisB['assigned_admin_id'] === 102 && $jarvisB['assigned_to_me'] === true, // Explicação DevIN: Continua expressão ou bloco pertencente a função supportDenied.
     'JARVIS reconhece representante atual após a transferência'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+// Global count and individual scope use the same open status as the dashboard.
+$openAll = JarvisCaseDesk::openSupport($db,101,'all',true);
+supportAssert($openAll['total'] === SupportDesk::countOpen($db) && $openAll['total'] === 1 && $openAll['cases'] === [], 'contagem global de abertos sem retornar conteúdo');
+$openMine = JarvisCaseDesk::openSupport($db,101,'mine');
+supportAssert($openMine['total'] === 0 && $openMine['cases'] === [], 'ADM com chamado fechado mas nenhum aberto recebe zero');
+$openOther = JarvisCaseDesk::openSupport($db,102,'mine');
+supportAssert($openOther['total'] === 1 && array_column($openOther['cases'],'id') === [$other], 'combinação responsável e status aberto');
 $jarvisA = JarvisCaseDesk::detail($db,101,'support',$other); // Explicação DevIN: Atribui um valor à variável PHP $jarvisA.
 supportAssert($jarvisA['assigned_admin_id'] === 102 && $jarvisA['assigned_to_me'] === false, // Explicação DevIN: Continua expressão ou bloco pertencente a função supportDenied.
     'JARVIS mostra o mesmo responsável a outro ADM, sem confundi-lo com o usuário'); // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.

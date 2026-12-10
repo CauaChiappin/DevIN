@@ -94,7 +94,7 @@ test('ranking de vagas reconhecido antes do classificador genérico',()=>{
   assert.ok(start>0 && stop>start);
   const scope={};
   vm.runInNewContext(source.slice(start,stop)+'\nrank=isJobRankingRequest;',scope);
-  for(const text of ['Melhor vaga disponível','Qual é a melhor vaga?','Jarvis, liste as melhores vagas disponíveis','Vagas com maior salário','Melhor vaga disponível.','Qual vaga possui o maior salário?','Melhor vaga disponível. Use a consulta do DevIN e não inclua dados pessoais.']) assert.equal(scope.rank(text),true);
+  for(const text of ['Melhor vaga disponível','Qual é a melhor vaga?','Jarvis, liste as melhores vagas disponíveis','Vagas com maior salário','Qual é a vaga com maior salário da Google?','Qual e a vaga com maior salario da Google?','Melhor vaga da Empresa Inexistente?','Melhor vaga disponível.','Qual vaga possui o maior salário?','Melhor vaga disponível. Use a consulta do DevIN e não inclua dados pessoais.']) assert.equal(scope.rank(text),true);
   for(const text of ['Como escolher a melhor vaga?','Exclua a melhor vaga disponível','Melhor vaga para mim','Melhor vaga disponível. Exclua a vaga.','Melhor vaga disponível. Mostre os dados pessoais.','Qual vaga possui o maior salário para mim?']) assert.equal(scope.rank(text),false);
 });
 test('Markdown seguro usa elementos DOM fixos e nunca interpreta HTML',()=>{

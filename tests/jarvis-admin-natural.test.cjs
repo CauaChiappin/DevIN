@@ -99,3 +99,13 @@ test('.env.example contém somente comentários e atribuições dotenv', () => {
     assert.ok(!line.trim() || line.trim().startsWith('#') || /^[A-Za-z_][A-Za-z0-9_]*=/.test(line), line); // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
   } // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
 }); // Detalhe DevIN: Processa a etapa correspondente do fluxo administrativo.
+
+test('homologação: extrai título original sem categoria ou preposição',()=>{
+  for(const question of ['Busque vagas com o título Engenharia de Software.','Pesquise por Engenharia de Software nas vagas.','Busque vagas com o titulo Engenharia de Software','Busque vagas com o título Análise de Sistemas.','Pesquise por Análise de Sistemas nas vagas.']){
+    const name=question.includes('Análise')?'Análise de Sistemas':'Engenharia de Software';
+    assert.deepEqual(classifier(question),{type:'search',kind:'vaga',id:null,name,titleOnly:true});
+  }
+  assert.deepEqual(classifier('Pesquise por ID 24 nas vagas.'),{type:'search',kind:'vaga',id:24,name:'',titleOnly:true});
+  assert.deepEqual(classifier('Busque vagas com o título Vaga Inexistente.'),{type:'search',kind:'vaga',id:null,name:'Vaga Inexistente',titleOnly:true});
+  assert.match(read('js/jarvis-admin.js'),/literalTitle\?'search':'suggest'/);
+});

@@ -82,7 +82,8 @@ $message = $payload['message'] ?? null; // Explicação DevIN: Atribui um valor 
 if (!is_string($message) || trim($message) === '' || mb_strlen($message, 'UTF-8') > 3000) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     jarvisJson(400, ['success' => false, 'message' => 'Mensagem deve conter até 3.000 caracteres.']); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-$rankingRequested = JarvisReadQueries::jobRankingRequested($message);
+$rankingIntent = JarvisReadQueries::rankingIntent($message);
+$rankingRequested = $rankingIntent !== null;
 $toolsEnabled = trim((string) ($_ENV['DEVIN_JARVIS_ACTIONS_ENABLED'] ?? $_SERVER['DEVIN_JARVIS_ACTIONS_ENABLED'] ?? getenv('DEVIN_JARVIS_ACTIONS_ENABLED') ?: '0')) === '1';
 if (!$rankingRequested && !JobLanguageAudit::requested($message) && !ModelProvider::configured()) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     jarvisJson(503, ['success' => false, 'message' => 'Configure DEVIN_JARVIS_PROVIDER, DEVIN_JARVIS_MODEL e DEVIN_JARVIS_API_KEY no servidor.']); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
@@ -119,7 +120,7 @@ if ($rankingRequested) {
     try {
         $db = getDatabaseConnection();
         try {
-            $answer = JarvisReadQueries::formatRanking(JarvisReadQueries::rankedJobs($db));
+            $answer = JarvisReadQueries::rankingAnswer($db, $rankingIntent);
         } finally {
             $db->close();
         }
