@@ -14,8 +14,10 @@ final class JarvisReadQueries
     public static function jobRankingRequested(string $message): bool
     {
         $text = self::normalized($message);
+        // Accept only explicit read-only qualifiers; never discard arbitrary trailing instructions.
+        $text = preg_replace('/[.!?;,]\s+(?:use (?:a )?consulta (?:do|ao) devin(?: e nao inclua dados pessoais)?|nao inclua dados pessoais|sem dados pessoais|somente dados do devin)[.!?]*$/u', '', $text) ?? $text;
         if (preg_match('/\b(?:exclua|excluir|apague|remova|envie|mande|publique|altere|crie|como|explique|para mim|meu perfil)\b/u', $text)) return false;
-        return preg_match('/^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|com (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativas?|do devin|no devin))*[.!?]?$/u', $text) === 1;
+        return preg_match('/^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|(?:com|possui|possuem|tem|tem|oferece|oferecem) (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativa|ativas|do devin|no devin))*[.!?]?$/u', $text) === 1;
     }
 
     public static function overviewRequested(string $message): bool
