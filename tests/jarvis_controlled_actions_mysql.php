@@ -31,12 +31,12 @@ function forbidden(callable $fn,string $why): void { // Explicação DevIN: Decl
 } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 $db->query('CREATE TABLE pessoa (id_pessoa INT PRIMARY KEY,nome VARCHAR(120) NOT NULL)'); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
 $db->query('CREATE TABLE empresa (id_empresa INT PRIMARY KEY,nome VARCHAR(120) NOT NULL)'); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
-$db->query('CREATE TABLE vagas (id_vaga INT PRIMARY KEY,id_empresa INT NOT NULL,titulo VARCHAR(120),descricao TEXT)'); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
+$db->query('CREATE TABLE vagas (id_vaga INT PRIMARY KEY,id_empresa INT NOT NULL,titulo VARCHAR(120),descricao TEXT,salario_mensal DECIMAL(12,2) DEFAULT 0,encerrada_em DATETIME NULL,criterio_encerramento VARCHAR(20) DEFAULT 'nenhum',data_encerramento DATETIME NULL,limite_aprovados INT DEFAULT 0)'); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
 $db->query('CREATE TABLE reports_vagas (id INT PRIMARY KEY,titulo_vaga VARCHAR(120),motivo VARCHAR(40),status VARCHAR(30),id_vaga INT)'); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
 $db->query('CREATE TABLE reports_perfis (id INT PRIMARY KEY,nome_denunciado VARCHAR(120),motivo VARCHAR(40),status VARCHAR(30),tipo_denunciado VARCHAR(20),id_denunciado INT)'); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
 $db->query("INSERT INTO pessoa VALUES (11,'Ana Candidata'),(12,'Joana Silva')"); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
 $db->query("INSERT INTO empresa VALUES (21,'TechNova')"); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
-$db->query("INSERT INTO vagas VALUES (31,21,'Desenvolvedor PHP','Criar aplicação PHP.')"); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
+$db->query("INSERT INTO vagas (id_vaga,id_empresa,titulo,descricao) VALUES (31,21,'Desenvolvedor PHP','Criar aplicação PHP.')"); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
 $db->query("INSERT INTO reports_vagas VALUES (41,'Desenvolvedor PHP','spam','pendente',31)"); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
 $db->query("INSERT INTO reports_perfis VALUES (51,'Ana Candidata','abuso','pendente','pessoa',11)"); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
 
@@ -114,5 +114,29 @@ prove(!str_contains($logs,'Mensagem personalizada revisada') // Explicação Dev
     && !str_contains($logs,'Ana Candidata'), 'auditoria sem conteúdo pessoal'); // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
 $tables=$db->query("SELECT table_name FROM information_schema.tables WHERE table_schema='devin_jarvis_ci'")->fetch_all(MYSQLI_ASSOC); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
 prove(count($tables)>=11,'migração aplicada no MySQL descartável'); // Explicação DevIN: Continua expressão ou bloco pertencente a função forbidden.
+// These fixtures are created only in the disposable CI database guarded at the top.
+require_once dirname(__DIR__).'/php/controllers/Jarvis/JarvisReadQueries.php';
+$db->query("CREATE TABLE candidatura (id_vaga INT, status VARCHAR(20))");
+$db->query("INSERT INTO empresa VALUES (22,'Google'),(23,'Empresa sem vagas'),(24,'Árvore Tecnologia')");
+$db->query("INSERT INTO vagas (id_vaga,id_empresa,titulo,descricao,salario_mensal,encerrada_em,criterio_encerramento,data_encerramento,limite_aprovados) VALUES
+ (32,22,'Engenharia de Software','Teste',5000,NULL,'nenhum',NULL,0),
+ (33,22,'Análise de Sistemas','Teste',3000,NULL,'nenhum',NULL,0),
+ (34,21,'Outra empresa','Teste',9000,NULL,'nenhum',NULL,0),
+ (35,22,'Encerrada','Teste',12000,NOW(),'nenhum',NULL,0),
+ (36,22,'Expirada','Teste',11000,NULL,'prazo',DATE_SUB(NOW(),INTERVAL 1 DAY),0),
+ (37,22,'Lotada','Teste',10000,NULL,'limite',NULL,1),
+ (38,22,'Sem salário','Teste',0,NULL,'nenhum',NULL,0)");
+$db->query("INSERT INTO candidatura VALUES (37,'aprovado')");
+prove(array_column(JarvisAdminRecords::search($db,'vaga','Engenharia de Software'),'id') === [32],'busca literal por título');
+prove(array_column(JarvisAdminRecords::search($db,'vaga','Análise de Sistemas'),'id') === [33],'título com acento');
+prove(JarvisAdminRecords::search($db,'vaga','Engenharia Inexistente') === [],'busca sem resultado não sugere vaga incorreta');
+prove(array_column(JarvisAdminRecords::search($db,'vaga','32'),'id') === [32],'busca por ID preservada');
+prove(array_map('intval',array_column(JarvisReadQueries::rankedJobs($db,22),'id')) === [32,33],'ranking filtra empresa, encerramento, prazo, limite e salário antes de ordenar');
+prove(array_map('intval',array_column(JarvisReadQueries::rankedJobs($db),'id')) === [34,32,33],'ranking geral preservado');
+$answer = JarvisReadQueries::rankingAnswer($db, JarvisReadQueries::rankingIntent('Qual é a vaga com maior salário da Google?'));
+prove(str_contains($answer,'#32') && str_contains($answer,'#33') && !str_contains($answer,'#34'),'ranking da frase real não mistura empresas');
+prove(str_contains(JarvisReadQueries::rankingAnswer($db,['company'=>'desconhecida']),'Nenhum ranking global'),'empresa inexistente sem fallback');
+prove(str_contains(JarvisReadQueries::rankingAnswer($db,['company'=>'empresa sem vagas']),'Não encontrei vagas'),'empresa sem vagas retorna vazio');
+prove(count(JarvisReadQueries::resolveCompany($db,'arvore tecnologia')) === 1,'nome da empresa com variação de acento');
 $db->close(); // Explicação DevIN: Continua expressão ou bloco pertencente a função forbidden.
 echo "JARVIS ações, notificações oficiais e auditoria: OK\n"; // Explicação DevIN: Produz saída ou conteúdo da resposta do programa.
