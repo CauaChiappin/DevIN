@@ -1374,9 +1374,11 @@
 
   // Encaminha o ranking ao endpoint de leitura antes do classificador genérico.
   function isJobRankingRequest(value) {
-    const text = String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+    let text = String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+    // Match the PHP allowlist: a source/privacy qualifier is not a separate intent.
+    text = text.replace(/[.!?;,]\s+(?:use (?:a )?consulta (?:do|ao) devin(?: e nao inclua dados pessoais)?|nao inclua dados pessoais|sem dados pessoais|somente dados do devin)[.!?]*$/, '');
     if (/\b(?:exclua|excluir|apague|remova|envie|mande|publique|altere|crie|como|explique|para mim|meu perfil)\b/.test(text)) return false;
-    return /^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|com (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativas?|do devin|no devin))*[.!?]?$/.test(text);
+    return /^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|(?:com|possui|possuem|tem|tem|oferece|oferecem) (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativa|ativas|do devin|no devin))*[.!?]?$/.test(text);
   }
   $('[data-jarvis-form]').addEventListener('submit', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
     event.preventDefault(); // Explicação DevIN: Continua expressão ou bloco pertencente a função semanticFallback.
