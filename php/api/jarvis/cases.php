@@ -40,6 +40,10 @@ if ($method === 'GET') { // Explicação DevIN: Inicia desvio condicional: execu
     try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
         $db = getDatabaseConnection(); // Explicação DevIN: Atribui um valor à variável PHP $db.
         try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
+            if ($action === 'list' && ($_GET['status'] ?? '') === 'aberto') {
+                $scope = ($_GET['scope'] ?? 'all') === 'mine' ? 'mine' : 'all';
+                jarvisJson(200, ['success'=>true] + JarvisCaseDesk::openSupport($db, $adminId, $scope, ($_GET['count_only'] ?? '') === '1'));
+            }
             if ($action === 'list') jarvisJson(200, ['success' => true] + JarvisCaseDesk::listing($db, $adminId, ($_GET['scope'] ?? 'all') === 'mine' ? 'mine' : 'all')); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
             if ($action === 'detail') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
                 jarvisJson(200, ['success' => true, // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
