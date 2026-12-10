@@ -218,6 +218,82 @@
     else if (name === 'lookup') $('[data-jarvis-record-query]').focus(); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     else input.focus(); // Explicação DevIN: Define ramo alternativo para condição anterior.
   } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+  // Render a deliberately limited Markdown subset using DOM nodes only, never raw HTML.
+  function renderJarvisMarkdown(container, value) {
+    const lines = String(value).slice(0, 12000).replace(/\r\n?/g, '\n').split('\n');
+    const doc = container.ownerDocument;
+    function inline(node, input) {
+      const pattern = /(\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\*[^*\n]+\*)/g;
+      let end = 0;
+      for (const match of input.matchAll(pattern)) {
+        node.append(doc.createTextNode(input.slice(end, match.index)));
+        const token = match[0];
+        const strong = token.startsWith('**') || token.startsWith('__');
+        const el = doc.createElement(strong ? 'strong' : token.startsWith('`') ? 'code' : 'em');
+        el.textContent = token.slice(strong ? 2 : 1, strong ? -2 : -1);
+        node.append(el);
+        end = match.index + token.length;
+      }
+      node.append(doc.createTextNode(input.slice(end)));
+    }
+    function add(tag, text, parent = container) {
+      const node = doc.createElement(tag);
+      inline(node, text);
+      parent.append(node);
+      return node;
+    }
+    const cells = line => line.trim().replace(/^\||\|$/g, '').split('|').map(s => s.trim());
+    const separator = line => /^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line || '');
+    for (let i = 0; i < lines.length;) {
+      const line = lines[i];
+      if (!line.trim()) { i++; continue; }
+      if (/^\s*```/.test(line)) {
+        const pre = doc.createElement('pre');
+        const code = doc.createElement('code');
+        const block = [];
+        for (i++; i < lines.length && !/^\s*```/.test(lines[i]); i++) block.push(lines[i]);
+        code.textContent = block.join('\n');
+        pre.append(code); container.append(pre);
+        if (i < lines.length) i++;
+        continue;
+      }
+      if (line.includes('|') && separator(lines[i+1])) {
+        const wrap = doc.createElement('div');
+        wrap.className = 'jarvis-markdown-table';
+        const table = doc.createElement('table');
+        const head = doc.createElement('thead');
+        const body = doc.createElement('tbody');
+        const header = cells(line);
+        const row = doc.createElement('tr');
+        header.forEach(cell => add('th', cell, row));
+        head.append(row); table.append(head,body); i += 2;
+        while (i < lines.length && lines[i].trim() && lines[i].includes('|') && cells(lines[i]).length === header.length) {
+          const tr = doc.createElement('tr');
+          cells(lines[i++]).forEach(cell => add('td',cell,tr));
+          body.append(tr);
+        }
+        wrap.append(table); container.append(wrap); continue;
+      }
+      const heading = /^(#{1,6})\s+(.+)$/.exec(line);
+      if (heading) { add('h'+Math.min(heading[1].length+2,6),heading[2]); i++; continue; }
+      if (/^\s*(?:---+|\*\*\*+)\s*$/.test(line)) { container.append(doc.createElement('hr')); i++; continue; }
+      const list = /^\s*(?:(\d+)\.|[-*+])\s+(.+)$/.exec(line);
+      if (list) {
+        const ordered = Boolean(list[1]);
+        const group = doc.createElement(ordered ? 'ol' : 'ul');
+        if (ordered) group.start = Number(list[1]);
+        while (i < lines.length) {
+          const item = /^\s*(?:(\d+)\.|[-*+])\s+(.+)$/.exec(lines[i]);
+          if (!item || Boolean(item[1]) !== ordered) break;
+          add('li',item[2],group); i++;
+        }
+        container.append(group); continue;
+      }
+      if (/^>\s?/.test(line)) { add('blockquote',line.replace(/^>\s?/,'')); i++; continue; }
+      add('p', line); i++;
+    }
+  }
+
   function addMessage(role, content, metadata = null) { // Explicação DevIN: Declara função/método addMessage, com seus parâmetros e comportamento.
     $('[data-jarvis-welcome]').hidden = true; // Explicação DevIN: Continua expressão ou bloco pertencente a função addMessage.
     const item = document.createElement('div'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
@@ -227,11 +303,14 @@
     label.textContent = role === 'user' ? 'Você' : 'JarvisDevIn'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     const text = document.createElement('div'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
     text.className = 'jarvis-admin__message-body'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-    text.textContent = String(content); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+    if (role === 'assistant') renderJarvisMarkdown(text, content);
+    else text.textContent = String(content); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     item.append(label, text); // Explicação DevIN: Continua expressão ou bloco pertencente a função addMessage.
     if (role === 'assistant' && metadata) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       const details = []; // Explicação DevIN: Declara variável JavaScript details para reutilizar valor ou resultado.
-      if (metadata.source === 'local') details.push('Fonte: banco DevIN'); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+      if (metadata.source === 'local') details.push('Fonte: banco DevIN');
+      if (metadata.source === 'aggregate') details.push('Fonte: indicadores DevIN + IA');
+      if (Number.isFinite(metadata.latency_ms)) details.push('Tempo: ' + (metadata.latency_ms / 1000).toFixed(2) + ' s'); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       if (typeof metadata.model === 'string') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
         details.push('Modelo: ' + String(metadata.provider || 'API') + ' / ' + metadata.model); // Explicação DevIN: Continua expressão ou bloco pertencente a função addMessage.
       } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -1293,13 +1372,21 @@
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
+  // Encaminha o ranking ao endpoint de leitura antes do classificador genérico.
+  function isJobRankingRequest(value) {
+    const text = String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+    if (/\b(?:exclua|excluir|apague|remova|envie|mande|publique|altere|crie|como|explique|para mim|meu perfil)\b/.test(text)) return false;
+    return /^(?:jarvis(?:devin)?[,!: ]*)?(?:(?:qual (?:e |sao )?|quais (?:sao )?|mostre |liste |me mostre |encontre |compare |ranking (?:de |das )?)(?:a |as |o |os )?)?(?:(?:melhor(?:es)?|mais bem pagas?) vagas?|vagas? (?:melhor(?:es)? remuneradas?|com (?:o )?maior salario|mais bem pagas?))(?: (?:disponivel|disponiveis|ativas?|do devin|no devin))*[.!?]?$/.test(text);
+  }
   $('[data-jarvis-form]').addEventListener('submit', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
     event.preventDefault(); // Explicação DevIN: Continua expressão ou bloco pertencente a função semanticFallback.
     const value = input.value.trim(); // Explicação DevIN: Declara variável JavaScript value para reutilizar valor ou resultado.
     if (!value || busy) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
     input.value = ''; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     resize(); // Explicação DevIN: Continua expressão ou bloco pertencente a função semanticFallback.
-    if (caseChat?.matches(value)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    if (isJobRankingRequest(value)) {
+      void chat('chat', value);
+    } else if (caseChat?.matches(value)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       busy = true; send.disabled = true; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
       void caseChat.handle(value).catch(error => { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
         addMessage('assistant', 'Não foi possível consultar o caso: ' + error.message); // Explicação DevIN: Continua expressão ou bloco pertencente a função semanticFallback.

@@ -86,3 +86,31 @@ test('JARVIS reconhece pedidos de chamados como consulta somente leitura',()=>{ 
   assert.equal(parse('Listar tickets de suporte').type,'support'); // Explicação DevIN: Continua expressão ou bloco pertencente a função chatActionCard.
   assert.equal(parse('Mostre vagas disponíveis').type,'search'); // Explicação DevIN: Continua expressão ou bloco pertencente a função chatActionCard.
 }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+
+test('ranking de vagas reconhecido antes do classificador genérico',()=>{
+  const start=source.indexOf('  function isJobRankingRequest(value) {');
+  const stop=source.indexOf("  $('[data-jarvis-form]').addEventListener", start);
+  assert.ok(start>0 && stop>start);
+  const scope={};
+  vm.runInNewContext(source.slice(start,stop)+'\nrank=isJobRankingRequest;',scope);
+  for(const text of ['Melhor vaga disponível','Qual é a melhor vaga?','Jarvis, liste as melhores vagas disponíveis','Vagas com maior salário']) assert.equal(scope.rank(text),true);
+  for(const text of ['Como escolher a melhor vaga?','Exclua a melhor vaga disponível','Melhor vaga para mim']) assert.equal(scope.rank(text),false);
+});
+test('Markdown seguro usa elementos DOM fixos e nunca interpreta HTML',()=>{
+  const start=source.indexOf('  function renderJarvisMarkdown(');
+  const stop=source.indexOf('  function addMessage(',start);
+  const scope={};
+  vm.runInNewContext(source.slice(start,stop)+'\nrender=renderJarvisMarkdown;',scope);
+  const doc={
+    createElement(tag){return {tag,children:[],textContent:'',append(...nodes){this.children.push(...nodes);}};},
+    createTextNode(value){return {tag:'#text',textContent:value,children:[]};}
+  };
+  const root=doc.createElement('div');root.ownerDocument=doc;
+  scope.render(root,'## Título\n**Negrito**\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n- item\n\n<img src=x onerror=alert(1)>');
+  const nodes=[];function visit(n){nodes.push(n);n.children.forEach(visit);}visit(root);
+  for(const tag of ['h4','strong','table','th','td','ul','li'])assert.ok(nodes.some(n=>n.tag===tag),tag);
+  assert.ok(nodes.some(n=>n.tag==='#text'&&n.textContent.includes('<img')));
+  assert.ok(!nodes.some(n=>n.tag==='img'));
+  assert.doesNotMatch(source.slice(start,stop),/innerHTML|insertAdjacentHTML/);
+});
