@@ -48,7 +48,7 @@ final class AdminSkillManager // Explicação DevIN: Declara o tipo AdminSkillMa
         'metrics' => [ // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'label' => 'Indicadores da plataforma', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
             'keywords' => ['indicadores', 'estatisticas', 'metricas', 'relatorio', 'relatorios', 'resumo', 'totais'], // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-            'instruction' => 'Explique indicadores apenas quando dados reais forem apresentados. Para valores atuais, indique o botão Resumo do DevIN. Não fabrique números.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            'instruction' => 'Explique indicadores apenas quando dados reais forem apresentados. Use os agregados verificados desta solicitação, quando presentes; caso contrário, indique o botão Resumo do DevIN. Não fabrique números.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
         ], // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     ]; // Explicação DevIN: Finaliza expressão, lista, função ou bloco sintático.
 
