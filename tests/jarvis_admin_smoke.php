@@ -129,7 +129,7 @@ checkJarvis(!str_contains($context,'SEGREDO') && str_contains($context,'"vagas":
 checkJarvis(str_contains(JarvisReadQueries::formatRanking([['id'=>7,'title'=>'Dev PHP','company'=>'Empresa Teste','salary'=>'1234.50']]),'R$ 1.234,50'), 'ranking formatado com remuneração');
 echo "JARVIS read queries: OK\n";
 
-foreach (['Qual é a vaga com maior salário da Google?','Qual e a vaga com maior salario da Google?','Melhor vaga da Google.'] as $question) {
+foreach (['Qual vaga da Google tem o maior salário?','Qual vaga da Google tem o maior salario?','Qual é a vaga com maior salário da Google?','Qual e a vaga com maior salario da Google?','Melhor vaga da Google.'] as $question) {
     checkJarvis(JarvisReadQueries::rankingIntent($question) === ['company'=>'google'], 'empresa no ranking: '.$question);
 }
 checkJarvis(JarvisReadQueries::rankingIntent('Melhor vaga disponível do DevIN.') === ['company'=>null], 'ranking geral preservado');
