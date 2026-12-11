@@ -613,17 +613,16 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
         else: # Explicação DevIN: Define o caminho alternativo de uma condição anterior.
             content = strip_annotation(raw) # Explicação DevIN: Atribui resultado à variável Python content.
         line = content.rstrip("\r\n") # Explicação DevIN: Atribui resultado à variável Python line.
-        stripped = line.strip() # Explicação DevIN: Atribui resultado à variável Python stripped.
-        if not stripped: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
-            output.append(raw) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
-            continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
-        # Existing generated explanations become ordinary native comments, not new text.
+        stripped = line.strip()
+        # Remove only legacy labels in the old comment suffix. Preserve literal
+        # text and existing explanations, including standalone/duplicate comments.
         had_legacy = content.rstrip("\r\n") != raw.rstrip("\r\n")
         if had_legacy:
-            if language == "Python" and annotation_column is not None:
-                raw = raw[:annotation_column] + raw[annotation_column:].replace(LEGACY_MARKER + " ", "", 1)
-            else:
-                raw = raw.replace(LEGACY_MARKER + " ", "", 1)
+            column = annotation_column if language == "Python" else len(content)
+            raw = raw[:column] + raw[column:].replace(LEGACY_MARKER + " ", "")
+        if not stripped:
+            output.append(raw)
+            continue
 
         if path.suffix.lower() in (".html", ".htm", ".svg", ".xml"): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
             if in_rcdata: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
