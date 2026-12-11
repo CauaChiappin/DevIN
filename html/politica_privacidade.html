@@ -1,114 +1,114 @@
-<!DOCTYPE html> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+<!DOCTYPE html> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
 <!-- Detalhe DevIN: REVISÃO DETALHADA DEVIN — html/politica_privacidade.html Finalidade: politica privacidade. Domínio: páginas e formulários. Percurso: entrada -> validação -> regra de negócio -> resposta ou efeito. Os comentários ao lado de cada instrução são mantidos; as notas adicionais explicam as decisões e os efeitos do bloco sem modificar o comportamento. -->
 
-<html lang="pt-BR"> <!-- Explicação DevIN: Declara elemento raiz do documento HTML. -->
-<head> <!-- Explicação DevIN: Declara metadados e dependências do documento. -->
-    <meta charset="UTF-8"> <!-- Explicação DevIN: Declara metadado de navegação. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Explicação DevIN: Declara metadado de navegação. -->
-    <title>DevIN | Política de Privacidade</title> <!-- Explicação DevIN: Declara elemento de marcação. -->
-    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="stylesheet" href="../css/politica-privacidade.css"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="stylesheet" href="../css/site-navigation.css"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <script src="../js/index-language.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
-    <link rel="stylesheet" href="../css/ui-consistency.css?v=20261118-1"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-</head> <!-- Explicação DevIN: Fecha elemento head do documento. -->
-<body> <!-- Explicação DevIN: Declara corpo visível da página. -->
-    <header class="cabecalho-site"> <!-- Explicação DevIN: Declara cabeçalho da seção ou página. -->
-        <a class="marca" href="../php/index.php">Dev<span>IN</span></a> <!-- Explicação DevIN: Declara link de navegação. A linha reúne múltiplos elementos. -->
-        <button class="site-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false" data-site-menu-toggle> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. -->
-            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span> <!-- Explicação DevIN: Declara trecho em linha. Inclui atributos de acessibilidade. A linha reúne múltiplos elementos. -->
-        </button> <!-- Explicação DevIN: Fecha elemento button do documento. -->
-        <div class="site-menu" id="site-menu" data-site-menu> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-            <label class="language-picker" for="site-language"> <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
-                <select id="site-language" aria-label="Idioma"> <!-- Explicação DevIN: Declara seleção de opções. Inclui atributos de acessibilidade. -->
-                    <option value="pt-BR">Português</option> <!-- Explicação DevIN: Declara opção selecionável. -->
-                    <option value="en">English</option> <!-- Explicação DevIN: Declara opção selecionável. -->
-                    <option value="es">Español</option> <!-- Explicação DevIN: Declara opção selecionável. -->
-                </select> <!-- Explicação DevIN: Fecha elemento select do documento. -->
-            </label> <!-- Explicação DevIN: Fecha elemento label do documento. -->
-            <a class="voltar" href="../php/login.php">← Voltar ao login</a> <!-- Explicação DevIN: Declara link de navegação. -->
-        </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-    </header> <!-- Explicação DevIN: Fecha elemento header do documento. -->
+<html lang="pt-BR"> <!-- Declara elemento raiz do documento HTML. -->
+<head> <!-- Declara metadados e dependências do documento. -->
+    <meta charset="UTF-8"> <!-- Declara metadado de navegação. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Declara metadado de navegação. -->
+    <title>DevIN | Política de Privacidade</title> <!-- Declara elemento de marcação. -->
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="stylesheet" href="../css/politica-privacidade.css"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="stylesheet" href="../css/site-navigation.css"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <script src="../js/index-language.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <link rel="stylesheet" href="../css/ui-consistency.css?v=20261118-1"> <!-- Declara dependência ou relação com arquivo externo. -->
+</head> <!-- Fecha elemento head do documento. -->
+<body> <!-- Declara corpo visível da página. -->
+    <header class="cabecalho-site"> <!-- Declara cabeçalho da seção ou página. -->
+        <a class="marca" href="../php/index.php">Dev<span>IN</span></a> <!-- Declara link de navegação. A linha reúne múltiplos elementos. -->
+        <button class="site-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false" data-site-menu-toggle> <!-- Declara botão de ação. Inclui atributos de acessibilidade. -->
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span> <!-- Declara trecho em linha. Inclui atributos de acessibilidade. A linha reúne múltiplos elementos. -->
+        </button> <!-- Fecha elemento button do documento. -->
+        <div class="site-menu" id="site-menu" data-site-menu> <!-- Declara agrupamento de elementos. -->
+            <label class="language-picker" for="site-language"> <!-- Declara rótulo associado a um campo. -->
+                <select id="site-language" aria-label="Idioma"> <!-- Declara seleção de opções. Inclui atributos de acessibilidade. -->
+                    <option value="pt-BR">Português</option> <!-- Declara opção selecionável. -->
+                    <option value="en">English</option> <!-- Declara opção selecionável. -->
+                    <option value="es">Español</option> <!-- Declara opção selecionável. -->
+                </select> <!-- Fecha elemento select do documento. -->
+            </label> <!-- Fecha elemento label do documento. -->
+            <a class="voltar" href="../php/login.php">← Voltar ao login</a> <!-- Declara link de navegação. -->
+        </div> <!-- Fecha elemento div do documento. -->
+    </header> <!-- Fecha elemento header do documento. -->
 
-    <main class="pagina-politica"> <!-- Explicação DevIN: Declara conteúdo principal da página. -->
-        <section class="hero-politica"> <!-- Explicação DevIN: Declara seção temática. -->
-            <p class="eyebrow">PRIVACIDADE E SEGURANÇA</p> <!-- Explicação DevIN: Declara parágrafo. -->
-            <h1>Política de Privacidade</h1> <!-- Explicação DevIN: Declara título principal. -->
-            <p>Entenda como o DevIN trata os dados usados para criar sua conta e conectar você a oportunidades.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-            <small>Última atualização: 12 de agosto de 2026</small> <!-- Explicação DevIN: Declara elemento de marcação. -->
-        </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
+    <main class="pagina-politica"> <!-- Declara conteúdo principal da página. -->
+        <section class="hero-politica"> <!-- Declara seção temática. -->
+            <p class="eyebrow">PRIVACIDADE E SEGURANÇA</p> <!-- Declara parágrafo. -->
+            <h1>Política de Privacidade</h1> <!-- Declara título principal. -->
+            <p>Entenda como o DevIN trata os dados usados para criar sua conta e conectar você a oportunidades.</p> <!-- Declara parágrafo. -->
+            <small>Última atualização: 12 de agosto de 2026</small> <!-- Declara elemento de marcação. -->
+        </section> <!-- Fecha elemento section do documento. -->
 
-        <div class="politica-layout"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-            <nav class="indice-politica" aria-label="Índice"> <!-- Explicação DevIN: Declara navegação. Inclui atributos de acessibilidade. -->
-                <h2>Nesta página</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                <a href="#dados">1. Dados que coletamos</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                <a href="#uso">2. Como usamos seus dados</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                <a href="#compartilhamento">3. Compartilhamento</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                <a href="#seguranca">4. Segurança e armazenamento</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                <a href="#direitos">5. Seus direitos</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                <a href="#alteracoes">6. Alterações nesta política</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            </nav> <!-- Explicação DevIN: Fecha elemento nav do documento. -->
+        <div class="politica-layout"> <!-- Declara agrupamento de elementos. -->
+            <nav class="indice-politica" aria-label="Índice"> <!-- Declara navegação. Inclui atributos de acessibilidade. -->
+                <h2>Nesta página</h2> <!-- Declara subtítulo de segundo nível. -->
+                <a href="#dados">1. Dados que coletamos</a> <!-- Declara link de navegação. -->
+                <a href="#uso">2. Como usamos seus dados</a> <!-- Declara link de navegação. -->
+                <a href="#compartilhamento">3. Compartilhamento</a> <!-- Declara link de navegação. -->
+                <a href="#seguranca">4. Segurança e armazenamento</a> <!-- Declara link de navegação. -->
+                <a href="#direitos">5. Seus direitos</a> <!-- Declara link de navegação. -->
+                <a href="#alteracoes">6. Alterações nesta política</a> <!-- Declara link de navegação. -->
+            </nav> <!-- Fecha elemento nav do documento. -->
 
-            <article class="conteudo-politica"> <!-- Explicação DevIN: Declara conteúdo independente. -->
-                <section id="dados"> <!-- Explicação DevIN: Declara seção temática. -->
-                    <span class="numero" aria-hidden="true">01</span> <!-- Explicação DevIN: Declara trecho em linha. Inclui atributos de acessibilidade. -->
-                    <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <h2>Dados que coletamos</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                        <p>Coletamos os dados fornecidos no cadastro, como nome, e-mail, telefone, CPF, endereço e informações profissionais. Também podemos registrar dados de acesso necessários para segurança e funcionamento da plataforma.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                    </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
-                <section id="uso"> <!-- Explicação DevIN: Declara seção temática. -->
-                    <span class="numero" aria-hidden="true">02</span> <!-- Explicação DevIN: Declara trecho em linha. Inclui atributos de acessibilidade. -->
-                    <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <h2>Como usamos seus dados</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                        <p>Usamos essas informações para criar e manter sua conta, permitir candidaturas e divulgação de vagas, entrar em contato sobre o uso da plataforma e aprimorar nossos serviços.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                    </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
-                <section id="compartilhamento"> <!-- Explicação DevIN: Declara seção temática. -->
-                    <span class="numero" aria-hidden="true">03</span> <!-- Explicação DevIN: Declara trecho em linha. Inclui atributos de acessibilidade. -->
-                    <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <h2>Compartilhamento</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                        <p>Quando você se candidata a uma vaga, os dados necessários do seu perfil podem ser compartilhados com a empresa responsável pela oportunidade. Não comercializamos dados pessoais.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                    </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
-                <section id="seguranca"> <!-- Explicação DevIN: Declara seção temática. -->
-                    <span class="numero" aria-hidden="true">04</span> <!-- Explicação DevIN: Declara trecho em linha. Inclui atributos de acessibilidade. -->
-                    <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <h2>Segurança e armazenamento</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                        <p>Adotamos medidas técnicas e organizacionais para proteger os dados contra acesso não autorizado, perda ou alteração. Os dados são mantidos pelo tempo necessário às finalidades descritas e às obrigações legais aplicáveis.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                    </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
-                <section id="direitos"> <!-- Explicação DevIN: Declara seção temática. -->
-                    <span class="numero" aria-hidden="true">05</span> <!-- Explicação DevIN: Declara trecho em linha. Inclui atributos de acessibilidade. -->
-                    <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <h2>Seus direitos</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                        <p>Você pode solicitar confirmação do tratamento, acesso, correção, anonimização, eliminação ou informações sobre compartilhamento dos seus dados, conforme a legislação aplicável.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                    </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
-                <section id="alteracoes"> <!-- Explicação DevIN: Declara seção temática. -->
-                    <span class="numero" aria-hidden="true">06</span> <!-- Explicação DevIN: Declara trecho em linha. Inclui atributos de acessibilidade. -->
-                    <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <h2>Alterações nesta política</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                        <p>Esta política pode ser atualizada para refletir mudanças no DevIN ou na legislação. A data de atualização no topo da página indica a versão mais recente.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                    </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
+            <article class="conteudo-politica"> <!-- Declara conteúdo independente. -->
+                <section id="dados"> <!-- Declara seção temática. -->
+                    <span class="numero" aria-hidden="true">01</span> <!-- Declara trecho em linha. Inclui atributos de acessibilidade. -->
+                    <div> <!-- Declara agrupamento de elementos. -->
+                        <h2>Dados que coletamos</h2> <!-- Declara subtítulo de segundo nível. -->
+                        <p>Coletamos os dados fornecidos no cadastro, como nome, e-mail, telefone, CPF, endereço e informações profissionais. Também podemos registrar dados de acesso necessários para segurança e funcionamento da plataforma.</p> <!-- Declara parágrafo. -->
+                    </div> <!-- Fecha elemento div do documento. -->
+                </section> <!-- Fecha elemento section do documento. -->
+                <section id="uso"> <!-- Declara seção temática. -->
+                    <span class="numero" aria-hidden="true">02</span> <!-- Declara trecho em linha. Inclui atributos de acessibilidade. -->
+                    <div> <!-- Declara agrupamento de elementos. -->
+                        <h2>Como usamos seus dados</h2> <!-- Declara subtítulo de segundo nível. -->
+                        <p>Usamos essas informações para criar e manter sua conta, permitir candidaturas e divulgação de vagas, entrar em contato sobre o uso da plataforma e aprimorar nossos serviços.</p> <!-- Declara parágrafo. -->
+                    </div> <!-- Fecha elemento div do documento. -->
+                </section> <!-- Fecha elemento section do documento. -->
+                <section id="compartilhamento"> <!-- Declara seção temática. -->
+                    <span class="numero" aria-hidden="true">03</span> <!-- Declara trecho em linha. Inclui atributos de acessibilidade. -->
+                    <div> <!-- Declara agrupamento de elementos. -->
+                        <h2>Compartilhamento</h2> <!-- Declara subtítulo de segundo nível. -->
+                        <p>Quando você se candidata a uma vaga, os dados necessários do seu perfil podem ser compartilhados com a empresa responsável pela oportunidade. Não comercializamos dados pessoais.</p> <!-- Declara parágrafo. -->
+                    </div> <!-- Fecha elemento div do documento. -->
+                </section> <!-- Fecha elemento section do documento. -->
+                <section id="seguranca"> <!-- Declara seção temática. -->
+                    <span class="numero" aria-hidden="true">04</span> <!-- Declara trecho em linha. Inclui atributos de acessibilidade. -->
+                    <div> <!-- Declara agrupamento de elementos. -->
+                        <h2>Segurança e armazenamento</h2> <!-- Declara subtítulo de segundo nível. -->
+                        <p>Adotamos medidas técnicas e organizacionais para proteger os dados contra acesso não autorizado, perda ou alteração. Os dados são mantidos pelo tempo necessário às finalidades descritas e às obrigações legais aplicáveis.</p> <!-- Declara parágrafo. -->
+                    </div> <!-- Fecha elemento div do documento. -->
+                </section> <!-- Fecha elemento section do documento. -->
+                <section id="direitos"> <!-- Declara seção temática. -->
+                    <span class="numero" aria-hidden="true">05</span> <!-- Declara trecho em linha. Inclui atributos de acessibilidade. -->
+                    <div> <!-- Declara agrupamento de elementos. -->
+                        <h2>Seus direitos</h2> <!-- Declara subtítulo de segundo nível. -->
+                        <p>Você pode solicitar confirmação do tratamento, acesso, correção, anonimização, eliminação ou informações sobre compartilhamento dos seus dados, conforme a legislação aplicável.</p> <!-- Declara parágrafo. -->
+                    </div> <!-- Fecha elemento div do documento. -->
+                </section> <!-- Fecha elemento section do documento. -->
+                <section id="alteracoes"> <!-- Declara seção temática. -->
+                    <span class="numero" aria-hidden="true">06</span> <!-- Declara trecho em linha. Inclui atributos de acessibilidade. -->
+                    <div> <!-- Declara agrupamento de elementos. -->
+                        <h2>Alterações nesta política</h2> <!-- Declara subtítulo de segundo nível. -->
+                        <p>Esta política pode ser atualizada para refletir mudanças no DevIN ou na legislação. A data de atualização no topo da página indica a versão mais recente.</p> <!-- Declara parágrafo. -->
+                    </div> <!-- Fecha elemento div do documento. -->
+                </section> <!-- Fecha elemento section do documento. -->
 
-                <aside class="aviso-lgpd"> <!-- Explicação DevIN: Declara conteúdo auxiliar. -->
-                    <strong>Importante</strong> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <p>Este texto é uma base para o projeto. Antes de publicar o DevIN para uso real, defina o canal de contato do encarregado de dados e revise a política conforme a operação da plataforma.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                </aside> <!-- Explicação DevIN: Fecha elemento aside do documento. -->
-            </article> <!-- Explicação DevIN: Fecha elemento article do documento. -->
-        </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-    </main> <!-- Explicação DevIN: Fecha elemento main do documento. -->
+                <aside class="aviso-lgpd"> <!-- Declara conteúdo auxiliar. -->
+                    <strong>Importante</strong> <!-- Declara elemento de marcação. -->
+                    <p>Este texto é uma base para o projeto. Antes de publicar o DevIN para uso real, defina o canal de contato do encarregado de dados e revise a política conforme a operação da plataforma.</p> <!-- Declara parágrafo. -->
+                </aside> <!-- Fecha elemento aside do documento. -->
+            </article> <!-- Fecha elemento article do documento. -->
+        </div> <!-- Fecha elemento div do documento. -->
+    </main> <!-- Fecha elemento main do documento. -->
 
-    <footer>Dev<span>IN</span> · Escola Profª Alcina Dantas Feijão · © 2026</footer> <!-- Explicação DevIN: Declara rodapé. A linha reúne múltiplos elementos. -->
-    <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
-    <script src="../js/lenis-smooth.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
-    <script src="../js/site-navigation.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
-    <script src="../js/dashboard-i18n.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
-</body> <!-- Explicação DevIN: Fecha elemento body do documento. -->
-</html> <!-- Explicação DevIN: Fecha elemento html do documento. -->
+    <footer>Dev<span>IN</span> · Escola Profª Alcina Dantas Feijão · © 2026</footer> <!-- Declara rodapé. A linha reúne múltiplos elementos. -->
+    <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <script src="../js/lenis-smooth.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <script src="../js/site-navigation.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <script src="../js/dashboard-i18n.js"></script> <!-- Declara script ou dependência JavaScript. -->
+</body> <!-- Fecha elemento body do documento. -->
+</html> <!-- Fecha elemento html do documento. -->

@@ -3,101 +3,101 @@
  * superfícies claras, seguindo o layout dos dashboards e do novo Arcade.
  * A mesma folha serve à página do usuário e à caixa de entrada ADM.
  */
-:root { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    --support-blue:#00569b; /* Explicação DevIN: Define variável CSS customizada, reutilizada por outras regras. */
-    --support-blue-strong:#004480; /* Explicação DevIN: Define variável CSS customizada, reutilizada por outras regras. */
-    --support-tint:#eaf3ff; /* Explicação DevIN: Define variável CSS customizada, reutilizada por outras regras. */
-    --support-cream:#f8f7f2; /* Explicação DevIN: Define variável CSS customizada, reutilizada por outras regras. */
-    --support-ink:#1a3248; /* Explicação DevIN: Define variável CSS customizada, reutilizada por outras regras. */
-    --support-muted:#52677c; /* Explicação DevIN: Define variável CSS customizada, reutilizada por outras regras. */
-    --support-line:#d7e3ee; /* Explicação DevIN: Define variável CSS customizada, reutilizada por outras regras. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-.support-page { margin:0;min-height:100vh;background:var(--support-cream);color:var(--support-ink); /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif; } /* Explicação DevIN: Define família tipográfica por meio da propriedade CSS font-family. */
-.support-header { max-width:1240px;margin:auto;padding:22px 26px;display:flex;align-items:center; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    justify-content:space-between;gap:14px; } /* Explicação DevIN: Define distribuição dos itens por meio da propriedade CSS justify-content. */
-.support-brand { font-weight:850;font-size:27px;letter-spacing:-1.3px;color:var(--support-blue); /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    text-decoration:none; } /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS text-decoration. */
-.support-brand span {color:#4a9fe7;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-top-links {display:flex;flex-wrap:wrap;gap:14px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-top-links a {text-decoration:none;font-size:14px;font-weight:650;color:var(--support-blue);} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-main {max-width:1240px;margin:auto;padding:6px 26px 64px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-hero,.support-admin-head {border-radius:24px;padding:30px clamp(20px,3.3vw,42px); /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    margin-bottom:22px;background:linear-gradient(115deg,var(--support-blue-strong),#1c77b9);color:#fff;} /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
-.support-hero h1,.support-admin-head h1 {font-size:clamp(29px,4vw,42px);font-weight:820; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    letter-spacing:-.04em;line-height:1.12;margin:7px 0 13px;color:#fff;} /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS letter-spacing. */
-.support-hero p,.support-admin-head p {font-size:14px;line-height:1.65;color:#edf6ff;max-width:740px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-eyebrow {font-weight:780;font-size:11px;letter-spacing:.13em;color:#d7edff;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:start;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-admin-view {padding:16px 18px 40px;max-width:1400px;margin:auto;color:var(--support-ink);} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-admin-grid {display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:18px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-admin-head {margin-bottom:18px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-status-row {display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel {background:#fff;border:1px solid var(--support-line);border-radius:20px; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    padding:clamp(17px,2.6vw,28px);box-shadow:0 10px 24px rgba(11,59,102,.055);min-width:0;} /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-.support-panel h2 {font-size:21px;letter-spacing:-.025em;margin:0 0 6px;color:#173b60;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel h3 {font-size:17px;color:#173b60;overflow-wrap:anywhere;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel h4 {font-size:14px;margin:19px 0 8px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel label {display:block;font-size:13px;font-weight:700;margin:17px 0 7px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel label span {color:#ac3d47;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel input[type="search"],.support-panel input[type="file"],.support-panel textarea, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel select {display:block;box-sizing:border-box;width:100%;font:inherit;font-size:14px; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    min-height:45px;padding:11px 12px;border:1px solid #cbd9e8;border-radius:12px; /* Explicação DevIN: Define altura mínima por meio da propriedade CSS min-height. */
-    color:#17334c;background:#fbfdff;outline-offset:3px;} /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-.support-panel input[type="file"] {cursor:pointer;padding:9px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel textarea {min-height:145px;resize:vertical;line-height:1.55;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel input:focus,.support-panel textarea:focus,.support-panel select:focus { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    border-color:var(--support-blue);background:#fff;} /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS border-color. */
-.support-hint {font-size:12px;color:var(--support-muted);line-height:1.6;margin:8px 0 12px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-primary,.support-secondary,.support-ticket {font-family:inherit;cursor:pointer; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    transition:background .18s,transform .18s,border-color .18s;} /* Explicação DevIN: Define transição animada por meio da propriedade CSS transition. */
-.support-primary {background:var(--support-blue);color:#fff;border:1px solid var(--support-blue); /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    border-radius:12px;font-weight:760;font-size:13px;padding:13px 17px;min-height:46px;margin-top:17px;} /* Explicação DevIN: Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
-.support-primary:hover {background:var(--support-blue-strong);transform:translateY(-1px);} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-secondary {border:1px solid #b8d2e8;border-radius:11px;background:#eff7ff; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    padding:9px 13px;font-size:12px;font-weight:750;color:var(--support-blue);} /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-.support-secondary:hover {background:#dceefa;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-primary:disabled,.support-secondary:disabled {cursor:wait;opacity:.65;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-feedback {min-height:1.5em;font-weight:650;font-size:13px;color:#14745a;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-feedback.is-error,.support-error {color:#ae3446;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-ticket-list {display:flex;flex-direction:column;gap:9px;margin-top:14px; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    max-height:70vh;overflow:auto;} /* Explicação DevIN: Define altura máxima por meio da propriedade CSS max-height. */
-.support-ticket {border:1px solid #d7e4ef;background:#f8fbff;color:var(--support-ink); /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    border-radius:13px;display:flex;align-items:stretch;gap:6px;flex-direction:column;text-align:left; /* Explicação DevIN: Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
-    padding:13px;max-width:100%;overflow-wrap:anywhere;} /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-.support-ticket:hover,.support-ticket.is-active {border-color:#418ac5;background:#ebf5ff;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-ticket strong {font-size:13px;color:#18456f;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-ticket small {font-size:11px;color:#61758b;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-ticket-snippet {font-size:12px;line-height:1.42;color:#2f4f6c;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-ticket-state {align-self:flex-start;border-radius:999px;padding:3px 9px; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    font-size:10px;font-style:normal;font-weight:760;background:#e3eef9;color:#245c94;} /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-.support-ticket-state.state-aberto {background:#fff0d4;color:#805b09;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-ticket-state.state-respondido {background:#def5eb;color:#116f56;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-ticket-state.state-fechado {background:#e8e8ec;color:#59626d;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-ticket-detail {padding:14px 0 0;overflow-wrap:anywhere;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-description {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.62;font-size:14px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-download {display:inline-flex;margin:12px 0;background:var(--support-tint);color:var(--support-blue); /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    text-decoration:none;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:700;} /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS text-decoration. */
-.support-answer {background:#eef6fe;border-left:3px solid var(--support-blue);border-radius:9px; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    padding:12px 14px;margin:12px 0;overflow-wrap:anywhere;} /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-.support-answer strong {font-size:12px;color:var(--support-blue);} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-answer p {margin:6px 0;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-actions {display:flex;flex-wrap:wrap;gap:9px;align-items:center;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-actions .support-secondary {margin-top:17px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-floating-help {position:fixed;right:22px;bottom:25px;z-index:90;display:inline-flex; /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    gap:9px;align-items:center;background:var(--support-blue);color:white;border-radius:999px; /* Explicação DevIN: Define espaçamento entre itens por meio da propriedade CSS gap. */
-    box-shadow:0 10px 28px rgba(0,66,124,.24);padding:13px 19px;text-decoration:none; /* Explicação DevIN: Define sombra por meio da propriedade CSS box-shadow. */
-    font-weight:780;font-size:14px;} /* Explicação DevIN: Define peso tipográfico por meio da propriedade CSS font-weight. */
-.support-floating-help:hover {background:var(--support-blue-strong);} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-floating-help svg {width:21px;height:21px;stroke:currentColor;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-admin-view :focus-visible,.support-page :focus-visible,.support-floating-help:focus-visible { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    outline:3px solid #efb332;outline-offset:3px;} /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS outline. */
-@media(max-width:1000px){.support-columns,.support-admin-grid{grid-template-columns:1fr;} /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
-    .support-ticket-list{max-height:none;}} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-@media(max-width:550px){.support-header{padding:16px 17px;}.support-main{padding:4px 12px 35px;} /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
-    .support-panel{border-radius:15px;}.support-hero,.support-admin-head{border-radius:17px;} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-admin-view{padding:10px 9px 24px;}.support-floating-help{bottom:15px;right:12px;}} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-@media(prefers-reduced-motion:reduce){.support-primary,.support-secondary,.support-ticket{transition:none;}} /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+:root { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    --support-blue:#00569b; /* Define variável CSS customizada, reutilizada por outras regras. */
+    --support-blue-strong:#004480; /* Define variável CSS customizada, reutilizada por outras regras. */
+    --support-tint:#eaf3ff; /* Define variável CSS customizada, reutilizada por outras regras. */
+    --support-cream:#f8f7f2; /* Define variável CSS customizada, reutilizada por outras regras. */
+    --support-ink:#1a3248; /* Define variável CSS customizada, reutilizada por outras regras. */
+    --support-muted:#52677c; /* Define variável CSS customizada, reutilizada por outras regras. */
+    --support-line:#d7e3ee; /* Define variável CSS customizada, reutilizada por outras regras. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-page { margin:0;min-height:100vh;background:var(--support-cream);color:var(--support-ink); /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif; } /* Define família tipográfica por meio da propriedade CSS font-family. */
+.support-header { max-width:1240px;margin:auto;padding:22px 26px;display:flex;align-items:center; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    justify-content:space-between;gap:14px; } /* Define distribuição dos itens por meio da propriedade CSS justify-content. */
+.support-brand { font-weight:850;font-size:27px;letter-spacing:-1.3px;color:var(--support-blue); /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    text-decoration:none; } /* Define propriedade visual ou de layout por meio da propriedade CSS text-decoration. */
+.support-brand span {color:#4a9fe7;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-top-links {display:flex;flex-wrap:wrap;gap:14px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-top-links a {text-decoration:none;font-size:14px;font-weight:650;color:var(--support-blue);} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-main {max-width:1240px;margin:auto;padding:6px 26px 64px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-hero,.support-admin-head {border-radius:24px;padding:30px clamp(20px,3.3vw,42px); /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    margin-bottom:22px;background:linear-gradient(115deg,var(--support-blue-strong),#1c77b9);color:#fff;} /* Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
+.support-hero h1,.support-admin-head h1 {font-size:clamp(29px,4vw,42px);font-weight:820; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    letter-spacing:-.04em;line-height:1.12;margin:7px 0 13px;color:#fff;} /* Define propriedade visual ou de layout por meio da propriedade CSS letter-spacing. */
+.support-hero p,.support-admin-head p {font-size:14px;line-height:1.65;color:#edf6ff;max-width:740px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-eyebrow {font-weight:780;font-size:11px;letter-spacing:.13em;color:#d7edff;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:start;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-admin-view {padding:16px 18px 40px;max-width:1400px;margin:auto;color:var(--support-ink);} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-admin-grid {display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:18px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-admin-head {margin-bottom:18px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-status-row {display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel {background:#fff;border:1px solid var(--support-line);border-radius:20px; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    padding:clamp(17px,2.6vw,28px);box-shadow:0 10px 24px rgba(11,59,102,.055);min-width:0;} /* Define espaçamento interno por meio da propriedade CSS padding. */
+.support-panel h2 {font-size:21px;letter-spacing:-.025em;margin:0 0 6px;color:#173b60;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel h3 {font-size:17px;color:#173b60;overflow-wrap:anywhere;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel h4 {font-size:14px;margin:19px 0 8px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel label {display:block;font-size:13px;font-weight:700;margin:17px 0 7px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel label span {color:#ac3d47;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel input[type="search"],.support-panel input[type="file"],.support-panel textarea, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel select {display:block;box-sizing:border-box;width:100%;font:inherit;font-size:14px; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    min-height:45px;padding:11px 12px;border:1px solid #cbd9e8;border-radius:12px; /* Define altura mínima por meio da propriedade CSS min-height. */
+    color:#17334c;background:#fbfdff;outline-offset:3px;} /* Define cor do texto por meio da propriedade CSS color. */
+.support-panel input[type="file"] {cursor:pointer;padding:9px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel textarea {min-height:145px;resize:vertical;line-height:1.55;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel input:focus,.support-panel textarea:focus,.support-panel select:focus { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    border-color:var(--support-blue);background:#fff;} /* Define propriedade visual ou de layout por meio da propriedade CSS border-color. */
+.support-hint {font-size:12px;color:var(--support-muted);line-height:1.6;margin:8px 0 12px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-primary,.support-secondary,.support-ticket {font-family:inherit;cursor:pointer; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    transition:background .18s,transform .18s,border-color .18s;} /* Define transição animada por meio da propriedade CSS transition. */
+.support-primary {background:var(--support-blue);color:#fff;border:1px solid var(--support-blue); /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    border-radius:12px;font-weight:760;font-size:13px;padding:13px 17px;min-height:46px;margin-top:17px;} /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+.support-primary:hover {background:var(--support-blue-strong);transform:translateY(-1px);} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-secondary {border:1px solid #b8d2e8;border-radius:11px;background:#eff7ff; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    padding:9px 13px;font-size:12px;font-weight:750;color:var(--support-blue);} /* Define espaçamento interno por meio da propriedade CSS padding. */
+.support-secondary:hover {background:#dceefa;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-primary:disabled,.support-secondary:disabled {cursor:wait;opacity:.65;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-feedback {min-height:1.5em;font-weight:650;font-size:13px;color:#14745a;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-feedback.is-error,.support-error {color:#ae3446;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket-list {display:flex;flex-direction:column;gap:9px;margin-top:14px; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    max-height:70vh;overflow:auto;} /* Define altura máxima por meio da propriedade CSS max-height. */
+.support-ticket {border:1px solid #d7e4ef;background:#f8fbff;color:var(--support-ink); /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    border-radius:13px;display:flex;align-items:stretch;gap:6px;flex-direction:column;text-align:left; /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+    padding:13px;max-width:100%;overflow-wrap:anywhere;} /* Define espaçamento interno por meio da propriedade CSS padding. */
+.support-ticket:hover,.support-ticket.is-active {border-color:#418ac5;background:#ebf5ff;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket strong {font-size:13px;color:#18456f;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket small {font-size:11px;color:#61758b;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket-snippet {font-size:12px;line-height:1.42;color:#2f4f6c;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket-state {align-self:flex-start;border-radius:999px;padding:3px 9px; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    font-size:10px;font-style:normal;font-weight:760;background:#e3eef9;color:#245c94;} /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+.support-ticket-state.state-aberto {background:#fff0d4;color:#805b09;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket-state.state-respondido {background:#def5eb;color:#116f56;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket-state.state-fechado {background:#e8e8ec;color:#59626d;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket-detail {padding:14px 0 0;overflow-wrap:anywhere;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-description {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.62;font-size:14px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-download {display:inline-flex;margin:12px 0;background:var(--support-tint);color:var(--support-blue); /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    text-decoration:none;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:700;} /* Define propriedade visual ou de layout por meio da propriedade CSS text-decoration. */
+.support-answer {background:#eef6fe;border-left:3px solid var(--support-blue);border-radius:9px; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    padding:12px 14px;margin:12px 0;overflow-wrap:anywhere;} /* Define espaçamento interno por meio da propriedade CSS padding. */
+.support-answer strong {font-size:12px;color:var(--support-blue);} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-answer p {margin:6px 0;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-actions {display:flex;flex-wrap:wrap;gap:9px;align-items:center;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-actions .support-secondary {margin-top:17px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-floating-help {position:fixed;right:22px;bottom:25px;z-index:90;display:inline-flex; /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    gap:9px;align-items:center;background:var(--support-blue);color:white;border-radius:999px; /* Define espaçamento entre itens por meio da propriedade CSS gap. */
+    box-shadow:0 10px 28px rgba(0,66,124,.24);padding:13px 19px;text-decoration:none; /* Define sombra por meio da propriedade CSS box-shadow. */
+    font-weight:780;font-size:14px;} /* Define peso tipográfico por meio da propriedade CSS font-weight. */
+.support-floating-help:hover {background:var(--support-blue-strong);} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-floating-help svg {width:21px;height:21px;stroke:currentColor;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-admin-view :focus-visible,.support-page :focus-visible,.support-floating-help:focus-visible { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    outline:3px solid #efb332;outline-offset:3px;} /* Define propriedade visual ou de layout por meio da propriedade CSS outline. */
+@media(max-width:1000px){.support-columns,.support-admin-grid{grid-template-columns:1fr;} /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+    .support-ticket-list{max-height:none;}} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+@media(max-width:550px){.support-header{padding:16px 17px;}.support-main{padding:4px 12px 35px;} /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+    .support-panel{border-radius:15px;}.support-hero,.support-admin-head{border-radius:17px;} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-admin-view{padding:10px 9px 24px;}.support-floating-help{bottom:15px;right:12px;}} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+@media(prefers-reduced-motion:reduce){.support-primary,.support-secondary,.support-ticket{transition:none;}} /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
 
 /*
  * Refinamento mobile-first da Central de Suporte:
@@ -106,72 +106,72 @@
  * - Os controles possuem alvos táteis confortáveis, inclusive no teclado virtual.
  * As regras são aditivas: no desktop os dois painéis continuam visíveis.
  */
-.support-mobile-tabs, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-mobile-message, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-mobile-tabs, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-mobile-message, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .support-mobile-back { display: none; } /* Controles próprios de telas pequenas. */
 .support-detail-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; } /* Cabeçalho da resposta. */
 .support-file-preview { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; margin-top: 8px; border: 1px solid var(--support-line); border-radius: 12px; background: #eff7ff; font-size: 13px; color: #254c70; overflow-wrap: anywhere; } /* Mostra nome e tamanho do anexo. */
 .support-file-preview[hidden] { display: none !important; } /* O botão Remover não aparece sem arquivo. */
 .support-clear-file { min-height: 42px; padding: 8px 12px; border: 1px solid #b2cce4; background: #fff; color: var(--support-blue); border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; } /* Retira seleção sem enviar. */
 .support-counter { text-align: right; font-size: 12px; color: var(--support-muted); margin-top: 5px; } /* Comunica os caracteres ainda disponíveis. */
-.support-panel :is(input, select, textarea, button):focus-visible, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel :is(input, select, textarea, button):focus-visible, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .support-mobile-tab:focus-visible { outline: 3px solid #e4b032; outline-offset: 2px; } /* Foco visível também em Android com teclado. */
 .support-page [hidden], .support-admin-view [hidden] { display: none !important; } /* Respeita os estados sem expor dados ocultos. */
 .support-mobile-panels > * { min-width: 0; } /* Impede largura mínima automática que estourava o grid. */
-.support-ticket small, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-ticket strong, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-panel p, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket small, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-ticket strong, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-panel p, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .support-panel .support-download { overflow-wrap: anywhere; } /* Acomoda e-mails e anexos com nomes longos. */
 
-@media (max-width: 767px) { /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+@media (max-width: 767px) { /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
     /* A navegação torna-se uma barra segmentada compacta, sem scroll horizontal. */
     .support-mobile-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; position: sticky; top: 8px; z-index: 20; padding: 6px; margin: 12px 0 8px; border: 1px solid #d2e3f3; border-radius: 15px; background: rgba(245,250,255,.98); box-shadow: 0 6px 16px rgba(16,65,103,.08); scroll-margin-top: 12px; } /* Abas permanecem acessíveis durante leitura. */
     .support-mobile-tab { min-height: 48px; padding: 10px 5px; border: 0; border-radius: 11px; background: transparent; color: #49627a; font: inherit; font-size: 13px; font-weight: 750; text-align: center; cursor: pointer; } /* Alvos de pelo menos 48 px. */
     .support-mobile-tab[aria-pressed="true"] { color: #fff; background: var(--support-blue); box-shadow: 0 3px 9px rgba(0,69,133,.2); } /* Mostra qual área está ativa. */
     .support-mobile-message:not(:empty) { display: block; padding: 11px 13px; margin: 8px 0; border-radius: 12px; background: #edf8f4; color: #175f4d; font-size: 13px; font-weight: 650; overflow-wrap: anywhere; } /* Confirmações ficam visíveis mesmo após trocar de painel. */
     .support-mobile-message.is-error { color: #943044; background: #fff0f0; } /* Falhas são diferenciadas de sucesso. */
-    .support-mobile-panels[data-mobile-view="create"] .support-history-pane, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-mobile-panels[data-mobile-view="history"] .support-create-pane, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-mobile-panels[data-mobile-view="inbox"] .support-detail-pane, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-mobile-panels[data-mobile-view="create"] .support-history-pane, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-mobile-panels[data-mobile-view="history"] .support-create-pane, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-mobile-panels[data-mobile-view="inbox"] .support-detail-pane, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
     .support-mobile-panels[data-mobile-view="detail"] .support-inbox-pane { display: none !important; } /* Apenas uma área por vez no celular. */
     .support-columns, .support-admin-grid { display: block; width: 100%; max-width: 100%; min-width: 0; } /* Não usar duas colunas estreitas. */
     .support-main { padding: 4px 12px calc(32px + env(safe-area-inset-bottom, 0px)); max-width: 100%; box-sizing: border-box; } /* Respeita barra de gestos inferior. */
     .support-admin-view { box-sizing: border-box; max-width: 100%; width: 100%; padding: 9px 10px calc(26px + env(safe-area-inset-bottom, 0px)); } /* Reaproveita a coluna disponível do painel ADM. */
     .support-header { padding: 14px 13px; align-items: flex-start; gap: 10px; } /* A marca e os atalhos cabem em celular estreito. */
-    .support-top-links { justify-content: flex-end; gap: 8px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-top-links { justify-content: flex-end; gap: 8px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
     .support-top-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; padding: 0 5px; } /* Links também são fáceis de tocar. */
     .support-hero, .support-admin-head { padding: 21px 18px; margin-bottom: 10px; border-radius: 16px; } /* Cabeçalho reduzido deixa o formulário mais próximo. */
     .support-hero h1, .support-admin-head h1 { font-size: clamp(25px, 7vw, 34px); } /* Tipografia proporcional. */
     .support-hero p, .support-admin-head p { line-height: 1.55; margin-bottom: 0; } /* Menos altura sem perder legibilidade. */
     .support-panel { padding: 17px 15px; border-radius: 16px; min-width: 0; } /* Cartão inteiro ocupa a largura. */
-    .support-panel h2 { font-size: 19px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-panel h2 { font-size: 19px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
     .support-panel input[type="search"], .support-panel input[type="file"], .support-panel textarea, .support-panel select { font-size: 16px; min-height: 48px; line-height: 1.45; border-radius: 12px; } /* 16 px evita zoom automático em iOS. */
     .support-panel textarea { min-height: 170px; } /* Área de descrição confortável no celular. */
-    .support-panel label { margin-top: 16px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-panel label { margin-top: 16px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
     .support-primary, .support-secondary { min-height: 48px; } /* Botões acessíveis a toque. */
-    .support-panel form > .support-primary, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-panel form > button[type="submit"], /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-panel form > .support-primary, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-panel form > button[type="submit"], /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
     .support-actions .support-primary, .support-actions .support-secondary { width: 100%; box-sizing: border-box; margin-top: 8px; } /* Envio/encerramento não disputam a largura. */
     .support-actions { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); } /* Ações ADM em sequência vertical. */
     .support-ticket-list { max-height: none; overflow: visible; } /* Evita rolagem dentro de rolagem. */
     .support-ticket { min-height: 82px; padding: 14px; } /* Cada chamado é um cartão com área de toque generosa. */
-    .support-ticket-state { font-size: 11px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-detail-head { align-items: flex-start; flex-direction: column; gap: 4px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-ticket-state { font-size: 11px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-detail-head { align-items: flex-start; flex-direction: column; gap: 4px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
     .support-mobile-back { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-bottom: 5px; } /* Volta à caixa ADM sem usar botão físico. */
-    .support-download { max-width: 100%; box-sizing: border-box; min-height: 48px; align-items: center; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-answer { padding: 13px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-file-preview { align-items: flex-start; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-download { max-width: 100%; box-sizing: border-box; min-height: 48px; align-items: center; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-answer { padding: 13px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-file-preview { align-items: flex-start; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
     .support-floating-help { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: 12px; min-height: 48px; padding: 11px 16px; box-sizing: border-box; } /* Ajuda não colide com a barra de gestos Android. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-@media (max-width: 360px) { /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
-    .support-header { flex-wrap: wrap; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-top-links { width: 100%; justify-content: flex-start; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-mobile-tab { font-size: 12px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-panel { padding: 15px 12px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-@media (prefers-reduced-motion: reduce) { /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+} /* Fecha o bloco atual de estilos CSS. */
+@media (max-width: 360px) { /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+    .support-header { flex-wrap: wrap; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-top-links { width: 100%; justify-content: flex-start; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-mobile-tab { font-size: 12px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-panel { padding: 15px 12px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+} /* Fecha o bloco atual de estilos CSS. */
+@media (prefers-reduced-motion: reduce) { /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
     .support-mobile-tab, .support-floating-help { transition: none; scroll-behavior: auto; } /* Evita animações excessivas. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+} /* Fecha o bloco atual de estilos CSS. */
 
 /*
  * Navegação de detalhes no celular.
@@ -179,17 +179,17 @@
  * imediatamente acessível, e "Voltar aos meus chamados" restaura a lista.
  * No desktop, lista e detalhe continuam visíveis simultaneamente.
  */
-.support-history-back { display: none; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-history-back { display: none; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 
-@media (max-width: 767px) { /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
-    .support-history-pane[data-support-history-view="detail"] [data-support-history-overview] { display: none; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-history-pane[data-support-history-view="detail"] .support-history-back:not([hidden]) { display: inline-flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; margin: 0 0 10px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-history-pane[data-support-history-view="detail"] [data-support-detail] { padding-top: 2px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-admin-view .support-actions { position: sticky; bottom: env(safe-area-inset-bottom, 0px); z-index: 10; padding: 10px 0 calc(8px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--support-line); background: linear-gradient(to bottom, rgba(255,255,255,.96), #fff 36%); } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-admin-view .support-panel textarea { scroll-margin-bottom: 150px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-admin-view .support-panel select { width: 100%; min-height: 48px; font-size: 16px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .support-admin-view .support-counter { padding-right: 3px; } /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+@media (max-width: 767px) { /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+    .support-history-pane[data-support-history-view="detail"] [data-support-history-overview] { display: none; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-history-pane[data-support-history-view="detail"] .support-history-back:not([hidden]) { display: inline-flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; margin: 0 0 10px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-history-pane[data-support-history-view="detail"] [data-support-detail] { padding-top: 2px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-admin-view .support-actions { position: sticky; bottom: env(safe-area-inset-bottom, 0px); z-index: 10; padding: 10px 0 calc(8px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--support-line); background: linear-gradient(to bottom, rgba(255,255,255,.96), #fff 36%); } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-admin-view .support-panel textarea { scroll-margin-bottom: 150px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-admin-view .support-panel select { width: 100%; min-height: 48px; font-size: 16px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-admin-view .support-counter { padding-right: 3px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+} /* Fecha o bloco atual de estilos CSS. */
 
 /* A seleção de arquivo usa textos do idioma da conta, não os rótulos nativos do navegador. */
 .support-panel input.support-file-native { position:absolute; width:1px; height:1px; padding:0; border:0; opacity:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } /* Mantém acesso por teclado e leitor de tela. */
@@ -200,229 +200,229 @@
 .support-panel input.support-file-native:focus-visible + .support-file-picker { outline:3px solid #478cc0; outline-offset:2px; } /* Mantém foco visível para acessibilidade. */
 
 /* Atendimento administrativo: estado de migração pendente e cabeçalho compacto. */
-.dashboard-shell.page-suporte .support-setup-notice { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    display: grid; /* Explicação DevIN: Define modo de layout por meio da propriedade CSS display. */
-    gap: 11px; /* Explicação DevIN: Define espaçamento entre itens por meio da propriedade CSS gap. */
-    padding: 18px; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-    border: 1px solid #e4c9a3; /* Explicação DevIN: Define borda por meio da propriedade CSS border. */
-    border-radius: 14px; /* Explicação DevIN: Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
-    background: #fff9ef; /* Explicação DevIN: Define fundo por meio da propriedade CSS background. */
-    color: #654719; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-.dashboard-shell.page-suporte .support-setup-notice h3 { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    margin: 0; /* Explicação DevIN: Define espaçamento externo por meio da propriedade CSS margin. */
-    color: #754e12; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-    font-size: 16px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-    line-height: 1.3; /* Explicação DevIN: Define altura de linha por meio da propriedade CSS line-height. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-.dashboard-shell.page-suporte .support-setup-notice p { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    margin: 0; /* Explicação DevIN: Define espaçamento externo por meio da propriedade CSS margin. */
-    color: #73592f; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-    font-size: 13px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-    line-height: 1.6; /* Explicação DevIN: Define altura de linha por meio da propriedade CSS line-height. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-.dashboard-shell.page-suporte .support-setup-actions { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    display: flex; /* Explicação DevIN: Define modo de layout por meio da propriedade CSS display. */
-    flex-wrap: wrap; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS flex-wrap. */
-    align-items: center; /* Explicação DevIN: Define alinhamento transversal por meio da propriedade CSS align-items. */
-    gap: 10px; /* Explicação DevIN: Define espaçamento entre itens por meio da propriedade CSS gap. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-.dashboard-shell.page-suporte .support-setup-actions .support-secondary { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    display: inline-flex; /* Explicação DevIN: Define modo de layout por meio da propriedade CSS display. */
-    align-items: center; /* Explicação DevIN: Define alinhamento transversal por meio da propriedade CSS align-items. */
-    justify-content: center; /* Explicação DevIN: Define distribuição dos itens por meio da propriedade CSS justify-content. */
-    text-decoration: none; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS text-decoration. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-@media (max-width: 767px) { /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
-    .dashboard-shell.page-suporte .support-admin-view { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        padding: 10px 12px calc(28px + env(safe-area-inset-bottom, 0px)); /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-admin-head { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        padding: 21px 19px; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-        margin-bottom: 12px; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
-        border-radius: 18px; /* Explicação DevIN: Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-admin-head h1 { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        margin: 7px 0 10px; /* Explicação DevIN: Define espaçamento externo por meio da propriedade CSS margin. */
-        font-size: clamp(25px, 6.3vw, 33px); /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-        line-height: 1.14; /* Explicação DevIN: Define altura de linha por meio da propriedade CSS line-height. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-admin-head p { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        margin: 0 0 15px; /* Explicação DevIN: Define espaçamento externo por meio da propriedade CSS margin. */
-        font-size: 13px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-        line-height: 1.55; /* Explicação DevIN: Define altura de linha por meio da propriedade CSS line-height. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-status-row { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        gap: 10px; /* Explicação DevIN: Define espaçamento entre itens por meio da propriedade CSS gap. */
-        justify-content: space-between; /* Explicação DevIN: Define distribuição dos itens por meio da propriedade CSS justify-content. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-status-row > span { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        flex: 1 1 145px; /* Explicação DevIN: Define comportamento de flexibilidade por meio da propriedade CSS flex. */
-        min-width: 0; /* Explicação DevIN: Define largura mínima por meio da propriedade CSS min-width. */
-        font-size: 12px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-        line-height: 1.4; /* Explicação DevIN: Define altura de linha por meio da propriedade CSS line-height. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-status-row .support-secondary { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        margin: 0; /* Explicação DevIN: Define espaçamento externo por meio da propriedade CSS margin. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-admin-grid { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        min-width: 0; /* Explicação DevIN: Define largura mínima por meio da propriedade CSS min-width. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-admin-grid .support-panel { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        padding: 19px 17px; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-mobile-tabs { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        margin: 10px 0 12px; /* Explicação DevIN: Define espaçamento externo por meio da propriedade CSS margin. */
-        top: 6px; /* Explicação DevIN: Define distância em relação à borda superior por meio da propriedade CSS top. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-setup-actions { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        flex-direction: column; /* Explicação DevIN: Define direção dos itens por meio da propriedade CSS flex-direction. */
-        align-items: stretch; /* Explicação DevIN: Define alinhamento transversal por meio da propriedade CSS align-items. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-setup-actions > * { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        width: 100%; /* Explicação DevIN: Define largura por meio da propriedade CSS width. */
-        box-sizing: border-box; /* Explicação DevIN: Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+.dashboard-shell.page-suporte .support-setup-notice { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: grid; /* Define modo de layout por meio da propriedade CSS display. */
+    gap: 11px; /* Define espaçamento entre itens por meio da propriedade CSS gap. */
+    padding: 18px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    border: 1px solid #e4c9a3; /* Define borda por meio da propriedade CSS border. */
+    border-radius: 14px; /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+    background: #fff9ef; /* Define fundo por meio da propriedade CSS background. */
+    color: #654719; /* Define cor do texto por meio da propriedade CSS color. */
+} /* Fecha o bloco atual de estilos CSS. */
+.dashboard-shell.page-suporte .support-setup-notice h3 { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    margin: 0; /* Define espaçamento externo por meio da propriedade CSS margin. */
+    color: #754e12; /* Define cor do texto por meio da propriedade CSS color. */
+    font-size: 16px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+    line-height: 1.3; /* Define altura de linha por meio da propriedade CSS line-height. */
+} /* Fecha o bloco atual de estilos CSS. */
+.dashboard-shell.page-suporte .support-setup-notice p { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    margin: 0; /* Define espaçamento externo por meio da propriedade CSS margin. */
+    color: #73592f; /* Define cor do texto por meio da propriedade CSS color. */
+    font-size: 13px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+    line-height: 1.6; /* Define altura de linha por meio da propriedade CSS line-height. */
+} /* Fecha o bloco atual de estilos CSS. */
+.dashboard-shell.page-suporte .support-setup-actions { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: flex; /* Define modo de layout por meio da propriedade CSS display. */
+    flex-wrap: wrap; /* Define propriedade visual ou de layout por meio da propriedade CSS flex-wrap. */
+    align-items: center; /* Define alinhamento transversal por meio da propriedade CSS align-items. */
+    gap: 10px; /* Define espaçamento entre itens por meio da propriedade CSS gap. */
+} /* Fecha o bloco atual de estilos CSS. */
+.dashboard-shell.page-suporte .support-setup-actions .support-secondary { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: inline-flex; /* Define modo de layout por meio da propriedade CSS display. */
+    align-items: center; /* Define alinhamento transversal por meio da propriedade CSS align-items. */
+    justify-content: center; /* Define distribuição dos itens por meio da propriedade CSS justify-content. */
+    text-decoration: none; /* Define propriedade visual ou de layout por meio da propriedade CSS text-decoration. */
+} /* Fecha o bloco atual de estilos CSS. */
+@media (max-width: 767px) { /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+    .dashboard-shell.page-suporte .support-admin-view { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        padding: 10px 12px calc(28px + env(safe-area-inset-bottom, 0px)); /* Define espaçamento interno por meio da propriedade CSS padding. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-admin-head { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        padding: 21px 19px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+        margin-bottom: 12px; /* Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
+        border-radius: 18px; /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-admin-head h1 { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        margin: 7px 0 10px; /* Define espaçamento externo por meio da propriedade CSS margin. */
+        font-size: clamp(25px, 6.3vw, 33px); /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+        line-height: 1.14; /* Define altura de linha por meio da propriedade CSS line-height. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-admin-head p { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        margin: 0 0 15px; /* Define espaçamento externo por meio da propriedade CSS margin. */
+        font-size: 13px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+        line-height: 1.55; /* Define altura de linha por meio da propriedade CSS line-height. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-status-row { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        gap: 10px; /* Define espaçamento entre itens por meio da propriedade CSS gap. */
+        justify-content: space-between; /* Define distribuição dos itens por meio da propriedade CSS justify-content. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-status-row > span { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        flex: 1 1 145px; /* Define comportamento de flexibilidade por meio da propriedade CSS flex. */
+        min-width: 0; /* Define largura mínima por meio da propriedade CSS min-width. */
+        font-size: 12px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+        line-height: 1.4; /* Define altura de linha por meio da propriedade CSS line-height. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-status-row .support-secondary { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        margin: 0; /* Define espaçamento externo por meio da propriedade CSS margin. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-admin-grid { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        min-width: 0; /* Define largura mínima por meio da propriedade CSS min-width. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-admin-grid .support-panel { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        padding: 19px 17px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-mobile-tabs { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        margin: 10px 0 12px; /* Define espaçamento externo por meio da propriedade CSS margin. */
+        top: 6px; /* Define distância em relação à borda superior por meio da propriedade CSS top. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-setup-actions { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        flex-direction: column; /* Define direção dos itens por meio da propriedade CSS flex-direction. */
+        align-items: stretch; /* Define alinhamento transversal por meio da propriedade CSS align-items. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-setup-actions > * { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        width: 100%; /* Define largura por meio da propriedade CSS width. */
+        box-sizing: border-box; /* Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
+    } /* Fecha o bloco atual de estilos CSS. */
+} /* Fecha o bloco atual de estilos CSS. */
 
 
 /* Layout mobile apenas para a página Suporte ADM. */
-@media (max-width: 767px) { /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
-    .dashboard-shell.page-suporte { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        box-sizing: border-box; /* Explicação DevIN: Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
-        grid-template-columns: minmax(0, 1fr); /* Explicação DevIN: Define colunas da grade por meio da propriedade CSS grid-template-columns. */
-        grid-auto-rows: max-content; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS grid-auto-rows. */
-        width: 100%; /* Explicação DevIN: Define largura por meio da propriedade CSS width. */
-        max-width: 100%; /* Explicação DevIN: Define largura máxima por meio da propriedade CSS max-width. */
-        height: auto; /* Explicação DevIN: Define altura por meio da propriedade CSS height. */
-        overflow: visible; /* Explicação DevIN: Define tratamento de conteúdo excedente por meio da propriedade CSS overflow. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte > .sidebar, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-    .dashboard-shell.page-suporte > .lista-area { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        box-sizing: border-box; /* Explicação DevIN: Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
-        grid-column: 1 / -1; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS grid-column. */
-        width: 100%; /* Explicação DevIN: Define largura por meio da propriedade CSS width. */
-        max-width: 100%; /* Explicação DevIN: Define largura máxima por meio da propriedade CSS max-width. */
-        min-width: 0; /* Explicação DevIN: Define largura mínima por meio da propriedade CSS min-width. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte > .lista-area { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        height: auto; /* Explicação DevIN: Define altura por meio da propriedade CSS height. */
-        min-height: 0; /* Explicação DevIN: Define altura mínima por meio da propriedade CSS min-height. */
-        padding: 8px 10px 28px; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-        overflow: visible; /* Explicação DevIN: Define tratamento de conteúdo excedente por meio da propriedade CSS overflow. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-admin-view { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        padding: 8px 0 calc(22px + env(safe-area-inset-bottom, 0px)); /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-        min-width: 0; /* Explicação DevIN: Define largura mínima por meio da propriedade CSS min-width. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-admin-grid { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        display: block; /* Explicação DevIN: Define modo de layout por meio da propriedade CSS display. */
-        min-width: 0; /* Explicação DevIN: Define largura mínima por meio da propriedade CSS min-width. */
-        width: 100%; /* Explicação DevIN: Define largura por meio da propriedade CSS width. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
- /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */ /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */ /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */ /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */ /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */ /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+@media (max-width: 767px) { /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+    .dashboard-shell.page-suporte { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        box-sizing: border-box; /* Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
+        grid-template-columns: minmax(0, 1fr); /* Define colunas da grade por meio da propriedade CSS grid-template-columns. */
+        grid-auto-rows: max-content; /* Define propriedade visual ou de layout por meio da propriedade CSS grid-auto-rows. */
+        width: 100%; /* Define largura por meio da propriedade CSS width. */
+        max-width: 100%; /* Define largura máxima por meio da propriedade CSS max-width. */
+        height: auto; /* Define altura por meio da propriedade CSS height. */
+        overflow: visible; /* Define tratamento de conteúdo excedente por meio da propriedade CSS overflow. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte > .sidebar, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .dashboard-shell.page-suporte > .lista-area { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        box-sizing: border-box; /* Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
+        grid-column: 1 / -1; /* Define propriedade visual ou de layout por meio da propriedade CSS grid-column. */
+        width: 100%; /* Define largura por meio da propriedade CSS width. */
+        max-width: 100%; /* Define largura máxima por meio da propriedade CSS max-width. */
+        min-width: 0; /* Define largura mínima por meio da propriedade CSS min-width. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte > .lista-area { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        height: auto; /* Define altura por meio da propriedade CSS height. */
+        min-height: 0; /* Define altura mínima por meio da propriedade CSS min-height. */
+        padding: 8px 10px 28px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+        overflow: visible; /* Define tratamento de conteúdo excedente por meio da propriedade CSS overflow. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-admin-view { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        padding: 8px 0 calc(22px + env(safe-area-inset-bottom, 0px)); /* Define espaçamento interno por meio da propriedade CSS padding. */
+        min-width: 0; /* Define largura mínima por meio da propriedade CSS min-width. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-admin-grid { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        display: block; /* Define modo de layout por meio da propriedade CSS display. */
+        min-width: 0; /* Define largura mínima por meio da propriedade CSS min-width. */
+        width: 100%; /* Define largura por meio da propriedade CSS width. */
+    } /* Fecha o bloco atual de estilos CSS. */
+ /* Fecha o bloco atual de estilos CSS. */ /* Fecha o bloco atual de estilos CSS. */ /* Fecha o bloco atual de estilos CSS. */ /* Fecha o bloco atual de estilos CSS. */ /* Fecha o bloco atual de estilos CSS. */ /* Fecha o bloco atual de estilos CSS. */
+} /* Fecha o bloco atual de estilos CSS. */
 
 /* Responsável principal e transferência explícita no atendimento administrativo. */
-.support-admin-view .support-representative-panel { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    box-sizing:border-box;display:grid;gap:9px;width:100%;min-width:0; /* Explicação DevIN: Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
-    padding:15px;margin:12px 0 18px;border:1px solid #bad3e9; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-    background:#f2f8fe;border-radius:13px;color:#1b527b; /* Explicação DevIN: Define fundo por meio da propriedade CSS background. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-.support-admin-view .support-representative-panel strong {font-size:14px;overflow-wrap:anywhere} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-admin-view .support-representative-panel p {margin:0;font-size:12px;line-height:1.55} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.support-admin-view .support-representative-panel button { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    min-height:44px;max-width:100%;justify-self:start;margin:0; /* Explicação DevIN: Define altura mínima por meio da propriedade CSS min-height. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-.support-admin-view .support-representative-hint { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    color:#315c7b;font-size:12px;line-height:1.4;overflow-wrap:anywhere; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-@media (max-width:767px) { /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
-    .dashboard-shell.page-suporte .support-representative-panel { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        padding:12px;gap:10px;border-radius:12px; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-    .dashboard-shell.page-suporte .support-representative-panel button { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-        min-height:48px;width:100%;justify-self:stretch;white-space:normal; /* Explicação DevIN: Define altura mínima por meio da propriedade CSS min-height. */
-    } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+.support-admin-view .support-representative-panel { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    box-sizing:border-box;display:grid;gap:9px;width:100%;min-width:0; /* Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
+    padding:15px;margin:12px 0 18px;border:1px solid #bad3e9; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    background:#f2f8fe;border-radius:13px;color:#1b527b; /* Define fundo por meio da propriedade CSS background. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-admin-view .support-representative-panel strong {font-size:14px;overflow-wrap:anywhere} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-admin-view .support-representative-panel p {margin:0;font-size:12px;line-height:1.55} /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-admin-view .support-representative-panel button { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    min-height:44px;max-width:100%;justify-self:start;margin:0; /* Define altura mínima por meio da propriedade CSS min-height. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-admin-view .support-representative-hint { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    color:#315c7b;font-size:12px;line-height:1.4;overflow-wrap:anywhere; /* Define cor do texto por meio da propriedade CSS color. */
+} /* Fecha o bloco atual de estilos CSS. */
+@media (max-width:767px) { /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+    .dashboard-shell.page-suporte .support-representative-panel { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        padding:12px;gap:10px;border-radius:12px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    } /* Fecha o bloco atual de estilos CSS. */
+    .dashboard-shell.page-suporte .support-representative-panel button { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+        min-height:48px;width:100%;justify-self:stretch;white-space:normal; /* Define altura mínima por meio da propriedade CSS min-height. */
+    } /* Fecha o bloco atual de estilos CSS. */
+} /* Fecha o bloco atual de estilos CSS. */
 
 /* Support attachment preview: keep the entire screenshot visible at every width. */
-.support-attachment {
-    display: grid;
-    gap: 8px;
-    justify-items: start;
-    min-width: 0;
-    max-width: 100%;
-    margin: 12px 0 18px;
-}
-.support-image-thumb {
-    display: block;
-    width: min(100%, 320px);
-    max-width: 100%;
-    min-width: 0;
-    padding: 6px;
-    border: 1px solid #a4b7ce;
-    border-radius: 10px;
-    background: #f1f5f9;
-    cursor: zoom-in;
-}
-.support-image-thumb[hidden], .support-image-full[hidden], .support-image-viewer [hidden] {
-    display: none !important;
-}
-.support-image-thumbnail {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 220px;
-    object-fit: contain;
-}
-.support-image-thumb:focus-visible, .support-image-viewer button:focus-visible, .support-image-viewer a:focus-visible {
-    outline: 3px solid #1769ac;
-    outline-offset: 3px;
-}
-.support-image-viewer {
-    box-sizing: border-box;
-    width: min(960px, calc(100% - 24px));
-    max-width: calc(100% - 24px);
-    max-height: calc(100vh - 24px);
-    max-height: calc(100dvh - 24px);
-    margin: auto;
-    padding: 12px;
-    overflow: auto;
-    color: #18334e;
-    background: #fff;
-    border: 1px solid #a4b7ce;
-    border-radius: 12px;
-}
-.support-image-viewer::backdrop { background: rgba(10, 20, 35, .78); }
-.support-image-viewer[open] {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-.support-image-viewer-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    flex-shrink: 0;
-}
-.support-image-viewer-head button { min-height: 44px; }
-.support-image-full {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    max-height: calc(100vh - 150px);
-    max-height: calc(100dvh - 150px);
-    object-fit: contain;
-}
-.support-image-viewer .support-download, .support-attachment .support-download {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-@media (max-width: 767px) {
-    .support-image-viewer { padding: 10px; }
-    .support-image-thumbnail { max-height: 190px; }
-}
+.support-attachment { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: grid; /* Define modo de layout por meio da propriedade CSS display. */
+    gap: 8px; /* Define espaçamento entre itens por meio da propriedade CSS gap. */
+    justify-items: start; /* Define propriedade visual ou de layout por meio da propriedade CSS justify-items. */
+    min-width: 0; /* Define largura mínima por meio da propriedade CSS min-width. */
+    max-width: 100%; /* Define largura máxima por meio da propriedade CSS max-width. */
+    margin: 12px 0 18px; /* Define espaçamento externo por meio da propriedade CSS margin. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-image-thumb { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: block; /* Define modo de layout por meio da propriedade CSS display. */
+    width: min(100%, 320px); /* Define largura por meio da propriedade CSS width. */
+    max-width: 100%; /* Define largura máxima por meio da propriedade CSS max-width. */
+    min-width: 0; /* Define largura mínima por meio da propriedade CSS min-width. */
+    padding: 6px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    border: 1px solid #a4b7ce; /* Define borda por meio da propriedade CSS border. */
+    border-radius: 10px; /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+    background: #f1f5f9; /* Define fundo por meio da propriedade CSS background. */
+    cursor: zoom-in; /* Define aparência do cursor por meio da propriedade CSS cursor. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-image-thumb[hidden], .support-image-full[hidden], .support-image-viewer [hidden] { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: none !important; /* Define modo de layout por meio da propriedade CSS display. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-image-thumbnail { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: block; /* Define modo de layout por meio da propriedade CSS display. */
+    width: 100%; /* Define largura por meio da propriedade CSS width. */
+    height: auto; /* Define altura por meio da propriedade CSS height. */
+    max-height: 220px; /* Define altura máxima por meio da propriedade CSS max-height. */
+    object-fit: contain; /* Define propriedade visual ou de layout por meio da propriedade CSS object-fit. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-image-thumb:focus-visible, .support-image-viewer button:focus-visible, .support-image-viewer a:focus-visible { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    outline: 3px solid #1769ac; /* Define propriedade visual ou de layout por meio da propriedade CSS outline. */
+    outline-offset: 3px; /* Define propriedade visual ou de layout por meio da propriedade CSS outline-offset. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-image-viewer { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    box-sizing: border-box; /* Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
+    width: min(960px, calc(100% - 24px)); /* Define largura por meio da propriedade CSS width. */
+    max-width: calc(100% - 24px); /* Define largura máxima por meio da propriedade CSS max-width. */
+    max-height: calc(100vh - 24px); /* Define altura máxima por meio da propriedade CSS max-height. */
+    max-height: calc(100dvh - 24px); /* Define altura máxima por meio da propriedade CSS max-height. */
+    margin: auto; /* Define espaçamento externo por meio da propriedade CSS margin. */
+    padding: 12px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    overflow: auto; /* Define tratamento de conteúdo excedente por meio da propriedade CSS overflow. */
+    color: #18334e; /* Define cor do texto por meio da propriedade CSS color. */
+    background: #fff; /* Define fundo por meio da propriedade CSS background. */
+    border: 1px solid #a4b7ce; /* Define borda por meio da propriedade CSS border. */
+    border-radius: 12px; /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-image-viewer::backdrop { background: rgba(10, 20, 35, .78); } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-image-viewer[open] { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: flex; /* Define modo de layout por meio da propriedade CSS display. */
+    flex-direction: column; /* Define direção dos itens por meio da propriedade CSS flex-direction. */
+    gap: 10px; /* Define espaçamento entre itens por meio da propriedade CSS gap. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-image-viewer-head { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: flex; /* Define modo de layout por meio da propriedade CSS display. */
+    align-items: center; /* Define alinhamento transversal por meio da propriedade CSS align-items. */
+    justify-content: space-between; /* Define distribuição dos itens por meio da propriedade CSS justify-content. */
+    gap: 8px; /* Define espaçamento entre itens por meio da propriedade CSS gap. */
+    flex-wrap: wrap; /* Define propriedade visual ou de layout por meio da propriedade CSS flex-wrap. */
+    flex-shrink: 0; /* Define propriedade visual ou de layout por meio da propriedade CSS flex-shrink. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-image-viewer-head button { min-height: 44px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.support-image-full { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: block; /* Define modo de layout por meio da propriedade CSS display. */
+    width: 100%; /* Define largura por meio da propriedade CSS width. */
+    height: auto; /* Define altura por meio da propriedade CSS height. */
+    min-height: 0; /* Define altura mínima por meio da propriedade CSS min-height. */
+    max-height: calc(100vh - 150px); /* Define altura máxima por meio da propriedade CSS max-height. */
+    max-height: calc(100dvh - 150px); /* Define altura máxima por meio da propriedade CSS max-height. */
+    object-fit: contain; /* Define propriedade visual ou de layout por meio da propriedade CSS object-fit. */
+} /* Fecha o bloco atual de estilos CSS. */
+.support-image-viewer .support-download, .support-attachment .support-download { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    max-width: 100%; /* Define largura máxima por meio da propriedade CSS max-width. */
+    overflow-wrap: anywhere; /* Define quebra de texto longo por meio da propriedade CSS overflow-wrap. */
+} /* Fecha o bloco atual de estilos CSS. */
+@media (max-width: 767px) { /* Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
+    .support-image-viewer { padding: 10px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+    .support-image-thumbnail { max-height: 190px; } /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+} /* Fecha o bloco atual de estilos CSS. */

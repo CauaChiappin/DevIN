@@ -1,4 +1,4 @@
-<?php // Explicação DevIN: Abre código PHP interpretado no servidor.
+<?php // Abre código PHP interpretado no servidor.
 /**
  * REVISÃO DETALHADA DEVIN — php/politica_privacidade.php
  * Finalidade: politica privacidade.
@@ -9,4 +9,4 @@
  */
 
 // Serve a versão HTML estática da política através da rota amigável em PHP.
-readfile(__DIR__ . '/../html/politica_privacidade.html'); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+readfile(__DIR__ . '/../html/politica_privacidade.html'); // Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.

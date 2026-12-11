@@ -8,111 +8,111 @@
  */
 
 * {
-    margin: 0; /* Explicação DevIN: Define espaçamento externo por meio da propriedade CSS margin. */
-    padding: 0; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-    box-sizing: border-box; /* Explicação DevIN: Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Explicação DevIN: Define família tipográfica por meio da propriedade CSS font-family. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+    margin: 0; /* Define espaçamento externo por meio da propriedade CSS margin. */
+    padding: 0; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    box-sizing: border-box; /* Define cálculo das dimensões por meio da propriedade CSS box-sizing. */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define família tipográfica por meio da propriedade CSS font-family. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-body { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+body { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
     background-color: #f8f6f0; /* Fundo off-white idêntico à imagem */
-    height: 100vh; /* Explicação DevIN: Define altura por meio da propriedade CSS height. */
-    display: flex; /* Explicação DevIN: Define modo de layout por meio da propriedade CSS display. */
-    flex-direction: column; /* Explicação DevIN: Define direção dos itens por meio da propriedade CSS flex-direction. */
-    justify-content: center; /* Explicação DevIN: Define distribuição dos itens por meio da propriedade CSS justify-content. */
-    align-items: center; /* Explicação DevIN: Define alinhamento transversal por meio da propriedade CSS align-items. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+    height: 100vh; /* Define altura por meio da propriedade CSS height. */
+    display: flex; /* Define modo de layout por meio da propriedade CSS display. */
+    flex-direction: column; /* Define direção dos itens por meio da propriedade CSS flex-direction. */
+    justify-content: center; /* Define distribuição dos itens por meio da propriedade CSS justify-content. */
+    align-items: center; /* Define alinhamento transversal por meio da propriedade CSS align-items. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-.card { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    background: #ffffff; /* Explicação DevIN: Define fundo por meio da propriedade CSS background. */
-    padding: 40px; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-    border-radius: 24px; /* Explicação DevIN: Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
-    width: 100%; /* Explicação DevIN: Define largura por meio da propriedade CSS width. */
-    max-width: 400px; /* Explicação DevIN: Define largura máxima por meio da propriedade CSS max-width. */
-    box-shadow: 0 4px 12px rgba(0,0,0,0.03); /* Explicação DevIN: Define sombra por meio da propriedade CSS box-shadow. */
-    text-align: center; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS text-align. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+.card { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    background: #ffffff; /* Define fundo por meio da propriedade CSS background. */
+    padding: 40px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    border-radius: 24px; /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+    width: 100%; /* Define largura por meio da propriedade CSS width. */
+    max-width: 400px; /* Define largura máxima por meio da propriedade CSS max-width. */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03); /* Define sombra por meio da propriedade CSS box-shadow. */
+    text-align: center; /* Define propriedade visual ou de layout por meio da propriedade CSS text-align. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-h2 { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    font-size: 24px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-    font-weight: 700; /* Explicação DevIN: Define peso tipográfico por meio da propriedade CSS font-weight. */
-    color: #000000; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-    margin-bottom: 30px; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+h2 { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    font-size: 24px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+    font-weight: 700; /* Define peso tipográfico por meio da propriedade CSS font-weight. */
+    color: #000000; /* Define cor do texto por meio da propriedade CSS color. */
+    margin-bottom: 30px; /* Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-.logo { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    font-size: 32px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-    font-weight: 700; /* Explicação DevIN: Define peso tipográfico por meio da propriedade CSS font-weight. */
-    color: #000000; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-    margin-bottom: 25px; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+.logo { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    font-size: 32px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+    font-weight: 700; /* Define peso tipográfico por meio da propriedade CSS font-weight. */
+    color: #000000; /* Define cor do texto por meio da propriedade CSS color. */
+    margin-bottom: 25px; /* Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-.logo span { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+.logo span { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
     color: #004595; /* Azul do DevIN */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-form { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    text-align: left; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS text-align. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+form { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    text-align: left; /* Define propriedade visual ou de layout por meio da propriedade CSS text-align. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-label { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    display: block; /* Explicação DevIN: Define modo de layout por meio da propriedade CSS display. */
-    font-weight: 600; /* Explicação DevIN: Define peso tipográfico por meio da propriedade CSS font-weight. */
-    margin-bottom: 8px; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
-    font-size: 14px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+label { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: block; /* Define modo de layout por meio da propriedade CSS display. */
+    font-weight: 600; /* Define peso tipográfico por meio da propriedade CSS font-weight. */
+    margin-bottom: 8px; /* Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
+    font-size: 14px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-.input-container { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+.input-container { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
     /* Posiciona o ícone dentro do campo sem alterar o fluxo do formulário. */
-    position: relative; /* Explicação DevIN: Define modo de posicionamento por meio da propriedade CSS position. */
-    display: flex; /* Explicação DevIN: Define modo de layout por meio da propriedade CSS display. */
-    align-items: center; /* Explicação DevIN: Define alinhamento transversal por meio da propriedade CSS align-items. */
-    margin-bottom: 30px; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+    position: relative; /* Define modo de posicionamento por meio da propriedade CSS position. */
+    display: flex; /* Define modo de layout por meio da propriedade CSS display. */
+    align-items: center; /* Define alinhamento transversal por meio da propriedade CSS align-items. */
+    margin-bottom: 30px; /* Define propriedade visual ou de layout por meio da propriedade CSS margin-bottom. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-.icon { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    position: absolute; /* Explicação DevIN: Define modo de posicionamento por meio da propriedade CSS position. */
-    left: 12px; /* Explicação DevIN: Define distância em relação à borda esquerda por meio da propriedade CSS left. */
-    color: #555; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-    font-size: 18px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+.icon { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    position: absolute; /* Define modo de posicionamento por meio da propriedade CSS position. */
+    left: 12px; /* Define distância em relação à borda esquerda por meio da propriedade CSS left. */
+    color: #555; /* Define cor do texto por meio da propriedade CSS color. */
+    font-size: 18px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-input { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    width: 100%; /* Explicação DevIN: Define largura por meio da propriedade CSS width. */
-    padding: 12px 12px 12px 40px; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-    border: 1px solid #777; /* Explicação DevIN: Define borda por meio da propriedade CSS border. */
-    border-radius: 8px; /* Explicação DevIN: Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
-    font-size: 15px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-    outline: none; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS outline. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+input { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    width: 100%; /* Define largura por meio da propriedade CSS width. */
+    padding: 12px 12px 12px 40px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    border: 1px solid #777; /* Define borda por meio da propriedade CSS border. */
+    border-radius: 8px; /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+    font-size: 15px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+    outline: none; /* Define propriedade visual ou de layout por meio da propriedade CSS outline. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-input::placeholder { /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS input. */
-    color: #aaa; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+input::placeholder { /* Define propriedade visual ou de layout por meio da propriedade CSS input. */
+    color: #aaa; /* Define cor do texto por meio da propriedade CSS color. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-.btn-enviar { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    display: block; /* Explicação DevIN: Define modo de layout por meio da propriedade CSS display. */
-    width: 60%; /* Explicação DevIN: Define largura por meio da propriedade CSS width. */
-    margin: 0 auto; /* Explicação DevIN: Define espaçamento externo por meio da propriedade CSS margin. */
-    background-color: #004595; /* Explicação DevIN: Define cor de fundo por meio da propriedade CSS background-color. */
-    color: white; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-    border: none; /* Explicação DevIN: Define borda por meio da propriedade CSS border. */
-    padding: 12px; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
-    border-radius: 20px; /* Explicação DevIN: Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
-    font-size: 16px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-    font-weight: 600; /* Explicação DevIN: Define peso tipográfico por meio da propriedade CSS font-weight. */
-    cursor: pointer; /* Explicação DevIN: Define aparência do cursor por meio da propriedade CSS cursor. */
-    transition: background 0.2s; /* Explicação DevIN: Define transição animada por meio da propriedade CSS transition. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+.btn-enviar { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    display: block; /* Define modo de layout por meio da propriedade CSS display. */
+    width: 60%; /* Define largura por meio da propriedade CSS width. */
+    margin: 0 auto; /* Define espaçamento externo por meio da propriedade CSS margin. */
+    background-color: #004595; /* Define cor de fundo por meio da propriedade CSS background-color. */
+    color: white; /* Define cor do texto por meio da propriedade CSS color. */
+    border: none; /* Define borda por meio da propriedade CSS border. */
+    padding: 12px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+    border-radius: 20px; /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+    font-size: 16px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+    font-weight: 600; /* Define peso tipográfico por meio da propriedade CSS font-weight. */
+    cursor: pointer; /* Define aparência do cursor por meio da propriedade CSS cursor. */
+    transition: background 0.2s; /* Define transição animada por meio da propriedade CSS transition. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-.btn-enviar:hover { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    background-color: #002d62; /* Explicação DevIN: Define cor de fundo por meio da propriedade CSS background-color. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+.btn-enviar:hover { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    background-color: #002d62; /* Define cor de fundo por meio da propriedade CSS background-color. */
+} /* Fecha o bloco atual de estilos CSS. */
 
-footer { /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
-    position: absolute; /* Explicação DevIN: Define modo de posicionamento por meio da propriedade CSS position. */
-    bottom: 20px; /* Explicação DevIN: Define distância em relação à borda inferior por meio da propriedade CSS bottom. */
-    font-size: 11px; /* Explicação DevIN: Define tamanho da fonte por meio da propriedade CSS font-size. */
-    color: #333; /* Explicação DevIN: Define cor do texto por meio da propriedade CSS color. */
-    text-align: center; /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS text-align. */
-} /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
+footer { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+    position: absolute; /* Define modo de posicionamento por meio da propriedade CSS position. */
+    bottom: 20px; /* Define distância em relação à borda inferior por meio da propriedade CSS bottom. */
+    font-size: 11px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+    color: #333; /* Define cor do texto por meio da propriedade CSS color. */
+    text-align: center; /* Define propriedade visual ou de layout por meio da propriedade CSS text-align. */
+} /* Fecha o bloco atual de estilos CSS. */

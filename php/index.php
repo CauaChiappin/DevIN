@@ -1,4 +1,4 @@
-<?php // Explicação DevIN: Abre código PHP interpretado no servidor.
+<?php // Abre código PHP interpretado no servidor.
 /**
  * REVISÃO DETALHADA DEVIN — php/index.php
  * Finalidade: index.
@@ -9,4 +9,4 @@
  */
 
 // Reutiliza o HTML estático como página inicial servida pela rota PHP.
-readfile(__DIR__ . '/../html/index.html'); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+readfile(__DIR__ . '/../html/index.html'); // Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
