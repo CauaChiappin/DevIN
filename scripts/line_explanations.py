@@ -620,7 +620,10 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
         # Existing generated explanations become ordinary native comments, not new text.
         had_legacy = content.rstrip("\r\n") != raw.rstrip("\r\n")
         if had_legacy:
-            raw = raw.replace(LEGACY_MARKER + " ", "", 1)
+            if language == "Python" and annotation_column is not None:
+                raw = raw[:annotation_column] + raw[annotation_column:].replace(LEGACY_MARKER + " ", "", 1)
+            else:
+                raw = raw.replace(LEGACY_MARKER + " ", "", 1)
 
         if path.suffix.lower() in (".html", ".htm", ".svg", ".xml"): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
             if in_rcdata: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
