@@ -30,7 +30,7 @@ IGNORE_SEGMENTS = {"vendor", "node_modules", ".git", "dist", "build", # Explica�
 EXCLUDED = {"composer.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", ".env.example", ".htaccess"} # Explicação DevIN: Atribui resultado à variável Python EXCLUDED.
 NON_COMMENTABLE_SUFFIXES = {".json"} # Explicação DevIN: Atribui resultado à variável Python NON_COMMENTABLE_SUFFIXES.
 NON_COMMENTABLE_NAMES = {".gitignore"} # Explicação DevIN: Atribui resultado à variável Python NON_COMMENTABLE_NAMES.
-ANNOTATION_MARKER = "Explicação DevIN:" # Explicação DevIN: Atribui resultado à variável Python ANNOTATION_MARKER.
+LEGACY_MARKER = "Explicação" + " " + "DevIN:" # Explicação DevIN: Atribui resultado à variável Python LEGACY_MARKER.
 LANGUAGE = { # Explicação DevIN: Atribui resultado à variável Python LANGUAGE.
     ".php": "PHP", ".js": "JavaScript", ".cjs": "JavaScript/CommonJS", # Explicação DevIN: Executa parte de uma expressão, chamada ou configuração Python.
     ".mjs": "JavaScript/ESM", ".css": "CSS", ".html": "HTML", ".htm": "HTML", # Explicação DevIN: Executa parte de uma expressão, chamada ou configuração Python.
@@ -455,11 +455,11 @@ def comment_for(language: str) -> tuple[str, str] | None: # Explicação DevIN: 
 
 def strip_annotation(line: str) -> str: # Explicação DevIN: Declara função Python strip_annotation, com seus argumentos e lógica.
     patterns = ( # Explicação DevIN: Atribui resultado à variável Python patterns.
-        r" ?// " + re.escape(ANNOTATION_MARKER) + r".*$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
-        r" ?/\* " + re.escape(ANNOTATION_MARKER) + r".*?\*/$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
-        r" ?<!-- " + re.escape(ANNOTATION_MARKER) + r".*? -->$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
-        r" ?-- " + re.escape(ANNOTATION_MARKER) + r".*$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
-        r" ?# " + re.escape(ANNOTATION_MARKER) + r".*$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
+        r" ?// " + re.escape(LEGACY_MARKER) + r".*$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
+        r" ?/\* " + re.escape(LEGACY_MARKER) + r".*?\*/$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
+        r" ?<!-- " + re.escape(LEGACY_MARKER) + r".*? -->$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
+        r" ?-- " + re.escape(LEGACY_MARKER) + r".*$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
+        r" ?# " + re.escape(LEGACY_MARKER) + r".*$", # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
     ) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função strip_annotation.
     result = line.rstrip("\r\n") # Explicação DevIN: Atribui resultado à variável Python result.
     for pattern in patterns: # Explicação DevIN: Inicia laço Python para percorrer dados ou repetir enquanto houver condição.
@@ -567,7 +567,7 @@ def python_source_regions(source: str) -> tuple[set[int], dict[int, int]]: # Exp
             start = fstring_starts.pop() # Explicação DevIN: Atribui resultado à variável Python start.
             if start != token.end[0]: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
                 lines.update(range(start, token.end[0] + 1)) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função python_source_regions.
-        elif token.type == tokenize.COMMENT and token.string.startswith("# " + ANNOTATION_MARKER): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
+        elif token.type == tokenize.COMMENT and token.string.startswith("# " + LEGACY_MARKER): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
             annotations[token.start[0]] = token.start[1] # Explicação DevIN: Continua expressão ou bloco Python pertencente a função python_source_regions.
     return lines, annotations # Explicação DevIN: Entrega resultado ou encerra a função Python.
 
@@ -600,6 +600,9 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
 
     for line_number, raw in enumerate(original_lines, 1): # Explicação DevIN: Inicia laço Python para percorrer dados ou repetir enquanto houver condição.
         if line_number in python_string_lines: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
+            column = python_annotations.get(line_number)
+            if column is not None:
+                raw = raw[:column] + raw[column:].replace(LEGACY_MARKER + " ", "", 1)
             output.append(raw) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             skipped += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
@@ -614,7 +617,10 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
         if not stripped: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
             output.append(raw) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
-        raw = line + ending # Explicação DevIN: Atribui resultado à variável Python raw.
+        # Existing generated explanations become ordinary native comments, not new text.
+        had_legacy = content.rstrip("\r\n") != raw.rstrip("\r\n")
+        if had_legacy:
+            raw = raw.replace(LEGACY_MARKER + " ", "", 1)
 
         if path.suffix.lower() in (".html", ".htm", ".svg", ".xml"): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
             if in_rcdata: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
@@ -812,6 +818,10 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
                 skipped += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
                 continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
 
+        if had_legacy:
+            output.append(raw)
+            skipped += 1
+            continue
         if is_comment_line(line, mode): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
             output.append(raw) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             skipped += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
@@ -830,7 +840,7 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
             continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
         if mode == "PHP" and re.match(r"^\s*<\?(?:php)?\s*\??\s*$", line): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
             description, previous = line_explanation(line, mode, previous) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
-            opening = "// " + ANNOTATION_MARKER + " " + description # Explicação DevIN: Atribui resultado à variável Python opening.
+            opening = "// " + description # Explicação DevIN: Atribui resultado à variável Python opening.
             output.append(line + " " + opening + ending) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             added += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
@@ -845,7 +855,7 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
 
         description, previous = line_explanation(line, mode, previous) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
         prefix, suffix = style # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
-        annotated = line + " " + prefix + ANNOTATION_MARKER + " " + description + suffix # Explicação DevIN: Atribui resultado à variável Python annotated.
+        annotated = line + " " + prefix + description + suffix # Explicação DevIN: Atribui resultado à variável Python annotated.
         output.append(annotated + ending) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
         added += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
 
