@@ -553,6 +553,30 @@ def has_inline_comment(line: str, language: str) -> bool: # Explicação DevIN: 
     return False # Explicação DevIN: Entrega resultado ou encerra a função Python.
 
 
+def has_explanation_suffix(line: str, language: str) -> bool:
+    """Recognize plain generated comments even on a line closing a multiline literal.
+
+    This is only a conservative skip condition: it never removes or rewrites source
+    text. A similar phrase in a literal therefore cannot change the program.
+    """
+    style = comment_for(language)
+    if style is None:
+        return False
+    prefix, suffix = style
+    beginnings = (
+        "Abre", "Adiciona", "Ajusta", "Aplica", "Atribui", "Avalia",
+        "Captura", "Completa", "Combina", "Continua", "Controla", "Converte",
+        "Cria", "Declara", "Define", "Entrega", "Encerra", "Escreve",
+        "Especifica", "Executa", "Fecha", "Finaliza", "Habilita", "Importa",
+        "Inclui", "Inicia", "Insere", "Interage", "Interrompe", "Invoca",
+        "Lança", "Lê", "Mantém", "Organiza", "Participa", "Produz",
+        "Registra", "Restringe", "Retorna", "Seleciona", "Verifica", "Vincula",
+        "Comentário", "Linha em branco", "Regra Git",
+    )
+    pattern = r" " + re.escape(prefix) + "(?:" + "|".join(map(re.escape, beginnings)) + r")\b.*\." + re.escape(suffix) + r"$"
+    return re.search(pattern, line) is not None
+
+
 def python_source_regions(source: str) -> tuple[set[int], dict[int, int]]: # Explicação DevIN: Declara função Python python_source_regions, com seus argumentos e lógica.
     tokens = tokenize.generate_tokens(io.StringIO(source).readline) # Explicação DevIN: Atribui resultado à variável Python tokens.
     lines: set[int] = set() # Explicação DevIN: Atribui resultado à variável Python lines.
@@ -836,7 +860,7 @@ def annotate_source(path: Path, source: str) -> tuple[str, int, int]: # Explica�
             output.append(raw) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             skipped += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
-        if has_inline_comment(line, mode): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
+        if has_inline_comment(line, mode) or has_explanation_suffix(line, mode): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
             output.append(raw) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             skipped += 1 # Explicação DevIN: Continua expressão ou bloco Python pertencente a função annotate_source.
             continue # Explicação DevIN: Controla a execução do laço ou define bloco intencionalmente vazio.
