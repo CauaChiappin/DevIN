@@ -890,14 +890,25 @@ def run() -> int: # Explicação DevIN: Declara função Python run, com seus ar
                 absolute.write_text(updated, encoding="utf-8", newline="") # Explicação DevIN: Continua expressão ou bloco Python pertencente a função run.
             else: # Explicação DevIN: Define o caminho alternativo de uma condição anterior.
                 stale.append(path) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função run.
+    # Search all tracked text, including documentation excluded from automatic annotation.
+    legacy = subprocess.run(
+        ["git", "grep", "-I", "-l", "-i", "-E", r"Explica(ção|ções)[[:space:]]+" + "DevIN"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    if legacy.returncode not in (0, 1):
+        raise RuntimeError("Não foi possível verificar os rótulos antigos.")
+    legacy_paths = legacy.stdout.splitlines()
+    for path in legacy_paths[:25]:
+        print("Rótulo antigo encontrado: " + path, file=sys.stderr)
     print(json.dumps({ # Explicação DevIN: Escreve informação na saída do terminal Python.
         "source_files": len(files), # Explicação DevIN: Continua expressão ou bloco Python pertencente a função run.
         "annotated_lines": total_added, # Explicação DevIN: Continua expressão ou bloco Python pertencente a função run.
         "skipped_lines": total_skipped, # Explicação DevIN: Continua expressão ou bloco Python pertencente a função run.
-        "files_needing_annotations": len(stale), # Explicação DevIN: Continua expressão ou bloco Python pertencente a função run.
+        "files_needing_annotations": len(stale),
+        "files_with_legacy_labels": len(legacy_paths), # Explicação DevIN: Continua expressão ou bloco Python pertencente a função run.
         "mode": "write" if options.write else "check" if options.check else "stats" # Explicação DevIN: Continua expressão ou bloco Python pertencente a função run.
     }, ensure_ascii=False)) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função run.
-    if options.check and stale: # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
+    if options.check and (stale or legacy_paths): # Explicação DevIN: Avalia uma condição para decidir se o bloco Python seguinte será executado.
         for path in stale[:25]: # Explicação DevIN: Inicia laço Python para percorrer dados ou repetir enquanto houver condição.
             print("Explicações ausentes/desatualizadas: " + path.as_posix(), file=sys.stderr) # Explicação DevIN: Escreve informação na saída do terminal Python.
         return 1 # Explicação DevIN: Entrega resultado ou encerra a função Python.
