@@ -18,10 +18,10 @@
 -- A migration roda UMA VEZ, por operador no banco de desenvolvimento, não pela página.
 -- Não cria senhas e não modifica senhas existentes.
 -- Detalhe DevIN: Mudança estrutural; aplicar uma vez após backup e conferir restrições, chaves e índices.
-ALTER TABLE administrador -- Explicação DevIN: Inicia mudança de estrutura de tabela existente.
-  ADD COLUMN token2_hash VARCHAR(255) NULL DEFAULT NULL, -- Explicação DevIN: Especifica coluna, tipo, valor padrão ou restrição da tabela SQL.
-  ADD COLUMN token2_version BIGINT UNSIGNED NOT NULL DEFAULT 0, -- Explicação DevIN: Especifica coluna, tipo, valor padrão ou restrição da tabela SQL.
-  ADD COLUMN token2_configured_at DATETIME(6) NULL DEFAULT NULL; -- Explicação DevIN: Especifica coluna, tipo, valor padrão ou restrição da tabela SQL.
+ALTER TABLE administrador -- Inicia mudança de estrutura de tabela existente.
+  ADD COLUMN token2_hash VARCHAR(255) NULL DEFAULT NULL, -- Especifica coluna, tipo, valor padrão ou restrição da tabela SQL.
+  ADD COLUMN token2_version BIGINT UNSIGNED NOT NULL DEFAULT 0, -- Especifica coluna, tipo, valor padrão ou restrição da tabela SQL.
+  ADD COLUMN token2_configured_at DATETIME(6) NULL DEFAULT NULL; -- Especifica coluna, tipo, valor padrão ou restrição da tabela SQL.
 
 -- 2) Niveis ADM (executar APENAS se nivel_permissao nao existe):
 -- REVISÃO DETALHADA DEVIN — database/migrations/2026_11_16_003_admin_roles.sql
@@ -35,8 +35,8 @@ ALTER TABLE administrador -- Explicação DevIN: Inicia mudança de estrutura de
 -- A coluna começa em 'consulta', o nível com menor privilégio.
 -- Aplicar no phpMyAdmin somente após backup e conferir os quatro ADMs.
 -- Detalhe DevIN: Mudança estrutural; aplicar uma vez após backup e conferir restrições, chaves e índices.
-ALTER TABLE administrador -- Explicação DevIN: Inicia mudança de estrutura de tabela existente.
-  ADD COLUMN nivel_permissao ENUM('consulta', 'moderacao', 'gestao') NOT NULL DEFAULT 'consulta'; -- Explicação DevIN: Especifica coluna, tipo, valor padrão ou restrição da tabela SQL.
+ALTER TABLE administrador -- Inicia mudança de estrutura de tabela existente.
+  ADD COLUMN nivel_permissao ENUM('consulta', 'moderacao', 'gestao') NOT NULL DEFAULT 'consulta'; -- Especifica coluna, tipo, valor padrão ou restrição da tabela SQL.
 
 -- Conferência antes de ativar DEVIN_ADMIN_RBAC_ENABLED=1:
 -- SELECT id_administrador, nome, nivel_permissao, token2_configured_at FROM administrador;

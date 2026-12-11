@@ -1,28 +1,28 @@
-name: Support preview — Chromium
-on:
-  pull_request:
-    paths:
-      - 'js/support-ui.js'
-      - 'css/support.css'
-      - 'php/support_api.php'
-      - 'php/controllers/SupportDesk.php'
-      - 'php/components/support-admin.php'
-      - 'tests/support-preview-browser.cjs'
-      - '.github/workflows/support-preview-browser.yml'
-permissions:
-  contents: read
-jobs:
-  browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install isolated browser test dependency
-        run: npm install --prefix "$RUNNER_TEMP/support-browser" --no-save --package-lock=false playwright@1.51.1
-      - name: Install Chromium
-        run: '"$RUNNER_TEMP/support-browser/node_modules/.bin/playwright" install --with-deps chromium'
-      - name: Run disposable support UI scenario
-        run: NODE_PATH="$RUNNER_TEMP/support-browser/node_modules" node tests/support-preview-browser.cjs
+name: Support preview — Chromium # Configura nome identificador (campo name).
+on: # Configura acionadores do workflow (campo on).
+  pull_request: # Configura propriedade YAML (campo pull_request).
+    paths: # Configura filtro de caminhos (campo paths).
+      - 'js/support-ui.js' # Adiciona item a uma lista da configuração YAML.
+      - 'css/support.css' # Adiciona item a uma lista da configuração YAML.
+      - 'php/support_api.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/SupportDesk.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/components/support-admin.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/support-preview-browser.cjs' # Adiciona item a uma lista da configuração YAML.
+      - '.github/workflows/support-preview-browser.yml' # Adiciona item a uma lista da configuração YAML.
+permissions: # Configura permissões do workflow (campo permissions).
+  contents: read # Configura propriedade YAML (campo contents).
+jobs: # Configura conjunto de trabalhos do workflow (campo jobs).
+  browser: # Configura propriedade YAML (campo browser).
+    runs-on: ubuntu-24.04 # Configura ambiente executor (campo runs-on).
+    timeout-minutes: 10 # Configura propriedade YAML (campo timeout-minutes).
+    steps: # Configura sequência de etapas (campo steps).
+      - uses: actions/checkout@v4 # Adiciona item a uma lista da configuração YAML.
+      - uses: actions/setup-node@v4 # Adiciona item a uma lista da configuração YAML.
+        with: # Configura propriedade YAML (campo with).
+          node-version: '22' # Configura propriedade YAML (campo node-version).
+      - name: Install isolated browser test dependency # Adiciona item a uma lista da configuração YAML.
+        run: npm install --prefix "$RUNNER_TEMP/support-browser" --no-save --package-lock=false playwright@1.51.1 # Configura comando de execução (campo run).
+      - name: Install Chromium # Adiciona item a uma lista da configuração YAML.
+        run: '"$RUNNER_TEMP/support-browser/node_modules/.bin/playwright" install --with-deps chromium' # Configura comando de execução (campo run).
+      - name: Run disposable support UI scenario # Adiciona item a uma lista da configuração YAML.
+        run: NODE_PATH="$RUNNER_TEMP/support-browser/node_modules" node tests/support-preview-browser.cjs # Configura comando de execução (campo run).

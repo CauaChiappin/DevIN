@@ -1,6 +1,6 @@
-<?php // Explicação DevIN: Abre código PHP interpretado no servidor.
+<?php // Abre código PHP interpretado no servidor.
 
-declare(strict_types=1); // Explicação DevIN: Habilita a verificação estrita de tipos no PHP.
+declare(strict_types=1); // Habilita a verificação estrita de tipos no PHP.
 /**
  * REVISÃO DETALHADA DEVIN — php/MailerHelper.php
  * Finalidade: mailer helper.
@@ -11,177 +11,177 @@ declare(strict_types=1); // Explicação DevIN: Habilita a verificação estrita
  */
 
 
-use PHPMailer\PHPMailer\PHPMailer; // Explicação DevIN: Importa ou exporta dependência, nome, classe ou módulo.
-use PHPMailer\PHPMailer\Exception; // Explicação DevIN: Importa ou exporta dependência, nome, classe ou módulo.
+use PHPMailer\PHPMailer\PHPMailer; // Importa ou exporta dependência, nome, classe ou módulo.
+use PHPMailer\PHPMailer\Exception; // Importa ou exporta dependência, nome, classe ou módulo.
 
-require_once __DIR__ . '/config/auth.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
-require_once __DIR__ . '/controllers/ProfileLanguagePreference.php'; // Explicação DevIN: Inclui dependência PHP necessária à execução do módulo.
+require_once __DIR__ . '/config/auth.php'; // Inclui dependência PHP necessária à execução do módulo.
+require_once __DIR__ . '/controllers/ProfileLanguagePreference.php'; // Inclui dependência PHP necessária à execução do módulo.
 
-class MailerHelper // Explicação DevIN: Declara o tipo MailerHelper e inicia sua estrutura.
-{ // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    private const CURRICULO_URL = APP_BASE_URL . '/php/cadastrar_curriculo.php'; // Explicação DevIN: Define membro, visibilidade ou método de uma classe.
-    private const DASHBOARD_PESSOA_URL = APP_BASE_URL . '/php/pessoa.php'; // Explicação DevIN: Define membro, visibilidade ou método de uma classe.
+class MailerHelper // Declara o tipo MailerHelper e inicia sua estrutura.
+{ // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    private const CURRICULO_URL = APP_BASE_URL . '/php/cadastrar_curriculo.php'; // Define membro, visibilidade ou método de uma classe.
+    private const DASHBOARD_PESSOA_URL = APP_BASE_URL . '/php/pessoa.php'; // Define membro, visibilidade ou método de uma classe.
 
     // Detalhe DevIN: Método mensagem: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    private static function mensagem(string $idioma, string $pt, string $en, string $es): string // Explicação DevIN: Declara função/método mensagem, com seus parâmetros e comportamento.
-    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        if ($idioma === 'en') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            return $en; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        if ($idioma === 'es') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            return $es; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        return $pt; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    private static function mensagem(string $idioma, string $pt, string $en, string $es): string // Declara função/método mensagem, com seus parâmetros e comportamento.
+    { // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if ($idioma === 'en') { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            return $en; // Retorna ou produz resultado da função, conforme a expressão informada.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if ($idioma === 'es') { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            return $es; // Retorna ou produz resultado da função, conforme a expressão informada.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return $pt; // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     /**
      * Cria e configura a conexão SMTP do PHPMailer utilizando o .env
      */
     // Detalhe DevIN: Método getMailer: consulta e organiza dados sem presumir que o resultado seja único no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    private static function getMailer(): PHPMailer // Explicação DevIN: Declara função/método getMailer, com seus parâmetros e comportamento.
-    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    private static function getMailer(): PHPMailer // Declara função/método getMailer, com seus parâmetros e comportamento.
+    { // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         // Centraliza a configuração SMTP para que todos os modelos usem o mesmo transporte seguro.
-        $mail = new PHPMailer(true); // Explicação DevIN: Atribui um valor à variável PHP $mail.
+        $mail = new PHPMailer(true); // Atribui um valor à variável PHP $mail.
 
-        $environmentValue = static function (string $name, ?string $default = null): ?string { // Explicação DevIN: Define função anônima usada como operação ou callback.
-            $value = $_ENV[$name] ?? $_SERVER[$name] ?? getenv($name); // Explicação DevIN: Atribui um valor à variável PHP $value.
-            if ($value === false || $value === null || trim((string) $value) === '') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                return $default; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $environmentValue = static function (string $name, ?string $default = null): ?string { // Define função anônima usada como operação ou callback.
+            $value = $_ENV[$name] ?? $_SERVER[$name] ?? getenv($name); // Atribui um valor à variável PHP $value.
+            if ($value === false || $value === null || trim((string) $value) === '') { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                return $default; // Retorna ou produz resultado da função, conforme a expressão informada.
+            } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-            return trim((string) $value); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+            return trim((string) $value); // Retorna ou produz resultado da função, conforme a expressão informada.
+        }; // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        $host       = $environmentValue('DEVIN_SMTP_HOST', ''); // Explicação DevIN: Atribui um valor à variável PHP $host.
-        $port       = (int) $environmentValue('DEVIN_SMTP_PORT', '587'); // Explicação DevIN: Atribui um valor à variável PHP $port.
-        $encryption = strtolower((string) $environmentValue('DEVIN_SMTP_ENCRYPTION', 'tls')); // Explicação DevIN: Atribui um valor à variável PHP $encryption.
-        $username   = $environmentValue('DEVIN_SMTP_USERNAME', ''); // Explicação DevIN: Atribui um valor à variável PHP $username.
-        $password   = $environmentValue('DEVIN_SMTP_PASSWORD', ''); // Explicação DevIN: Atribui um valor à variável PHP $password.
-        $fromEmail  = $environmentValue('DEVIN_SMTP_FROM_EMAIL', $username); // Explicação DevIN: Atribui um valor à variável PHP $fromEmail.
-        $fromName   = $environmentValue('DEVIN_SMTP_FROM_NAME', 'Plataforma DevIN'); // Explicação DevIN: Atribui um valor à variável PHP $fromName.
+        $host       = $environmentValue('DEVIN_SMTP_HOST', ''); // Atribui um valor à variável PHP $host.
+        $port       = (int) $environmentValue('DEVIN_SMTP_PORT', '587'); // Atribui um valor à variável PHP $port.
+        $encryption = strtolower((string) $environmentValue('DEVIN_SMTP_ENCRYPTION', 'tls')); // Atribui um valor à variável PHP $encryption.
+        $username   = $environmentValue('DEVIN_SMTP_USERNAME', ''); // Atribui um valor à variável PHP $username.
+        $password   = $environmentValue('DEVIN_SMTP_PASSWORD', ''); // Atribui um valor à variável PHP $password.
+        $fromEmail  = $environmentValue('DEVIN_SMTP_FROM_EMAIL', $username); // Atribui um valor à variável PHP $fromEmail.
+        $fromName   = $environmentValue('DEVIN_SMTP_FROM_NAME', 'Plataforma DevIN'); // Atribui um valor à variável PHP $fromName.
 
         // Falha cedo se faltarem credenciais ou se a configuração de transporte não for válida.
-        if ($host === '' || $username === '' || $password === '' // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            || !filter_var($fromEmail, FILTER_VALIDATE_EMAIL) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            || !in_array($encryption, ['tls', 'ssl'], true) // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            || $port < 1 || $port > 65535 // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-        ) { // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-            throw new RuntimeException('As configurações SMTP estão incompletas ou inválidas.'); // Explicação DevIN: Interrompe o fluxo atual levantando exceção ou erro.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if ($host === '' || $username === '' || $password === '' // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            || !filter_var($fromEmail, FILTER_VALIDATE_EMAIL) // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            || !in_array($encryption, ['tls', 'ssl'], true) // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            || $port < 1 || $port > 65535 // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+        ) { // Continua expressão ou bloco pertencente a função anônima.
+            throw new RuntimeException('As configurações SMTP estão incompletas ou inválidas.'); // Interrompe o fluxo atual levantando exceção ou erro.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        $mail->isSMTP(); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-        $mail->Host       = $host; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-        $mail->SMTPAuth   = true; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-        $mail->Username   = $username; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-        $mail->Password   = $password; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
+        $mail->isSMTP(); // Continua expressão ou bloco pertencente a função anônima.
+        $mail->Host       = $host; // Continua expressão ou bloco pertencente a função anônima.
+        $mail->SMTPAuth   = true; // Continua expressão ou bloco pertencente a função anônima.
+        $mail->Username   = $username; // Continua expressão ou bloco pertencente a função anônima.
+        $mail->Password   = $password; // Continua expressão ou bloco pertencente a função anônima.
 
         // Configuração dinâmica de criptografia (TLS/SSL)
-        if ($encryption === 'ssl') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-        } else { // Explicação DevIN: Define ramo alternativo para condição anterior.
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if ($encryption === 'ssl') { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS; // Continua expressão ou bloco pertencente a função anônima.
+        } else { // Define ramo alternativo para condição anterior.
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; // Continua expressão ou bloco pertencente a função anônima.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        $mail->Port    = $port; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-        $mail->CharSet = 'UTF-8'; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-        $mail->Timeout = 8; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
-        $mail->SMTPKeepAlive = false; // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
+        $mail->Port    = $port; // Continua expressão ou bloco pertencente a função anônima.
+        $mail->CharSet = 'UTF-8'; // Continua expressão ou bloco pertencente a função anônima.
+        $mail->Timeout = 8; // Continua expressão ou bloco pertencente a função anônima.
+        $mail->SMTPKeepAlive = false; // Continua expressão ou bloco pertencente a função anônima.
 
         // Remetente configurável via .env
-        $mail->setFrom($fromEmail, $fromName); // Explicação DevIN: Continua expressão ou bloco pertencente a função anônima.
+        $mail->setFrom($fromEmail, $fromName); // Continua expressão ou bloco pertencente a função anônima.
 
-        return $mail; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return $mail; // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     /**
      * Envia um e-mail HTML.
      */
     // Detalhe DevIN: Método enviar: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function enviar( // Explicação DevIN: Declara função/método enviar, com seus parâmetros e comportamento.
-        string $destinatarioEmail, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-        string $destinatarioNome, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-        string $assunto, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-        string $corpoHtml // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-    ): bool { // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
+    public static function enviar( // Declara função/método enviar, com seus parâmetros e comportamento.
+        string $destinatarioEmail, // Continua expressão ou bloco pertencente a função enviar.
+        string $destinatarioNome, // Continua expressão ou bloco pertencente a função enviar.
+        string $assunto, // Continua expressão ou bloco pertencente a função enviar.
+        string $corpoHtml // Continua expressão ou bloco pertencente a função enviar.
+    ): bool { // Continua expressão ou bloco pertencente a função enviar.
         // Valida o destino antes de criar a conexão e registra erros sem interromper a página.
-        if (!filter_var($destinatarioEmail, FILTER_VALIDATE_EMAIL)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            error_log('E-mail inválido: ' . $destinatarioEmail); // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-            return false; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if (!filter_var($destinatarioEmail, FILTER_VALIDATE_EMAIL)) { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            error_log('E-mail inválido: ' . $destinatarioEmail); // Continua expressão ou bloco pertencente a função enviar.
+            return false; // Retorna ou produz resultado da função, conforme a expressão informada.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
-            $mail = self::getMailer(); // Explicação DevIN: Atribui um valor à variável PHP $mail.
+        try { // Inicia bloco de operação com tratamento de possíveis falhas.
+            $mail = self::getMailer(); // Atribui um valor à variável PHP $mail.
 
-            $mail->addAddress( // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-                $destinatarioEmail, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-                $destinatarioNome // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-            ); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+            $mail->addAddress( // Continua expressão ou bloco pertencente a função enviar.
+                $destinatarioEmail, // Continua expressão ou bloco pertencente a função enviar.
+                $destinatarioNome // Continua expressão ou bloco pertencente a função enviar.
+            ); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-            $mail->isHTML(true); // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-            $mail->Subject = $assunto; // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-            $mail->Body    = $corpoHtml; // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
+            $mail->isHTML(true); // Continua expressão ou bloco pertencente a função enviar.
+            $mail->Subject = $assunto; // Continua expressão ou bloco pertencente a função enviar.
+            $mail->Body    = $corpoHtml; // Continua expressão ou bloco pertencente a função enviar.
 
             /*
              * Versão em texto simples para clientes
              * de e-mail que não exibem HTML.
              */
-            $mail->AltBody = strip_tags($corpoHtml); // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
+            $mail->AltBody = strip_tags($corpoHtml); // Continua expressão ou bloco pertencente a função enviar.
 
-            return $mail->send(); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
+            return $mail->send(); // Retorna ou produz resultado da função, conforme a expressão informada.
 
-        } catch (Exception $e) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
-            error_log('Erro do PHPMailer ao enviar e-mail: ' . $e->getMessage()); // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-            return false; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        } catch (\Throwable $e) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
-            error_log('Erro inesperado ao enviar e-mail: ' . $e->getMessage()); // Explicação DevIN: Continua expressão ou bloco pertencente a função enviar.
-            return false; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        } catch (Exception $e) { // Captura exceção ou erro para tratar a falha de execução.
+            error_log('Erro do PHPMailer ao enviar e-mail: ' . $e->getMessage()); // Continua expressão ou bloco pertencente a função enviar.
+            return false; // Retorna ou produz resultado da função, conforme a expressão informada.
+        } catch (\Throwable $e) { // Captura exceção ou erro para tratar a falha de execução.
+            error_log('Erro inesperado ao enviar e-mail: ' . $e->getMessage()); // Continua expressão ou bloco pertencente a função enviar.
+            return false; // Retorna ou produz resultado da função, conforme a expressão informada.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     // Detalhe DevIN: Método enviarConfirmacaoDenuncia: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function enviarConfirmacaoDenuncia( // Explicação DevIN: Declara função/método enviarConfirmacaoDenuncia, com seus parâmetros e comportamento.
-        string $destinatarioEmail, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
-        string $destinatarioNome, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
-        string $tipoDenuncia, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
-        string $alvo, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
-        string $idioma = 'pt-BR' // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
-    ): bool { // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
-        $nomeSeguro = htmlspecialchars($destinatarioNome, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeSeguro.
-        $alvoSeguro = htmlspecialchars($alvo, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $alvoSeguro.
-        $tipoPt = $tipoDenuncia === 'perfil' ? 'o perfil' : 'a vaga'; // Explicação DevIN: Atribui um valor à variável PHP $tipoPt.
-        $tipoEn = $tipoDenuncia === 'perfil' ? 'profile' : 'job'; // Explicação DevIN: Atribui um valor à variável PHP $tipoEn.
-        $tipoEs = $tipoDenuncia === 'perfil' ? 'el perfil' : 'el empleo'; // Explicação DevIN: Atribui um valor à variável PHP $tipoEs.
-        $assunto = self::mensagem( // Explicação DevIN: Atribui um valor à variável PHP $assunto.
-            $idioma, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
-            'Recebemos sua denúncia - DevIN', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-            'We received your report - DevIN', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-            'Recibimos tu denuncia - DevIN' // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-        ); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        $corpo = '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#243b53">' // Explicação DevIN: Atribui um valor à variável PHP $corpo.
-            . '<h2>' . self::mensagem($idioma, 'Olá, ', 'Hello, ', 'Hola, ') . $nomeSeguro . '!</h2>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . '<p>' . self::mensagem( // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-                $idioma, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
-                'Recebemos sua denúncia sobre ' . $tipoPt . ' <strong>' . $alvoSeguro . '</strong>. Nossa equipe está analisando o caso.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-                'We received your report about the ' . $tipoEn . ' <strong>' . $alvoSeguro . '</strong>. Our team is reviewing it.', // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-                'Recibimos tu denuncia sobre ' . $tipoEs . ' <strong>' . $alvoSeguro . '</strong>. Nuestro equipo está revisando el caso.' // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
-            ) . '</p><p>' . self::mensagem($idioma, 'Você receberá uma mensagem na plataforma quando a análise for concluída.', 'You will receive a message on the platform when the review is complete.', 'Recibirás un mensaje en la plataforma cuando finalice la revisión.') . '</p>' // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
-            . '<p>Support DevIN</p></div>'; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+    public static function enviarConfirmacaoDenuncia( // Declara função/método enviarConfirmacaoDenuncia, com seus parâmetros e comportamento.
+        string $destinatarioEmail, // Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
+        string $destinatarioNome, // Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
+        string $tipoDenuncia, // Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
+        string $alvo, // Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
+        string $idioma = 'pt-BR' // Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
+    ): bool { // Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
+        $nomeSeguro = htmlspecialchars($destinatarioNome, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeSeguro.
+        $alvoSeguro = htmlspecialchars($alvo, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $alvoSeguro.
+        $tipoPt = $tipoDenuncia === 'perfil' ? 'o perfil' : 'a vaga'; // Atribui um valor à variável PHP $tipoPt.
+        $tipoEn = $tipoDenuncia === 'perfil' ? 'profile' : 'job'; // Atribui um valor à variável PHP $tipoEn.
+        $tipoEs = $tipoDenuncia === 'perfil' ? 'el perfil' : 'el empleo'; // Atribui um valor à variável PHP $tipoEs.
+        $assunto = self::mensagem( // Atribui um valor à variável PHP $assunto.
+            $idioma, // Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
+            'Recebemos sua denúncia - DevIN', // Declara ou continua um valor literal usado pela instrução em andamento.
+            'We received your report - DevIN', // Declara ou continua um valor literal usado pela instrução em andamento.
+            'Recibimos tu denuncia - DevIN' // Declara ou continua um valor literal usado pela instrução em andamento.
+        ); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $corpo = '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#243b53">' // Atribui um valor à variável PHP $corpo.
+            . '<h2>' . self::mensagem($idioma, 'Olá, ', 'Hello, ', 'Hola, ') . $nomeSeguro . '!</h2>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . '<p>' . self::mensagem( // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+                $idioma, // Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
+                'Recebemos sua denúncia sobre ' . $tipoPt . ' <strong>' . $alvoSeguro . '</strong>. Nossa equipe está analisando o caso.', // Declara ou continua um valor literal usado pela instrução em andamento.
+                'We received your report about the ' . $tipoEn . ' <strong>' . $alvoSeguro . '</strong>. Our team is reviewing it.', // Declara ou continua um valor literal usado pela instrução em andamento.
+                'Recibimos tu denuncia sobre ' . $tipoEs . ' <strong>' . $alvoSeguro . '</strong>. Nuestro equipo está revisando el caso.' // Declara ou continua um valor literal usado pela instrução em andamento.
+            ) . '</p><p>' . self::mensagem($idioma, 'Você receberá uma mensagem na plataforma quando a análise for concluída.', 'You will receive a message on the platform when the review is complete.', 'Recibirás un mensaje en la plataforma cuando finalice la revisión.') . '</p>' // Continua expressão ou bloco pertencente a função enviarConfirmacaoDenuncia.
+            . '<p>Support DevIN</p></div>'; // Continua a expressão lógica, encadeamento ou associação do comando anterior.
 
-        return self::enviar($destinatarioEmail, $destinatarioNome, $assunto, $corpo); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return self::enviar($destinatarioEmail, $destinatarioNome, $assunto, $corpo); // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     /**
      * Envia e-mail após o cadastro do currículo.
      */
     // Detalhe DevIN: Método enviarConfirmacaoCadastroCurriculo: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function enviarConfirmacaoCadastroCurriculo( // Explicação DevIN: Declara função/método enviarConfirmacaoCadastroCurriculo, com seus parâmetros e comportamento.
-        string $emailCandidato, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoCadastroCurriculo.
-        string $nomeCandidato, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoCadastroCurriculo.
-        string $idioma = 'pt-BR' // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoCadastroCurriculo.
-    ): bool { // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarConfirmacaoCadastroCurriculo.
+    public static function enviarConfirmacaoCadastroCurriculo( // Declara função/método enviarConfirmacaoCadastroCurriculo, com seus parâmetros e comportamento.
+        string $emailCandidato, // Continua expressão ou bloco pertencente a função enviarConfirmacaoCadastroCurriculo.
+        string $nomeCandidato, // Continua expressão ou bloco pertencente a função enviarConfirmacaoCadastroCurriculo.
+        string $idioma = 'pt-BR' // Continua expressão ou bloco pertencente a função enviarConfirmacaoCadastroCurriculo.
+    ): bool { // Continua expressão ou bloco pertencente a função enviarConfirmacaoCadastroCurriculo.
         // Escapa dados variáveis antes de inseri-los nos modelos de e-mail HTML.
-        $nomeSeguro = htmlspecialchars($nomeCandidato, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeSeguro.
-        $assunto = self::mensagem($idioma, 'Cadastro e Currículo Concluídos - DevIN', 'Registration and Resume Completed - DevIN', 'Registro y currículum completados - DevIN'); // Explicação DevIN: Atribui um valor à variável PHP $assunto.
+        $nomeSeguro = htmlspecialchars($nomeCandidato, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeSeguro.
+        $assunto = self::mensagem($idioma, 'Cadastro e Currículo Concluídos - DevIN', 'Registration and Resume Completed - DevIN', 'Registro y currículum completados - DevIN'); // Atribui um valor à variável PHP $assunto.
 
         $corpo = "
             <div style='font-family: Arial, sans-serif; padding: 20px; background-color: #f4f6f9;'>
@@ -197,75 +197,75 @@ class MailerHelper // Explicação DevIN: Declara o tipo MailerHelper e inicia s
                     </p>
                 </div>
             </div>
-        "; // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+        "; // Declara ou continua um valor literal usado pela instrução em andamento.
 
-        return self::enviar($emailCandidato, $nomeCandidato, $assunto, $corpo); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return self::enviar($emailCandidato, $nomeCandidato, $assunto, $corpo); // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     // Detalhe DevIN: Método enviarConfirmacaoCadastroEmpresa: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function enviarConfirmacaoCadastroEmpresa(string $email, string $nome, string $idioma = 'pt-BR'): bool // Explicação DevIN: Declara função/método enviarConfirmacaoCadastroEmpresa, com seus parâmetros e comportamento.
-    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        $nomeSeguro = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeSeguro.
-        $corpo = "<div style='font-family:Arial,sans-serif;padding:24px'>" // Explicação DevIN: Atribui um valor à variável PHP $corpo.
-            . '<h2>' . self::mensagem($idioma, "Olá, {$nomeSeguro}!", "Hello, {$nomeSeguro}!", "¡Hola, {$nomeSeguro}!") . '</h2>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . '<p>' . self::mensagem($idioma, 'O cadastro da sua empresa foi concluído com sucesso.', 'Your company registration was completed successfully.', 'El registro de tu empresa se completó correctamente.') . '</p>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . '<p>' . self::mensagem($idioma, 'Agora você pode publicar vagas e acompanhar as candidaturas pela plataforma.', 'You can now post jobs and manage applications on the platform.', 'Ahora puedes publicar empleos y gestionar las solicitudes en la plataforma.') . '</p>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . "<p><a href='" . APP_BASE_URL . "/php/empresa.php'>" . self::mensagem($idioma, 'Acessar minha conta', 'Access my account', 'Acceder a mi cuenta') . '</a></p></div>'; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+    public static function enviarConfirmacaoCadastroEmpresa(string $email, string $nome, string $idioma = 'pt-BR'): bool // Declara função/método enviarConfirmacaoCadastroEmpresa, com seus parâmetros e comportamento.
+    { // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $nomeSeguro = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeSeguro.
+        $corpo = "<div style='font-family:Arial,sans-serif;padding:24px'>" // Atribui um valor à variável PHP $corpo.
+            . '<h2>' . self::mensagem($idioma, "Olá, {$nomeSeguro}!", "Hello, {$nomeSeguro}!", "¡Hola, {$nomeSeguro}!") . '</h2>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . '<p>' . self::mensagem($idioma, 'O cadastro da sua empresa foi concluído com sucesso.', 'Your company registration was completed successfully.', 'El registro de tu empresa se completó correctamente.') . '</p>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . '<p>' . self::mensagem($idioma, 'Agora você pode publicar vagas e acompanhar as candidaturas pela plataforma.', 'You can now post jobs and manage applications on the platform.', 'Ahora puedes publicar empleos y gestionar las solicitudes en la plataforma.') . '</p>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . "<p><a href='" . APP_BASE_URL . "/php/empresa.php'>" . self::mensagem($idioma, 'Acessar minha conta', 'Access my account', 'Acceder a mi cuenta') . '</a></p></div>'; // Continua a expressão lógica, encadeamento ou associação do comando anterior.
 
-        return self::enviar($email, $nome, self::mensagem($idioma, 'Cadastro da empresa concluído - DevIN', 'Company registration completed - DevIN', 'Registro de empresa completado - DevIN'), $corpo); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return self::enviar($email, $nome, self::mensagem($idioma, 'Cadastro da empresa concluído - DevIN', 'Company registration completed - DevIN', 'Registro de empresa completado - DevIN'), $corpo); // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     // Detalhe DevIN: Método enviarConfirmacaoCadastro: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function enviarConfirmacaoCadastro(string $email, string $nome, string $idioma = 'pt-BR'): bool // Explicação DevIN: Declara função/método enviarConfirmacaoCadastro, com seus parâmetros e comportamento.
-    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        $nomeSeguro = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeSeguro.
-        $corpo = "<div style='font-family:Arial,sans-serif;padding:24px'>" // Explicação DevIN: Atribui um valor à variável PHP $corpo.
-            . '<h2>' . self::mensagem($idioma, "Olá, {$nomeSeguro}!", "Hello, {$nomeSeguro}!", "¡Hola, {$nomeSeguro}!") . '</h2>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . '<p>' . self::mensagem($idioma, 'Sua conta foi criada com sucesso na plataforma DevIN.', 'Your account was successfully created on the DevIN platform.', 'Tu cuenta se creó correctamente en la plataforma DevIN.') . '</p>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . '<p>' . self::mensagem($idioma, 'Conclua seu currículo para que empresas possam encontrar seu perfil.', 'Complete your resume so companies can find your profile.', 'Completa tu currículum para que las empresas puedan encontrar tu perfil.') . '</p></div>'; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+    public static function enviarConfirmacaoCadastro(string $email, string $nome, string $idioma = 'pt-BR'): bool // Declara função/método enviarConfirmacaoCadastro, com seus parâmetros e comportamento.
+    { // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $nomeSeguro = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeSeguro.
+        $corpo = "<div style='font-family:Arial,sans-serif;padding:24px'>" // Atribui um valor à variável PHP $corpo.
+            . '<h2>' . self::mensagem($idioma, "Olá, {$nomeSeguro}!", "Hello, {$nomeSeguro}!", "¡Hola, {$nomeSeguro}!") . '</h2>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . '<p>' . self::mensagem($idioma, 'Sua conta foi criada com sucesso na plataforma DevIN.', 'Your account was successfully created on the DevIN platform.', 'Tu cuenta se creó correctamente en la plataforma DevIN.') . '</p>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . '<p>' . self::mensagem($idioma, 'Conclua seu currículo para que empresas possam encontrar seu perfil.', 'Complete your resume so companies can find your profile.', 'Completa tu currículum para que las empresas puedan encontrar tu perfil.') . '</p></div>'; // Continua a expressão lógica, encadeamento ou associação do comando anterior.
 
-        return self::enviar($email, $nome, self::mensagem($idioma, 'Cadastro confirmado - DevIN', 'Registration confirmed - DevIN', 'Registro confirmado - DevIN'), $corpo); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return self::enviar($email, $nome, self::mensagem($idioma, 'Cadastro confirmado - DevIN', 'Registration confirmed - DevIN', 'Registro confirmado - DevIN'), $corpo); // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     // Detalhe DevIN: Método enviarConfirmacaoExclusao: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function enviarConfirmacaoExclusao(string $email, string $nome, string $tipo, string $idioma = 'pt-BR'): bool // Explicação DevIN: Declara função/método enviarConfirmacaoExclusao, com seus parâmetros e comportamento.
-    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        if (!in_array($tipo, ['pessoa', 'empresa'], true)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            return false; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    public static function enviarConfirmacaoExclusao(string $email, string $nome, string $tipo, string $idioma = 'pt-BR'): bool // Declara função/método enviarConfirmacaoExclusao, com seus parâmetros e comportamento.
+    { // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if (!in_array($tipo, ['pessoa', 'empresa'], true)) { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            return false; // Retorna ou produz resultado da função, conforme a expressão informada.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        $nomeSeguro = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeSeguro.
-        $corpo = "<div style='font-family:Arial,sans-serif;padding:24px'>" // Explicação DevIN: Atribui um valor à variável PHP $corpo.
-            . '<h2>' . self::mensagem($idioma, "Olá, {$nomeSeguro}.", "Hello, {$nomeSeguro}.", "Hola, {$nomeSeguro}.") . '</h2>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . '<p>' . self::mensagem($idioma, 'A exclusão da sua conta no DevIN foi concluída.', 'Your DevIN account has been deleted.', 'La eliminación de tu cuenta de DevIN se completó.') . '</p>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . '<p>' . self::mensagem($idioma, 'Se você não solicitou essa ação, entre em contato com a equipe do DevIN.', 'If you did not request this, contact the DevIN team.', 'Si no solicitaste esta acción, ponte en contacto con el equipo de DevIN.') . '</p></div>'; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+        $nomeSeguro = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeSeguro.
+        $corpo = "<div style='font-family:Arial,sans-serif;padding:24px'>" // Atribui um valor à variável PHP $corpo.
+            . '<h2>' . self::mensagem($idioma, "Olá, {$nomeSeguro}.", "Hello, {$nomeSeguro}.", "Hola, {$nomeSeguro}.") . '</h2>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . '<p>' . self::mensagem($idioma, 'A exclusão da sua conta no DevIN foi concluída.', 'Your DevIN account has been deleted.', 'La eliminación de tu cuenta de DevIN se completó.') . '</p>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . '<p>' . self::mensagem($idioma, 'Se você não solicitou essa ação, entre em contato com a equipe do DevIN.', 'If you did not request this, contact the DevIN team.', 'Si no solicitaste esta acción, ponte en contacto con el equipo de DevIN.') . '</p></div>'; // Continua a expressão lógica, encadeamento ou associação do comando anterior.
 
-        return self::enviar($email, $nome, self::mensagem($idioma, 'Exclusão da conta concluída - DevIN', 'Account deletion completed - DevIN', 'Eliminación de cuenta completada - DevIN'), $corpo); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return self::enviar($email, $nome, self::mensagem($idioma, 'Exclusão da conta concluída - DevIN', 'Account deletion completed - DevIN', 'Eliminación de cuenta completada - DevIN'), $corpo); // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     // Detalhe DevIN: Método enviarAvisoAlteracaoSenha: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function enviarAvisoAlteracaoSenha(string $email, string $nome, string $idioma = 'pt-BR'): bool // Explicação DevIN: Declara função/método enviarAvisoAlteracaoSenha, com seus parâmetros e comportamento.
-    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        $nomeSeguro = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeSeguro.
-        $corpo = "<div style='font-family:Arial,sans-serif;padding:24px'>" // Explicação DevIN: Atribui um valor à variável PHP $corpo.
-            . '<h2>' . self::mensagem($idioma, "Olá, {$nomeSeguro}.", "Hello, {$nomeSeguro}.", "Hola, {$nomeSeguro}.") . '</h2>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . '<p>' . self::mensagem($idioma, 'A senha da sua conta DevIN foi alterada com sucesso.', 'Your DevIN account password has been changed successfully.', 'La contraseña de tu cuenta DevIN se cambió correctamente.') . '</p>' // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-            . '<p>' . self::mensagem($idioma, 'Se você não fez essa alteração, recupere o acesso à sua conta e entre em contato com o suporte.', 'If you did not make this change, recover access to your account and contact support.', 'Si no realizaste este cambio, recupera el acceso a tu cuenta y ponte en contacto con soporte.') . '</p></div>'; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
+    public static function enviarAvisoAlteracaoSenha(string $email, string $nome, string $idioma = 'pt-BR'): bool // Declara função/método enviarAvisoAlteracaoSenha, com seus parâmetros e comportamento.
+    { // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $nomeSeguro = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeSeguro.
+        $corpo = "<div style='font-family:Arial,sans-serif;padding:24px'>" // Atribui um valor à variável PHP $corpo.
+            . '<h2>' . self::mensagem($idioma, "Olá, {$nomeSeguro}.", "Hello, {$nomeSeguro}.", "Hola, {$nomeSeguro}.") . '</h2>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . '<p>' . self::mensagem($idioma, 'A senha da sua conta DevIN foi alterada com sucesso.', 'Your DevIN account password has been changed successfully.', 'La contraseña de tu cuenta DevIN se cambió correctamente.') . '</p>' // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+            . '<p>' . self::mensagem($idioma, 'Se você não fez essa alteração, recupere o acesso à sua conta e entre em contato com o suporte.', 'If you did not make this change, recover access to your account and contact support.', 'Si no realizaste este cambio, recupera el acceso a tu cuenta y ponte en contacto con soporte.') . '</p></div>'; // Continua a expressão lógica, encadeamento ou associação do comando anterior.
 
-        return self::enviar($email, $nome, self::mensagem($idioma, 'Sua senha foi alterada - DevIN', 'Your password has been changed - DevIN', 'Tu contraseña fue cambiada - DevIN'), $corpo); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return self::enviar($email, $nome, self::mensagem($idioma, 'Sua senha foi alterada - DevIN', 'Your password has been changed - DevIN', 'Tu contraseña fue cambiada - DevIN'), $corpo); // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     // Detalhe DevIN: Método enviarCodigoRecuperacao6: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function enviarCodigoRecuperacao6(string $email, string $nome, string $codigo, string $idioma = 'pt-BR'): bool // Explicação DevIN: Declara função/método enviarCodigoRecuperacao6, com seus parâmetros e comportamento.
-    { // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    public static function enviarCodigoRecuperacao6(string $email, string $nome, string $codigo, string $idioma = 'pt-BR'): bool // Declara função/método enviarCodigoRecuperacao6, com seus parâmetros e comportamento.
+    { // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
         // Aceita somente seis caracteres alfanuméricos antes de montar a mensagem de recuperação.
-        $codigo = strtoupper($codigo); // Explicação DevIN: Atribui um valor à variável PHP $codigo.
-        if (!preg_match('/^[A-Z0-9]{6}$/', $codigo)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            return false; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $codigo = strtoupper($codigo); // Atribui um valor à variável PHP $codigo.
+        if (!preg_match('/^[A-Z0-9]{6}$/', $codigo)) { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            return false; // Retorna ou produz resultado da função, conforme a expressão informada.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        $codigoSeguro = htmlspecialchars(substr($codigo, 0, 3) . ' ' . substr($codigo, 3), ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $codigoSeguro.
-        $nomeSeguro   = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeSeguro.
+        $codigoSeguro = htmlspecialchars(substr($codigo, 0, 3) . ' ' . substr($codigo, 3), ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $codigoSeguro.
+        $nomeSeguro   = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeSeguro.
 
         $corpo = "
             <div style='font-family:Arial,sans-serif;background-color:#f4f6f9;padding:32px 16px;'>
@@ -294,23 +294,23 @@ class MailerHelper // Explicação DevIN: Declara o tipo MailerHelper e inicia s
                     </p>
                 </div>
             </div>
-        "; // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+        "; // Declara ou continua um valor literal usado pela instrução em andamento.
 
-        return self::enviar($email, $nome, self::mensagem($idioma, 'Código de recuperação de senha - DevIN', 'Password recovery code - DevIN', 'Código de recuperación de contraseña - DevIN'), $corpo); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return self::enviar($email, $nome, self::mensagem($idioma, 'Código de recuperação de senha - DevIN', 'Password recovery code - DevIN', 'Código de recuperación de contraseña - DevIN'), $corpo); // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
 
     /**
      * Envia lembrete para pessoa que ainda não criou o currículo.
      */
     // Detalhe DevIN: Método enviarLembreteCurriculoPendente: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function enviarLembreteCurriculoPendente( // Explicação DevIN: Declara função/método enviarLembreteCurriculoPendente, com seus parâmetros e comportamento.
-        string $emailCandidato, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarLembreteCurriculoPendente.
-        string $nomeCandidato, // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarLembreteCurriculoPendente.
-        string $idioma = 'pt-BR' // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarLembreteCurriculoPendente.
-    ): bool { // Explicação DevIN: Continua expressão ou bloco pertencente a função enviarLembreteCurriculoPendente.
-        $nomeSeguro = htmlspecialchars($nomeCandidato, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeSeguro.
-        $assunto = self::mensagem($idioma, 'Falta pouco! Complete seu currículo no DevIN', 'Almost there! Complete your resume on DevIN', '¡Ya casi! Completa tu currículum en DevIN'); // Explicação DevIN: Atribui um valor à variável PHP $assunto.
+    public static function enviarLembreteCurriculoPendente( // Declara função/método enviarLembreteCurriculoPendente, com seus parâmetros e comportamento.
+        string $emailCandidato, // Continua expressão ou bloco pertencente a função enviarLembreteCurriculoPendente.
+        string $nomeCandidato, // Continua expressão ou bloco pertencente a função enviarLembreteCurriculoPendente.
+        string $idioma = 'pt-BR' // Continua expressão ou bloco pertencente a função enviarLembreteCurriculoPendente.
+    ): bool { // Continua expressão ou bloco pertencente a função enviarLembreteCurriculoPendente.
+        $nomeSeguro = htmlspecialchars($nomeCandidato, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeSeguro.
+        $assunto = self::mensagem($idioma, 'Falta pouco! Complete seu currículo no DevIN', 'Almost there! Complete your resume on DevIN', '¡Ya casi! Completa tu currículum en DevIN'); // Atribui um valor à variável PHP $assunto.
 
         $corpo = "
             <div style='font-family: Arial, sans-serif; padding: 20px; background-color: #f4f6f9;'>
@@ -327,50 +327,50 @@ class MailerHelper // Explicação DevIN: Declara o tipo MailerHelper e inicia s
                     </p>
                 </div>
             </div>
-        "; // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+        "; // Declara ou continua um valor literal usado pela instrução em andamento.
 
-        return self::enviar($emailCandidato, $nomeCandidato, $assunto, $corpo); // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        return self::enviar($emailCandidato, $nomeCandidato, $assunto, $corpo); // Retorna ou produz resultado da função, conforme a expressão informada.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     /**
      * Notifica as empresas sobre um novo candidato que concluiu o currículo.
      */
     // Detalhe DevIN: Método notificarEmpresasNovoCandidato: encapsula uma responsabilidade reutilizável do módulo no contexto de mailer helper. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    public static function notificarEmpresasNovoCandidato( // Explicação DevIN: Declara função/método notificarEmpresasNovoCandidato, com seus parâmetros e comportamento.
-        mysqli $conn, // Explicação DevIN: Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
-        string $nomeCandidato // Explicação DevIN: Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
-    ): void { // Explicação DevIN: Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
+    public static function notificarEmpresasNovoCandidato( // Declara função/método notificarEmpresasNovoCandidato, com seus parâmetros e comportamento.
+        mysqli $conn, // Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
+        string $nomeCandidato // Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
+    ): void { // Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
         // Busca destinos cadastrados uma vez; cada endereço é validado antes do envio individual.
         $query = "
             SELECT e.id_empresa, e.nome, e.email
             FROM empresa e
             WHERE e.email IS NOT NULL AND e.email <> ''
-        "; // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+        "; // Declara ou continua um valor literal usado pela instrução em andamento.
 
-        $result = $conn->query($query); // Explicação DevIN: Executa ou lê resultados de uma consulta ao banco.
+        $result = $conn->query($query); // Executa ou lê resultados de uma consulta ao banco.
 
-        if ($result === false) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            error_log('Erro ao buscar empresas para notificação: ' . $conn->error); // Explicação DevIN: Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
-            return; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if ($result === false) { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            error_log('Erro ao buscar empresas para notificação: ' . $conn->error); // Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
+            return; // Retorna ou produz resultado da função, conforme a expressão informada.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        if ($result->num_rows === 0) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            return; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        if ($result->num_rows === 0) { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            return; // Retorna ou produz resultado da função, conforme a expressão informada.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        $nomeSeguro = htmlspecialchars($nomeCandidato, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeSeguro.
+        $nomeSeguro = htmlspecialchars($nomeCandidato, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeSeguro.
 
-        while ($empresa = $result->fetch_assoc()) { // Explicação DevIN: Inicia repetição ou seleção de casos a partir de expressão de controle.
-            $nomeEmpresaOriginal = $empresa['nome'] ?? 'Empresa'; // Explicação DevIN: Atribui um valor à variável PHP $nomeEmpresaOriginal.
-            $nomeEmpresa         = htmlspecialchars($nomeEmpresaOriginal, ENT_QUOTES, 'UTF-8'); // Explicação DevIN: Atribui um valor à variável PHP $nomeEmpresa.
-            $emailEmpresa        = trim($empresa['email'] ?? ''); // Explicação DevIN: Atribui um valor à variável PHP $emailEmpresa.
-            $idioma = ProfileLanguagePreference::load($conn, 'empresa', (int) $empresa['id_empresa']); // Explicação DevIN: Atribui um valor à variável PHP $idioma.
+        while ($empresa = $result->fetch_assoc()) { // Inicia repetição ou seleção de casos a partir de expressão de controle.
+            $nomeEmpresaOriginal = $empresa['nome'] ?? 'Empresa'; // Atribui um valor à variável PHP $nomeEmpresaOriginal.
+            $nomeEmpresa         = htmlspecialchars($nomeEmpresaOriginal, ENT_QUOTES, 'UTF-8'); // Atribui um valor à variável PHP $nomeEmpresa.
+            $emailEmpresa        = trim($empresa['email'] ?? ''); // Atribui um valor à variável PHP $emailEmpresa.
+            $idioma = ProfileLanguagePreference::load($conn, 'empresa', (int) $empresa['id_empresa']); // Atribui um valor à variável PHP $idioma.
 
-            if ($emailEmpresa === '' || !filter_var($emailEmpresa, FILTER_VALIDATE_EMAIL)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                continue; // Explicação DevIN: Controla a continuação ou saída de laço/seleção.
-            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+            if ($emailEmpresa === '' || !filter_var($emailEmpresa, FILTER_VALIDATE_EMAIL)) { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                continue; // Controla a continuação ou saída de laço/seleção.
+            } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-            $assunto = self::mensagem($idioma, 'Novo Candidato Disponível - DevIN', 'New Candidate Available - DevIN', 'Nuevo candidato disponible - DevIN'); // Explicação DevIN: Atribui um valor à variável PHP $assunto.
+            $assunto = self::mensagem($idioma, 'Novo Candidato Disponível - DevIN', 'New Candidate Available - DevIN', 'Nuevo candidato disponible - DevIN'); // Atribui um valor à variável PHP $assunto.
 
             $corpo = "
                 <div style='font-family: Arial, sans-serif; padding: 20px; background-color: #f4f6f9;'>
@@ -381,11 +381,11 @@ class MailerHelper // Explicação DevIN: Declara o tipo MailerHelper e inicia s
                         <p>" . self::mensagem($idioma, 'Acesse a plataforma para consultar os candidatos disponíveis.', 'Visit the platform to view available candidates.', 'Accede a la plataforma para consultar los candidatos disponibles.') . "</p>
                     </div>
                 </div>
-            "; // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+            "; // Declara ou continua um valor literal usado pela instrução em andamento.
 
-            self::enviar($emailEmpresa, $nomeEmpresaOriginal, $assunto, $corpo); // Explicação DevIN: Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+            self::enviar($emailEmpresa, $nomeEmpresaOriginal, $assunto, $corpo); // Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        $result->free(); // Explicação DevIN: Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-} // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        $result->free(); // Continua expressão ou bloco pertencente a função notificarEmpresasNovoCandidato.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+} // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.

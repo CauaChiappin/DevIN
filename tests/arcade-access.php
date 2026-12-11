@@ -1,4 +1,4 @@
-<?php // Explicação DevIN: Abre código PHP interpretado no servidor.
+<?php // Abre código PHP interpretado no servidor.
 declare(strict_types=1); // Verificação do acesso secreto e do isolamento da sessão.
 require_once __DIR__ . '/../php/controllers/ArcadeAccess.php'; // Verificação do acesso secreto e do isolamento da sessão.
 

@@ -1,80 +1,80 @@
-<!DOCTYPE html> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+<!DOCTYPE html> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
 <!-- Detalhe DevIN: REVISÃO DETALHADA DEVIN — html/login.html Finalidade: login. Domínio: páginas e formulários. Percurso: entrada -> validação -> regra de negócio -> resposta ou efeito. Os comentários ao lado de cada instrução são mantidos; as notas adicionais explicam as decisões e os efeitos do bloco sem modificar o comportamento. -->
 
-<html lang="pt-br"> <!-- Explicação DevIN: Declara elemento raiz do documento HTML. -->
-<head> <!-- Explicação DevIN: Declara metadados e dependências do documento. -->
-    <meta charset="UTF-8"> <!-- Explicação DevIN: Declara metadado de navegação. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Explicação DevIN: Declara metadado de navegação. -->
-    <link rel="stylesheet" href="../css/login.css?v=20261109-visual"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="stylesheet" href="../css/site-navigation.css"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <title>Devin|Login</title> <!-- Explicação DevIN: Declara elemento de marcação. -->
-    <link rel="stylesheet" href="../css/ui-consistency.css?v=20261118-1"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-</head> <!-- Explicação DevIN: Fecha elemento head do documento. -->
-<body> <!-- Explicação DevIN: Declara corpo visível da página. -->
+<html lang="pt-br"> <!-- Declara elemento raiz do documento HTML. -->
+<head> <!-- Declara metadados e dependências do documento. -->
+    <meta charset="UTF-8"> <!-- Declara metadado de navegação. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Declara metadado de navegação. -->
+    <link rel="stylesheet" href="../css/login.css?v=20261109-visual"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="stylesheet" href="../css/site-navigation.css"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <title>Devin|Login</title> <!-- Declara elemento de marcação. -->
+    <link rel="stylesheet" href="../css/ui-consistency.css?v=20261118-1"> <!-- Declara dependência ou relação com arquivo externo. -->
+</head> <!-- Fecha elemento head do documento. -->
+<body> <!-- Declara corpo visível da página. -->
 
     <!-- Detalhe DevIN: Bloco header: organiza informação e controles; manter rótulos, ordem de foco e uso em celular. -->
-    <header class="cabecalho-site"> <!-- Explicação DevIN: Declara cabeçalho da seção ou página. -->
-        <a class="marca" href="index.html">Dev<span>IN</span></a> <!-- Explicação DevIN: Declara link de navegação. A linha reúne múltiplos elementos. -->
-        <button class="site-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false" data-site-menu-toggle> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. -->
-            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span> <!-- Explicação DevIN: Declara trecho em linha. Inclui atributos de acessibilidade. A linha reúne múltiplos elementos. -->
-        </button> <!-- Explicação DevIN: Fecha elemento button do documento. -->
+    <header class="cabecalho-site"> <!-- Declara cabeçalho da seção ou página. -->
+        <a class="marca" href="index.html">Dev<span>IN</span></a> <!-- Declara link de navegação. A linha reúne múltiplos elementos. -->
+        <button class="site-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false" data-site-menu-toggle> <!-- Declara botão de ação. Inclui atributos de acessibilidade. -->
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span> <!-- Declara trecho em linha. Inclui atributos de acessibilidade. A linha reúne múltiplos elementos. -->
+        </button> <!-- Fecha elemento button do documento. -->
 
         <!-- Detalhe DevIN: Bloco nav: organiza informação e controles; manter rótulos, ordem de foco e uso em celular. -->
-        <nav class="navegacao" aria-label="Navegação principal"> <!-- Explicação DevIN: Declara navegação. Inclui atributos de acessibilidade. -->
-            <a href="index.html#conheca">Conheça o DevIN</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            <a href="index.html#etapas">Etapas</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            <a href="index.html#contato">Contato</a> <!-- Explicação DevIN: Declara link de navegação. -->
-        </nav> <!-- Explicação DevIN: Fecha elemento nav do documento. -->
+        <nav class="navegacao" aria-label="Navegação principal"> <!-- Declara navegação. Inclui atributos de acessibilidade. -->
+            <a href="index.html#conheca">Conheça o DevIN</a> <!-- Declara link de navegação. -->
+            <a href="index.html#etapas">Etapas</a> <!-- Declara link de navegação. -->
+            <a href="index.html#contato">Contato</a> <!-- Declara link de navegação. -->
+        </nav> <!-- Fecha elemento nav do documento. -->
 
-        <div class="acoes"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-            <a class="botao botao-branco" href="cadastro_pessoa.html">Cadastrar-se</a> <!-- Explicação DevIN: Declara link de navegação. -->
-        </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-    </header> <!-- Explicação DevIN: Fecha elemento header do documento. -->
+        <div class="acoes"> <!-- Declara agrupamento de elementos. -->
+            <a class="botao botao-branco" href="cadastro_pessoa.html">Cadastrar-se</a> <!-- Declara link de navegação. -->
+        </div> <!-- Fecha elemento div do documento. -->
+    </header> <!-- Fecha elemento header do documento. -->
 
     <!-- Área principal combina a ilustração da plataforma com o formulário de autenticação. -->
     <!-- Detalhe DevIN: Bloco main: organiza informação e controles; manter rótulos, ordem de foco e uso em celular. -->
-    <main class="conteudo-login"> <!-- Explicação DevIN: Declara conteúdo principal da página. -->
+    <main class="conteudo-login"> <!-- Declara conteúdo principal da página. -->
         
-        <div class="robo-area"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-            <img class="gif-robo" src="../img/robologin.gif" alt="Robô DevIN"> <!-- Explicação DevIN: Declara imagem na interface. -->
-        </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+        <div class="robo-area"> <!-- Declara agrupamento de elementos. -->
+            <img class="gif-robo" src="../img/robologin.gif" alt="Robô DevIN"> <!-- Declara imagem na interface. -->
+        </div> <!-- Fecha elemento div do documento. -->
 
-        <div class="area-login"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-            <h1>Login</h1> <!-- Explicação DevIN: Declara título principal. -->
+        <div class="area-login"> <!-- Declara agrupamento de elementos. -->
+            <h1>Login</h1> <!-- Declara título principal. -->
             <!-- As credenciais são enviadas ao backend por POST para validação e criação da sessão. -->
             <!-- Detalhe DevIN: Bloco form: organiza informação e controles; manter rótulos, ordem de foco e uso em celular. -->
-            <form action="../php/login.php" method="POST"> <!-- Explicação DevIN: Declara formulário de entrada de dados. -->
-                <div class="grupo-campo"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <label for="email">Email:</label> <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
-                    <input type="email" id="email" name="email" placeholder="Seu email..." required> <!-- Explicação DevIN: Declara campo de entrada. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+            <form action="../php/login.php" method="POST"> <!-- Declara formulário de entrada de dados. -->
+                <div class="grupo-campo"> <!-- Declara agrupamento de elementos. -->
+                    <label for="email">Email:</label> <!-- Declara rótulo associado a um campo. -->
+                    <input type="email" id="email" name="email" placeholder="Seu email..." required> <!-- Declara campo de entrada. -->
+                </div> <!-- Fecha elemento div do documento. -->
                 
-                <div class="grupo-campo campo-senha input-container"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <label for="senha">Senha:</label> <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
-                    <input type="password" id="senha" name="senha" placeholder="Sua senha..." required> <!-- Explicação DevIN: Declara campo de entrada. -->
+                <div class="grupo-campo campo-senha input-container"> <!-- Declara agrupamento de elementos. -->
+                    <label for="senha">Senha:</label> <!-- Declara rótulo associado a um campo. -->
+                    <input type="password" id="senha" name="senha" placeholder="Sua senha..." required> <!-- Declara campo de entrada. -->
                     
-                    <button type="button" id="btn-mostrar"> <!-- Explicação DevIN: Declara botão de ação. -->
-                        <img id="img-olho" src="../img/olho_fechado.png" alt="Mostrar Senha"> <!-- Explicação DevIN: Declara imagem na interface. -->
-                    </button> <!-- Explicação DevIN: Fecha elemento button do documento. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+                    <button type="button" id="btn-mostrar"> <!-- Declara botão de ação. -->
+                        <img id="img-olho" src="../img/olho_fechado.png" alt="Mostrar Senha"> <!-- Declara imagem na interface. -->
+                    </button> <!-- Fecha elemento button do documento. -->
+                </div> <!-- Fecha elemento div do documento. -->
 
-                <a href="../php/recuperacao.php" class="link-esqueceu">Esqueceu a Senha?</a> <!-- Explicação DevIN: Declara link de navegação. -->
+                <a href="../php/recuperacao.php" class="link-esqueceu">Esqueceu a Senha?</a> <!-- Declara link de navegação. -->
 
-                <button type="submit" class="botao-entrar">Entrar</button> <!-- Explicação DevIN: Declara botão de ação. -->
-            </form> <!-- Explicação DevIN: Fecha elemento form do documento. -->
+                <button type="submit" class="botao-entrar">Entrar</button> <!-- Declara botão de ação. -->
+            </form> <!-- Fecha elemento form do documento. -->
             
-            <p class="texto-politica"> <!-- Explicação DevIN: Declara parágrafo. -->
-                Ao continuar, você reconhece a <a href="politica_privacidade.html">Política de Privacidade</a> do DevIN. <!-- Explicação DevIN: Declara link de navegação. -->
-            </p> <!-- Explicação DevIN: Fecha elemento p do documento. -->
-        </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-<script src="../js/login.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
-<script src="../js/site-navigation.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
-    </main> <!-- Explicação DevIN: Fecha elemento main do documento. -->
+            <p class="texto-politica"> <!-- Declara parágrafo. -->
+                Ao continuar, você reconhece a <a href="politica_privacidade.html">Política de Privacidade</a> do DevIN. <!-- Declara link de navegação. -->
+            </p> <!-- Fecha elemento p do documento. -->
+        </div> <!-- Fecha elemento div do documento. -->
+<script src="../js/login.js"></script> <!-- Declara script ou dependência JavaScript. -->
+<script src="../js/site-navigation.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    </main> <!-- Fecha elemento main do documento. -->
 
-<script src="../js/lenis-global.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
-</body> <!-- Explicação DevIN: Fecha elemento body do documento. -->
-</html> <!-- Explicação DevIN: Fecha elemento html do documento. -->
+<script src="../js/lenis-global.js"></script> <!-- Declara script ou dependência JavaScript. -->
+</body> <!-- Fecha elemento body do documento. -->
+</html> <!-- Fecha elemento html do documento. -->

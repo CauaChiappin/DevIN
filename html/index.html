@@ -1,256 +1,256 @@
-<!DOCTYPE html> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+<!DOCTYPE html> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
 <!-- Detalhe DevIN: REVISÃO DETALHADA DEVIN — html/index.html Finalidade: index. Domínio: páginas e formulários. Percurso: entrada -> validação -> regra de negócio -> resposta ou efeito. Os comentários ao lado de cada instrução são mantidos; as notas adicionais explicam as decisões e os efeitos do bloco sem modificar o comportamento. -->
 
-<html lang="pt-BR"> <!-- Explicação DevIN: Declara elemento raiz do documento HTML. -->
+<html lang="pt-BR"> <!-- Declara elemento raiz do documento HTML. -->
 
-<head> <!-- Explicação DevIN: Declara metadados e dependências do documento. -->
-    <meta charset="UTF-8"> <!-- Explicação DevIN: Declara metadado de navegação. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Explicação DevIN: Declara metadado de navegação. -->
-    <title>DevIN</title> <!-- Explicação DevIN: Declara elemento de marcação. -->
-    <script src="../js/index-language.js"></script> <!-- Explicação DevIN: Declara script ou dependência JavaScript. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="stylesheet" href="../css/style.css"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="stylesheet" href="../css/site-navigation.css"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-    <link rel="stylesheet" href="../css/ui-consistency.css?v=20261118-1"> <!-- Explicação DevIN: Declara dependência ou relação com arquivo externo. -->
-</head> <!-- Explicação DevIN: Fecha elemento head do documento. -->
+<head> <!-- Declara metadados e dependências do documento. -->
+    <meta charset="UTF-8"> <!-- Declara metadado de navegação. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Declara metadado de navegação. -->
+    <title>DevIN</title> <!-- Declara elemento de marcação. -->
+    <script src="../js/index-language.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="stylesheet" href="../css/style.css"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="stylesheet" href="../css/site-navigation.css"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css"> <!-- Declara dependência ou relação com arquivo externo. -->
+    <link rel="stylesheet" href="../css/ui-consistency.css?v=20261118-1"> <!-- Declara dependência ou relação com arquivo externo. -->
+</head> <!-- Fecha elemento head do documento. -->
 
-<body> <!-- Explicação DevIN: Declara corpo visível da página. -->
-    <header class="cabecalho-site"> <!-- Explicação DevIN: Declara cabeçalho da seção ou página. -->
-        <nav class="navegacao" aria-label="Navegação principal"> <!-- Explicação DevIN: Declara navegação. Inclui atributos de acessibilidade. -->
-            <a class="marca" href="#inicio">Dev<span>IN</span></a> <!-- Explicação DevIN: Declara link de navegação. A linha reúne múltiplos elementos. -->
+<body> <!-- Declara corpo visível da página. -->
+    <header class="cabecalho-site"> <!-- Declara cabeçalho da seção ou página. -->
+        <nav class="navegacao" aria-label="Navegação principal"> <!-- Declara navegação. Inclui atributos de acessibilidade. -->
+            <a class="marca" href="#inicio">Dev<span>IN</span></a> <!-- Declara link de navegação. A linha reúne múltiplos elementos. -->
             <button class="site-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu"
                 aria-expanded="false" data-site-menu-toggle>
-                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span> <!-- Explicação DevIN: Declara trecho em linha. Inclui atributos de acessibilidade. A linha reúne múltiplos elementos. -->
-            </button> <!-- Explicação DevIN: Fecha elemento button do documento. -->
-            <div class="site-menu" id="site-menu" data-site-menu> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <div class="menu"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <a href="#conheca">Conhe&ccedil;a o DevIN</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                    <a href="#etapas">Etapas</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                    <a href="#contato">Contato</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                <div class="acoes"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <a class="botao botao-azul" href="../php/login.php">Entrar</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                    <a class="botao botao-branco" href="../php/cadastro_pessoa.php">Cadastrar-se</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                    <label class="language-picker" for="site-language"> <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
-                        <span>Idioma</span> <!-- Explicação DevIN: Declara trecho em linha. -->
-                        <select id="site-language" aria-label="Idioma"> <!-- Explicação DevIN: Declara seleção de opções. Inclui atributos de acessibilidade. -->
-                            <option value="pt-BR">Português</option> <!-- Explicação DevIN: Declara opção selecionável. -->
-                            <option value="en">English</option> <!-- Explicação DevIN: Declara opção selecionável. -->
-                            <option value="es">Español</option> <!-- Explicação DevIN: Declara opção selecionável. -->
-                        </select> <!-- Explicação DevIN: Fecha elemento select do documento. -->
-                    </label> <!-- Explicação DevIN: Fecha elemento label do documento. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-        </nav> <!-- Explicação DevIN: Fecha elemento nav do documento. -->
-    </header> <!-- Explicação DevIN: Fecha elemento header do documento. -->
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span> <!-- Declara trecho em linha. Inclui atributos de acessibilidade. A linha reúne múltiplos elementos. -->
+            </button> <!-- Fecha elemento button do documento. -->
+            <div class="site-menu" id="site-menu" data-site-menu> <!-- Declara agrupamento de elementos. -->
+                <div class="menu"> <!-- Declara agrupamento de elementos. -->
+                    <a href="#conheca">Conhe&ccedil;a o DevIN</a> <!-- Declara link de navegação. -->
+                    <a href="#etapas">Etapas</a> <!-- Declara link de navegação. -->
+                    <a href="#contato">Contato</a> <!-- Declara link de navegação. -->
+                </div> <!-- Fecha elemento div do documento. -->
+                <div class="acoes"> <!-- Declara agrupamento de elementos. -->
+                    <a class="botao botao-azul" href="../php/login.php">Entrar</a> <!-- Declara link de navegação. -->
+                    <a class="botao botao-branco" href="../php/cadastro_pessoa.php">Cadastrar-se</a> <!-- Declara link de navegação. -->
+                    <label class="language-picker" for="site-language"> <!-- Declara rótulo associado a um campo. -->
+                        <span>Idioma</span> <!-- Declara trecho em linha. -->
+                        <select id="site-language" aria-label="Idioma"> <!-- Declara seleção de opções. Inclui atributos de acessibilidade. -->
+                            <option value="pt-BR">Português</option> <!-- Declara opção selecionável. -->
+                            <option value="en">English</option> <!-- Declara opção selecionável. -->
+                            <option value="es">Español</option> <!-- Declara opção selecionável. -->
+                        </select> <!-- Fecha elemento select do documento. -->
+                    </label> <!-- Fecha elemento label do documento. -->
+                </div> <!-- Fecha elemento div do documento. -->
+            </div> <!-- Fecha elemento div do documento. -->
+        </nav> <!-- Fecha elemento nav do documento. -->
+    </header> <!-- Fecha elemento header do documento. -->
 
     <!-- Reúne apresentação, etapas de uso, empresas parceiras e contato em seções navegáveis. -->
-    <main> <!-- Explicação DevIN: Declara conteúdo principal da página. -->
-        <section class="principal tamanho-tela" id="inicio" aria-labelledby="titulo-inicio"> <!-- Explicação DevIN: Declara seção temática. Inclui atributos de acessibilidade. -->
-            <div class="texto-principal"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
+    <main> <!-- Declara conteúdo principal da página. -->
+        <section class="principal tamanho-tela" id="inicio" aria-labelledby="titulo-inicio"> <!-- Declara seção temática. Inclui atributos de acessibilidade. -->
+            <div class="texto-principal"> <!-- Declara agrupamento de elementos. -->
                 <h1 class="titulo-principal" id="titulo-inicio">Comece novo.<br>Comece o <span class="palavra-rotativa-index"
                         data-rotating-word-index>universo</span><span class="ponto-rotativo-index"
-                        data-rotating-point-index>.</span></h1> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                <p>Encontre vagas, est&aacute;gios e oportunidades de jovem aprendiz em tecnologia.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                <div class="acoes-principal" role="group" aria-label="Ações principais"> <!-- Explicação DevIN: Declara agrupamento de elementos. Inclui atributos de acessibilidade. -->
-                    <a class="botao botao-azul cta-principal" href="../php/cadastro_pessoa.php">Criar meu curr&iacute;culo</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                    <a class="link-empresa" href="../php/cadastro_empresa.php">&Eacute; uma empresa? Anuncie vagas</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-            <img class="arte-principal" src="../img/firstIndex.png" alt="Pessoa programando"> <!-- Explicação DevIN: Declara imagem na interface. -->
-        </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
+                        data-rotating-point-index>.</span></h1> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                <p>Encontre vagas, est&aacute;gios e oportunidades de jovem aprendiz em tecnologia.</p> <!-- Declara parágrafo. -->
+                <div class="acoes-principal" role="group" aria-label="Ações principais"> <!-- Declara agrupamento de elementos. Inclui atributos de acessibilidade. -->
+                    <a class="botao botao-azul cta-principal" href="../php/cadastro_pessoa.php">Criar meu curr&iacute;culo</a> <!-- Declara link de navegação. -->
+                    <a class="link-empresa" href="../php/cadastro_empresa.php">&Eacute; uma empresa? Anuncie vagas</a> <!-- Declara link de navegação. -->
+                </div> <!-- Fecha elemento div do documento. -->
+            </div> <!-- Fecha elemento div do documento. -->
+            <img class="arte-principal" src="../img/firstIndex.png" alt="Pessoa programando"> <!-- Declara imagem na interface. -->
+        </section> <!-- Fecha elemento section do documento. -->
 
-        <section class="sobre tamanho-tela" id="conheca"> <!-- Explicação DevIN: Declara seção temática. -->
-            <div class="titulo-sobre"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <h2>Conhe&ccedil;a o DevIN</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                <p>Somos um site especializado em vagas de emprego, est&aacute;gios e jovem aprendiz. Ajudamos empresas <!-- Explicação DevIN: Declara parágrafo. -->
-                    a contratar pessoas qualificadas ou que desejam aprender.</p> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+        <section class="sobre tamanho-tela" id="conheca"> <!-- Declara seção temática. -->
+            <div class="titulo-sobre"> <!-- Declara agrupamento de elementos. -->
+                <h2>Conhe&ccedil;a o DevIN</h2> <!-- Declara subtítulo de segundo nível. -->
+                <p>Somos um site especializado em vagas de emprego, est&aacute;gios e jovem aprendiz. Ajudamos empresas <!-- Declara parágrafo. -->
+                    a contratar pessoas qualificadas ou que desejam aprender.</p> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="linha-sobre linha-curriculo"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <img src="../img/curriculo.png" alt="Curr&iacute;culo na DevIN"> <!-- Explicação DevIN: Declara imagem na interface. -->
-                <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <h3>Curr&iacute;culo</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
-                    <p>Crie o seu curr&iacute;culo na DevIN e use para candidatar-se para vagas de empresas</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+            <div class="linha-sobre linha-curriculo"> <!-- Declara agrupamento de elementos. -->
+                <img src="../img/curriculo.png" alt="Curr&iacute;culo na DevIN"> <!-- Declara imagem na interface. -->
+                <div> <!-- Declara agrupamento de elementos. -->
+                    <h3>Curr&iacute;culo</h3> <!-- Declara subtítulo de terceiro nível. -->
+                    <p>Crie o seu curr&iacute;culo na DevIN e use para candidatar-se para vagas de empresas</p> <!-- Declara parágrafo. -->
+                </div> <!-- Fecha elemento div do documento. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="linha-sobre linha-feed"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <h3>Feed de vagas</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
-                    <p>Explore um feed de vagas, com in&uacute;meras oportunidades de trabalho, como jovem aprendiz, est&aacute;gios e empregos.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                <img src="../img/feed.png" alt="Feed de vagas"> <!-- Explicação DevIN: Declara imagem na interface. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-        </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
+            <div class="linha-sobre linha-feed"> <!-- Declara agrupamento de elementos. -->
+                <div> <!-- Declara agrupamento de elementos. -->
+                    <h3>Feed de vagas</h3> <!-- Declara subtítulo de terceiro nível. -->
+                    <p>Explore um feed de vagas, com in&uacute;meras oportunidades de trabalho, como jovem aprendiz, est&aacute;gios e empregos.</p> <!-- Declara parágrafo. -->
+                </div> <!-- Fecha elemento div do documento. -->
+                <img src="../img/feed.png" alt="Feed de vagas"> <!-- Declara imagem na interface. -->
+            </div> <!-- Fecha elemento div do documento. -->
+        </section> <!-- Fecha elemento section do documento. -->
 
         <!-- Explica em ordem as etapas necessárias para usar a plataforma. -->
-        <section class="bloco-etapas tamanho-tela" id="etapas"> <!-- Explicação DevIN: Declara seção temática. -->
-            <div class="cabecalho-etapas"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <h2>DevIN em 3 etapas</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                <p>Com poucos passos voc&ecirc; consegue seu trabalho/sua vaga</p> <!-- Explicação DevIN: Declara parágrafo. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+        <section class="bloco-etapas tamanho-tela" id="etapas"> <!-- Declara seção temática. -->
+            <div class="cabecalho-etapas"> <!-- Declara agrupamento de elementos. -->
+                <h2>DevIN em 3 etapas</h2> <!-- Declara subtítulo de segundo nível. -->
+                <p>Com poucos passos voc&ecirc; consegue seu trabalho/sua vaga</p> <!-- Declara parágrafo. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="lista-etapas"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <div class="etapa"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <span>1</span> <!-- Explicação DevIN: Declara trecho em linha. -->
-                    <p>Crie sua<br>conta</p> <!-- Explicação DevIN: Declara parágrafo. A linha reúne múltiplos elementos. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                <div class="seta"></div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <div class="etapa"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <span>2</span> <!-- Explicação DevIN: Declara trecho em linha. -->
-                    <p>Curr&iacute;culo</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                <div class="seta"></div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <div class="etapa ativo"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <span>3</span> <!-- Explicação DevIN: Declara trecho em linha. -->
-                    <i></i> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <p>Candidatar-se</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+            <div class="lista-etapas"> <!-- Declara agrupamento de elementos. -->
+                <div class="etapa"> <!-- Declara agrupamento de elementos. -->
+                    <span>1</span> <!-- Declara trecho em linha. -->
+                    <p>Crie sua<br>conta</p> <!-- Declara parágrafo. A linha reúne múltiplos elementos. -->
+                </div> <!-- Fecha elemento div do documento. -->
+                <div class="seta"></div> <!-- Declara agrupamento de elementos. -->
+                <div class="etapa"> <!-- Declara agrupamento de elementos. -->
+                    <span>2</span> <!-- Declara trecho em linha. -->
+                    <p>Curr&iacute;culo</p> <!-- Declara parágrafo. -->
+                </div> <!-- Fecha elemento div do documento. -->
+                <div class="seta"></div> <!-- Declara agrupamento de elementos. -->
+                <div class="etapa ativo"> <!-- Declara agrupamento de elementos. -->
+                    <span>3</span> <!-- Declara trecho em linha. -->
+                    <i></i> <!-- Declara elemento de marcação. -->
+                    <p>Candidatar-se</p> <!-- Declara parágrafo. -->
+                </div> <!-- Fecha elemento div do documento. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="formato"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <img src="../img/desejado.png" alt="Desejado"> <!-- Explicação DevIN: Declara imagem na interface. -->
-                <div> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <p>Aqui seu curr&iacute;culo j&aacute; sai do jeitinho que as grandes empresas querem</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-        </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
+            <div class="formato"> <!-- Declara agrupamento de elementos. -->
+                <img src="../img/desejado.png" alt="Desejado"> <!-- Declara imagem na interface. -->
+                <div> <!-- Declara agrupamento de elementos. -->
+                    <p>Aqui seu curr&iacute;culo j&aacute; sai do jeitinho que as grandes empresas querem</p> <!-- Declara parágrafo. -->
+                </div> <!-- Fecha elemento div do documento. -->
+            </div> <!-- Fecha elemento div do documento. -->
+        </section> <!-- Fecha elemento section do documento. -->
 
-        <section class="empresas tamanho-tela" aria-label="Empresas que contratam"> <!-- Explicação DevIN: Declara seção temática. Inclui atributos de acessibilidade. -->
-            <h2 class="texto-empresas">Empresas que contratam estagiários e jovens aprendizes em tecnologia</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
+        <section class="empresas tamanho-tela" aria-label="Empresas que contratam"> <!-- Declara seção temática. Inclui atributos de acessibilidade. -->
+            <h2 class="texto-empresas">Empresas que contratam estagiários e jovens aprendizes em tecnologia</h2> <!-- Declara subtítulo de segundo nível. -->
 
-            <div class="marquee-empresas marquee-direita"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <div class="marquee-trilho"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <span>Microsoft</span><span>Google</span><span>Amazon</span><span>Meta</span><span>Oracle</span><span>Salesforce</span><span>iFood</span><span>Mercado <!-- Explicação DevIN: Declara trecho em linha. A linha reúne múltiplos elementos. -->
-                        Livre</span> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                    <span>Microsoft</span><span>Google</span><span>Amazon</span><span>Meta</span><span>Oracle</span><span>Salesforce</span><span>iFood</span><span>Mercado <!-- Explicação DevIN: Declara trecho em linha. A linha reúne múltiplos elementos. -->
-                        Livre</span> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+            <div class="marquee-empresas marquee-direita"> <!-- Declara agrupamento de elementos. -->
+                <div class="marquee-trilho"> <!-- Declara agrupamento de elementos. -->
+                    <span>Microsoft</span><span>Google</span><span>Amazon</span><span>Meta</span><span>Oracle</span><span>Salesforce</span><span>iFood</span><span>Mercado <!-- Declara trecho em linha. A linha reúne múltiplos elementos. -->
+                        Livre</span> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                    <span>Microsoft</span><span>Google</span><span>Amazon</span><span>Meta</span><span>Oracle</span><span>Salesforce</span><span>iFood</span><span>Mercado <!-- Declara trecho em linha. A linha reúne múltiplos elementos. -->
+                        Livre</span> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                </div> <!-- Fecha elemento div do documento. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="marquee-empresas marquee-esquerda"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <div class="marquee-trilho"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <span>Nubank</span><span>Ita&uacute;</span><span>Bradesco</span><span>PicPay</span><span>Stone</span><span>Localiza</span><span>Magazine <!-- Explicação DevIN: Declara trecho em linha. A linha reúne múltiplos elementos. -->
-                        Luiza</span><span>Globo</span> <!-- Explicação DevIN: Declara trecho em linha. -->
-                    <span>Nubank</span><span>Ita&uacute;</span><span>Bradesco</span><span>PicPay</span><span>Stone</span><span>Localiza</span><span>Magazine <!-- Explicação DevIN: Declara trecho em linha. A linha reúne múltiplos elementos. -->
-                        Luiza</span><span>Globo</span> <!-- Explicação DevIN: Declara trecho em linha. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+            <div class="marquee-empresas marquee-esquerda"> <!-- Declara agrupamento de elementos. -->
+                <div class="marquee-trilho"> <!-- Declara agrupamento de elementos. -->
+                    <span>Nubank</span><span>Ita&uacute;</span><span>Bradesco</span><span>PicPay</span><span>Stone</span><span>Localiza</span><span>Magazine <!-- Declara trecho em linha. A linha reúne múltiplos elementos. -->
+                        Luiza</span><span>Globo</span> <!-- Declara trecho em linha. -->
+                    <span>Nubank</span><span>Ita&uacute;</span><span>Bradesco</span><span>PicPay</span><span>Stone</span><span>Localiza</span><span>Magazine <!-- Declara trecho em linha. A linha reúne múltiplos elementos. -->
+                        Luiza</span><span>Globo</span> <!-- Declara trecho em linha. -->
+                </div> <!-- Fecha elemento div do documento. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="acao-empresas"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <a class="botao botao-azul" href="../php/cadastro_pessoa.php">Criar meu currículo</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-        </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
+            <div class="acao-empresas"> <!-- Declara agrupamento de elementos. -->
+                <a class="botao botao-azul" href="../php/cadastro_pessoa.php">Criar meu currículo</a> <!-- Declara link de navegação. -->
+            </div> <!-- Fecha elemento div do documento. -->
+        </section> <!-- Fecha elemento section do documento. -->
 
         <!-- Centraliza os canais de contato e os links de apoio da plataforma. -->
-        <section class="contato tamanho-tela" id="contato"> <!-- Explicação DevIN: Declara seção temática. -->
-            <div class="suporte"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <div class="info-suporte"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                    <img class="fone" src="../img/headset.png" alt=""> <!-- Explicação DevIN: Declara imagem na interface. -->
-                    <h2>Enfrentando d&uacute;vidas ou problemas?</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                    <p>Entre em contato conosco</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                    <div class="sac"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                        <span>SAC</span> <!-- Explicação DevIN: Declara trecho em linha. -->
-                        <a href="mailto:devinalcina@gmail.com"> <!-- Explicação DevIN: Declara link de navegação. -->
-                            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <!-- Explicação DevIN: Declara gráfico vetorial. Inclui atributos de acessibilidade. -->
-                                <rect x="2" y="4" width="20" height="16" rx="2"></rect> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path> <!-- Explicação DevIN: Declara contorno vetorial. -->
-                            </svg> <!-- Explicação DevIN: Fecha elemento svg do documento. -->
-                            Email suporte <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                        </a> <!-- Explicação DevIN: Fecha elemento a do documento. -->
-                        <a href="tel:+5511965512472"> <!-- Explicação DevIN: Declara link de navegação. -->
-                            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <!-- Explicação DevIN: Declara gráfico vetorial. Inclui atributos de acessibilidade. -->
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92z"></path> <!-- Explicação DevIN: Declara contorno vetorial. -->
-                            </svg> <!-- Explicação DevIN: Fecha elemento svg do documento. -->
-                            Tel: (11) 96551-2472 <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                        </a> <!-- Explicação DevIN: Fecha elemento a do documento. -->
-                    </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-                <img class="imagem-suporte" src="../img/julio.jpeg" alt="Atendente de suporte"> <!-- Explicação DevIN: Declara imagem na interface. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+        <section class="contato tamanho-tela" id="contato"> <!-- Declara seção temática. -->
+            <div class="suporte"> <!-- Declara agrupamento de elementos. -->
+                <div class="info-suporte"> <!-- Declara agrupamento de elementos. -->
+                    <img class="fone" src="../img/headset.png" alt=""> <!-- Declara imagem na interface. -->
+                    <h2>Enfrentando d&uacute;vidas ou problemas?</h2> <!-- Declara subtítulo de segundo nível. -->
+                    <p>Entre em contato conosco</p> <!-- Declara parágrafo. -->
+                    <div class="sac"> <!-- Declara agrupamento de elementos. -->
+                        <span>SAC</span> <!-- Declara trecho em linha. -->
+                        <a href="mailto:devinalcina@gmail.com"> <!-- Declara link de navegação. -->
+                            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <!-- Declara gráfico vetorial. Inclui atributos de acessibilidade. -->
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect> <!-- Declara elemento de marcação. -->
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path> <!-- Declara contorno vetorial. -->
+                            </svg> <!-- Fecha elemento svg do documento. -->
+                            Email suporte <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                        </a> <!-- Fecha elemento a do documento. -->
+                        <a href="tel:+5511965512472"> <!-- Declara link de navegação. -->
+                            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <!-- Declara gráfico vetorial. Inclui atributos de acessibilidade. -->
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92z"></path> <!-- Declara contorno vetorial. -->
+                            </svg> <!-- Fecha elemento svg do documento. -->
+                            Tel: (11) 96551-2472 <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                        </a> <!-- Fecha elemento a do documento. -->
+                    </div> <!-- Fecha elemento div do documento. -->
+                </div> <!-- Fecha elemento div do documento. -->
+                <img class="imagem-suporte" src="../img/julio.jpeg" alt="Atendente de suporte"> <!-- Declara imagem na interface. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="perguntas"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <h2>D&uacute;vidas mais frequentes</h2> <!-- Explicação DevIN: Declara subtítulo de segundo nível. -->
-                <details name="duvidas-frequentes"> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <summary>Como crio minha conta e meu curr&iacute;culo?</summary> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <p>Selecione &ldquo;Cadastrar-se&rdquo;, informe seus dados e, ap&oacute;s entrar, complete seu <!-- Explicação DevIN: Declara parágrafo. -->
-                        curr&iacute;culo para se candidatar &agrave;s oportunidades.</p> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                </details> <!-- Explicação DevIN: Fecha elemento details do documento. -->
-                <details name="duvidas-frequentes"> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <summary>Como me candidato a uma vaga?</summary> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <p>Depois de fazer login e concluir seu curr&iacute;culo, acesse o feed de vagas e escolha a <!-- Explicação DevIN: Declara parágrafo. -->
-                        oportunidade que combina com voc&ecirc;.</p> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                </details> <!-- Explicação DevIN: Fecha elemento details do documento. -->
-                <details name="duvidas-frequentes"> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <summary>Como cadastro minha empresa?</summary> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <p>Na tela de cadastro, selecione a op&ccedil;&atilde;o &ldquo;Empresa&rdquo;, preencha os dados <!-- Explicação DevIN: Declara parágrafo. -->
-                        solicitados e finalize o registro.</p> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                </details> <!-- Explicação DevIN: Fecha elemento details do documento. -->
-                <details name="duvidas-frequentes"> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <summary>Como publico uma vaga e acompanho as candidaturas?</summary> <!-- Explicação DevIN: Declara elemento de marcação. -->
-                    <p>Ap&oacute;s fazer login na &aacute;rea da empresa, crie a vaga e acompanhe os perfis dos <!-- Explicação DevIN: Declara parágrafo. -->
-                        candidatos na &aacute;rea de candidatos.</p> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-                </details> <!-- Explicação DevIN: Fecha elemento details do documento. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-        </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
-    </main> <!-- Explicação DevIN: Fecha elemento main do documento. -->
+            <div class="perguntas"> <!-- Declara agrupamento de elementos. -->
+                <h2>D&uacute;vidas mais frequentes</h2> <!-- Declara subtítulo de segundo nível. -->
+                <details name="duvidas-frequentes"> <!-- Declara elemento de marcação. -->
+                    <summary>Como crio minha conta e meu curr&iacute;culo?</summary> <!-- Declara elemento de marcação. -->
+                    <p>Selecione &ldquo;Cadastrar-se&rdquo;, informe seus dados e, ap&oacute;s entrar, complete seu <!-- Declara parágrafo. -->
+                        curr&iacute;culo para se candidatar &agrave;s oportunidades.</p> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                </details> <!-- Fecha elemento details do documento. -->
+                <details name="duvidas-frequentes"> <!-- Declara elemento de marcação. -->
+                    <summary>Como me candidato a uma vaga?</summary> <!-- Declara elemento de marcação. -->
+                    <p>Depois de fazer login e concluir seu curr&iacute;culo, acesse o feed de vagas e escolha a <!-- Declara parágrafo. -->
+                        oportunidade que combina com voc&ecirc;.</p> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                </details> <!-- Fecha elemento details do documento. -->
+                <details name="duvidas-frequentes"> <!-- Declara elemento de marcação. -->
+                    <summary>Como cadastro minha empresa?</summary> <!-- Declara elemento de marcação. -->
+                    <p>Na tela de cadastro, selecione a op&ccedil;&atilde;o &ldquo;Empresa&rdquo;, preencha os dados <!-- Declara parágrafo. -->
+                        solicitados e finalize o registro.</p> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                </details> <!-- Fecha elemento details do documento. -->
+                <details name="duvidas-frequentes"> <!-- Declara elemento de marcação. -->
+                    <summary>Como publico uma vaga e acompanho as candidaturas?</summary> <!-- Declara elemento de marcação. -->
+                    <p>Ap&oacute;s fazer login na &aacute;rea da empresa, crie a vaga e acompanhe os perfis dos <!-- Declara parágrafo. -->
+                        candidatos na &aacute;rea de candidatos.</p> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+                </details> <!-- Fecha elemento details do documento. -->
+            </div> <!-- Fecha elemento div do documento. -->
+        </section> <!-- Fecha elemento section do documento. -->
+    </main> <!-- Fecha elemento main do documento. -->
 
-    <footer class="rodape"> <!-- Explicação DevIN: Declara rodapé. -->
-        <div class="conteudo-rodape"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-            <div class="marca-rodape"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <h3>DevIN</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
-                <p>Conectamos estudantes a vagas, est&aacute;gios e oportunidades de jovem aprendiz.</p> <!-- Explicação DevIN: Declara parágrafo. -->
-                <div class="icones-rodape"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
+    <footer class="rodape"> <!-- Declara rodapé. -->
+        <div class="conteudo-rodape"> <!-- Declara agrupamento de elementos. -->
+            <div class="marca-rodape"> <!-- Declara agrupamento de elementos. -->
+                <h3>DevIN</h3> <!-- Declara subtítulo de terceiro nível. -->
+                <p>Conectamos estudantes a vagas, est&aacute;gios e oportunidades de jovem aprendiz.</p> <!-- Declara parágrafo. -->
+                <div class="icones-rodape"> <!-- Declara agrupamento de elementos. -->
                     <a href="https://github.com/CauaChiappin/DevIN" aria-label="Reposit&oacute;rio no GitHub"
                         class="icone-social">
-                        <img src="../img/github.png" alt="GitHub"> <!-- Explicação DevIN: Declara imagem na interface. -->
-                    </a> <!-- Explicação DevIN: Fecha elemento a do documento. -->
-                    <a href="https://www.exposoftalcina.com/" aria-label="Escola Prof&ordf; Alcina Dantas Feij&atilde;o" class="icone-social"> <!-- Explicação DevIN: Declara link de navegação. Inclui atributos de acessibilidade. -->
-                        <img src="../img/Alcina.jpeg" alt="Alcina"> <!-- Explicação DevIN: Declara imagem na interface. -->
-                    </a> <!-- Explicação DevIN: Fecha elemento a do documento. -->
-                </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+                        <img src="../img/github.png" alt="GitHub"> <!-- Declara imagem na interface. -->
+                    </a> <!-- Fecha elemento a do documento. -->
+                    <a href="https://www.exposoftalcina.com/" aria-label="Escola Prof&ordf; Alcina Dantas Feij&atilde;o" class="icone-social"> <!-- Declara link de navegação. Inclui atributos de acessibilidade. -->
+                        <img src="../img/Alcina.jpeg" alt="Alcina"> <!-- Declara imagem na interface. -->
+                    </a> <!-- Fecha elemento a do documento. -->
+                </div> <!-- Fecha elemento div do documento. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="coluna-rodape"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <h3>Conhe&ccedil;a o DevIN</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
-                <a href="#inicio">In&iacute;cio</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                <a href="#conheca">Sobre o DevIN</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                <a href="../php/cadastro_pessoa.php">Cadastrar-se</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+            <div class="coluna-rodape"> <!-- Declara agrupamento de elementos. -->
+                <h3>Conhe&ccedil;a o DevIN</h3> <!-- Declara subtítulo de terceiro nível. -->
+                <a href="#inicio">In&iacute;cio</a> <!-- Declara link de navegação. -->
+                <a href="#conheca">Sobre o DevIN</a> <!-- Declara link de navegação. -->
+                <a href="../php/cadastro_pessoa.php">Cadastrar-se</a> <!-- Declara link de navegação. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="coluna-rodape"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <h3>Etapas</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
-                <a href="#etapas">Como funciona</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                <a href="#etapas">Curr&iacute;culo ideal</a> <!-- Explicação DevIN: Declara link de navegação. -->
-                <a href="../php/login.php">Entrar</a> <!-- Explicação DevIN: Declara link de navegação. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+            <div class="coluna-rodape"> <!-- Declara agrupamento de elementos. -->
+                <h3>Etapas</h3> <!-- Declara subtítulo de terceiro nível. -->
+                <a href="#etapas">Como funciona</a> <!-- Declara link de navegação. -->
+                <a href="#etapas">Curr&iacute;culo ideal</a> <!-- Declara link de navegação. -->
+                <a href="../php/login.php">Entrar</a> <!-- Declara link de navegação. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <div class="coluna-rodape"> <!-- Explicação DevIN: Declara agrupamento de elementos. -->
-                <h3>Contato</h3> <!-- Explicação DevIN: Declara subtítulo de terceiro nível. -->
-                <a href="mailto:devinalcina@gmail.com"><i class="icone-contato icone-mail"></i>devinalcina@gmail.com</a> <!-- Explicação DevIN: Declara link de navegação. A linha reúne múltiplos elementos. -->
-                <a href="tel:+5511965512472"><i class="icone-contato icone-fone"></i>(11) 96551-2472</a> <!-- Explicação DevIN: Declara link de navegação. A linha reúne múltiplos elementos. -->
-                <a href="#contato"><i class="icone-contato icone-ajuda"></i>Central de ajuda</a> <!-- Explicação DevIN: Declara link de navegação. A linha reúne múltiplos elementos. -->
-            </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
+            <div class="coluna-rodape"> <!-- Declara agrupamento de elementos. -->
+                <h3>Contato</h3> <!-- Declara subtítulo de terceiro nível. -->
+                <a href="mailto:devinalcina@gmail.com"><i class="icone-contato icone-mail"></i>devinalcina@gmail.com</a> <!-- Declara link de navegação. A linha reúne múltiplos elementos. -->
+                <a href="tel:+5511965512472"><i class="icone-contato icone-fone"></i>(11) 96551-2472</a> <!-- Declara link de navegação. A linha reúne múltiplos elementos. -->
+                <a href="#contato"><i class="icone-contato icone-ajuda"></i>Central de ajuda</a> <!-- Declara link de navegação. A linha reúne múltiplos elementos. -->
+            </div> <!-- Fecha elemento div do documento. -->
 
-            <hr class="linha-rodape"> <!-- Explicação DevIN: Declara elemento de marcação. -->
-            <p class="direitos">DevIN | Escola Prof&ordf; Alcina Dantas Feij&atilde;o | &copy; DevIN 2026. Todos os <!-- Explicação DevIN: Declara parágrafo. -->
-                direitos reservados.</p> <!-- Explicação DevIN: Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
-        </div> <!-- Explicação DevIN: Fecha elemento div do documento. -->
-    </footer> <!-- Explicação DevIN: Fecha elemento footer do documento. -->
+            <hr class="linha-rodape"> <!-- Declara elemento de marcação. -->
+            <p class="direitos">DevIN | Escola Prof&ordf; Alcina Dantas Feij&atilde;o | &copy; DevIN 2026. Todos os <!-- Declara parágrafo. -->
+                direitos reservados.</p> <!-- Continua atributos ou conteúdo do elemento de marcação aberto anteriormente. -->
+        </div> <!-- Fecha elemento div do documento. -->
+    </footer> <!-- Fecha elemento footer do documento. -->
 
-    <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-    <script src="../js/lenis.js?v=20261202-3"></script>
-    <script src="../js/texto-rotativo-index.js"></script>
-    <script src="../js/site-navigation.js"></script>
-    <script src="../js/dashboard-i18n.js?v=20261202-3"></script>
+    <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <script src="../js/lenis.js?v=20261202-3"></script> <!-- Declara script ou dependência JavaScript. -->
+    <script src="../js/texto-rotativo-index.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <script src="../js/site-navigation.js"></script> <!-- Declara script ou dependência JavaScript. -->
+    <script src="../js/dashboard-i18n.js?v=20261202-3"></script> <!-- Declara script ou dependência JavaScript. -->
 
-</body> <!-- Explicação DevIN: Fecha elemento body do documento. -->
+</body> <!-- Fecha elemento body do documento. -->
 
-</html> <!-- Explicação DevIN: Fecha elemento html do documento. -->
+</html> <!-- Fecha elemento html do documento. -->

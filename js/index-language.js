@@ -7,21 +7,21 @@
  * explicam as decisões e os efeitos do bloco sem modificar o comportamento.
  */
 
-(() => { // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-    'use strict'; // Explicação DevIN: Declara ou continua um valor literal usado pela instrução em andamento.
+(() => { // Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    'use strict'; // Declara ou continua um valor literal usado pela instrução em andamento.
 
-    const storageKey = 'devin-public-language'; // Explicação DevIN: Declara variável JavaScript storageKey para reutilizar valor ou resultado.
-    const supportedLanguages = ['pt-BR', 'en', 'es']; // Explicação DevIN: Declara variável JavaScript supportedLanguages para reutilizar valor ou resultado.
+    const storageKey = 'devin-public-language'; // Declara variável JavaScript storageKey para reutilizar valor ou resultado.
+    const supportedLanguages = ['pt-BR', 'en', 'es']; // Declara variável JavaScript supportedLanguages para reutilizar valor ou resultado.
 
-    try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
-        const requestedLanguage = new URLSearchParams(window.location.search).get('lang'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        const savedLanguage = requestedLanguage || window.localStorage.getItem(storageKey); // Explicação DevIN: Lê ou atualiza preferências guardadas no armazenamento local do navegador.
-        if (supportedLanguages.includes(savedLanguage)) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            document.documentElement.lang = savedLanguage; // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    } catch (error) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
-        console.warn('Não foi possível carregar o idioma salvo da página inicial.', error); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    try { // Inicia bloco de operação com tratamento de possíveis falhas.
+        const requestedLanguage = new URLSearchParams(window.location.search).get('lang'); // Interage com a página, elementos visíveis ou eventos do navegador.
+        const savedLanguage = requestedLanguage || window.localStorage.getItem(storageKey); // Lê ou atualiza preferências guardadas no armazenamento local do navegador.
+        if (supportedLanguages.includes(savedLanguage)) { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            document.documentElement.lang = savedLanguage; // Interage com a página, elementos visíveis ou eventos do navegador.
+        } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    } catch (error) { // Captura exceção ou erro para tratar a falha de execução.
+        console.warn('Não foi possível carregar o idioma salvo da página inicial.', error); // Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
     const dropdownStyles = `
 .lang-dd{position:relative;display:inline-block;font:inherit}
@@ -42,110 +42,110 @@
 `;
 
     // Detalhe DevIN: Método buildDropdown: transforma ou normaliza dados para o formato esperado no contexto de index language. Consultar argumentos da assinatura; erros devem ser tratados pelo chamador.
-    function buildDropdown(select) { // Explicação DevIN: Declara função/método buildDropdown, com seus parâmetros e comportamento.
-        const style = document.createElement('style'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        style.textContent = dropdownStyles; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        document.head.appendChild(style); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
+    function buildDropdown(select) { // Declara função/método buildDropdown, com seus parâmetros e comportamento.
+        const style = document.createElement('style'); // Interage com a página, elementos visíveis ou eventos do navegador.
+        style.textContent = dropdownStyles; // Atribui propriedade, resultado ou associação de chave e valor.
+        document.head.appendChild(style); // Interage com a página, elementos visíveis ou eventos do navegador.
 
-        const wrapper = document.createElement('div'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        wrapper.className = 'lang-dd'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        select.parentNode.insertBefore(wrapper, select); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-        wrapper.appendChild(select); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-        select.tabIndex = -1; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        select.setAttribute('aria-hidden', 'true'); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
+        const wrapper = document.createElement('div'); // Interage com a página, elementos visíveis ou eventos do navegador.
+        wrapper.className = 'lang-dd'; // Atribui propriedade, resultado ou associação de chave e valor.
+        select.parentNode.insertBefore(wrapper, select); // Continua expressão ou bloco pertencente a função buildDropdown.
+        wrapper.appendChild(select); // Continua expressão ou bloco pertencente a função buildDropdown.
+        select.tabIndex = -1; // Atribui propriedade, resultado ou associação de chave e valor.
+        select.setAttribute('aria-hidden', 'true'); // Continua expressão ou bloco pertencente a função buildDropdown.
 
-        const button = document.createElement('button'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        button.type = 'button'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        button.className = 'lang-dd-btn'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        button.setAttribute('aria-haspopup', 'listbox'); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-        button.setAttribute('aria-expanded', 'false'); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-        button.innerHTML = '<b class="lang-dd-label"></b><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5l4 4 4-4"/></svg>'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+        const button = document.createElement('button'); // Interage com a página, elementos visíveis ou eventos do navegador.
+        button.type = 'button'; // Atribui propriedade, resultado ou associação de chave e valor.
+        button.className = 'lang-dd-btn'; // Atribui propriedade, resultado ou associação de chave e valor.
+        button.setAttribute('aria-haspopup', 'listbox'); // Continua expressão ou bloco pertencente a função buildDropdown.
+        button.setAttribute('aria-expanded', 'false'); // Continua expressão ou bloco pertencente a função buildDropdown.
+        button.innerHTML = '<b class="lang-dd-label"></b><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5l4 4 4-4"/></svg>'; // Atribui propriedade, resultado ou associação de chave e valor.
 
-        const menu = document.createElement('ul'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        menu.className = 'lang-dd-menu'; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-        menu.setAttribute('role', 'listbox'); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
+        const menu = document.createElement('ul'); // Interage com a página, elementos visíveis ou eventos do navegador.
+        menu.className = 'lang-dd-menu'; // Atribui propriedade, resultado ou associação de chave e valor.
+        menu.setAttribute('role', 'listbox'); // Continua expressão ou bloco pertencente a função buildDropdown.
 
-        const items = Array.from(select.options).map((option) => { // Explicação DevIN: Declara variável JavaScript items para reutilizar valor ou resultado.
-            const item = document.createElement('li'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-            item.setAttribute('role', 'option'); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            item.tabIndex = -1; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            item.dataset.value = option.value; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            item.textContent = option.textContent; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            menu.appendChild(item); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            return item; // Explicação DevIN: Retorna ou produz resultado da função, conforme a expressão informada.
-        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        const items = Array.from(select.options).map((option) => { // Declara variável JavaScript items para reutilizar valor ou resultado.
+            const item = document.createElement('li'); // Interage com a página, elementos visíveis ou eventos do navegador.
+            item.setAttribute('role', 'option'); // Continua expressão ou bloco pertencente a função buildDropdown.
+            item.tabIndex = -1; // Atribui propriedade, resultado ou associação de chave e valor.
+            item.dataset.value = option.value; // Atribui propriedade, resultado ou associação de chave e valor.
+            item.textContent = option.textContent; // Atribui propriedade, resultado ou associação de chave e valor.
+            menu.appendChild(item); // Continua expressão ou bloco pertencente a função buildDropdown.
+            return item; // Retorna ou produz resultado da função, conforme a expressão informada.
+        }); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        const sync = () => { // Explicação DevIN: Declara variável JavaScript sync para reutilizar valor ou resultado.
-            button.firstChild.textContent = select.options[select.selectedIndex].textContent; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            items.forEach((item) => item.setAttribute('aria-selected', String(item.dataset.value === select.value))); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-        }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        const setOpen = (open) => { // Explicação DevIN: Declara variável JavaScript setOpen para reutilizar valor ou resultado.
-            wrapper.classList.toggle('open', open); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            button.setAttribute('aria-expanded', String(open)); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-        }; // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        const sync = () => { // Declara variável JavaScript sync para reutilizar valor ou resultado.
+            button.firstChild.textContent = select.options[select.selectedIndex].textContent; // Atribui propriedade, resultado ou associação de chave e valor.
+            items.forEach((item) => item.setAttribute('aria-selected', String(item.dataset.value === select.value))); // Continua expressão ou bloco pertencente a função buildDropdown.
+        }; // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        const setOpen = (open) => { // Declara variável JavaScript setOpen para reutilizar valor ou resultado.
+            wrapper.classList.toggle('open', open); // Continua expressão ou bloco pertencente a função buildDropdown.
+            button.setAttribute('aria-expanded', String(open)); // Continua expressão ou bloco pertencente a função buildDropdown.
+        }; // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        button.addEventListener('click', () => setOpen(!wrapper.classList.contains('open'))); // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-        menu.addEventListener('click', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-            const item = event.target.closest('li'); // Explicação DevIN: Declara variável JavaScript item para reutilizar valor ou resultado.
-            if (!item) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            setOpen(false); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            button.focus(); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            if (select.value !== item.dataset.value) { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                select.value = item.dataset.value; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-                select.dispatchEvent(new Event('change', { bubbles: true })); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-            sync(); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        menu.addEventListener('keydown', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-            const index = items.indexOf(document.activeElement); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-            if (event.key === 'ArrowDown') { event.preventDefault(); items[Math.min(index + 1, items.length - 1)].focus(); } // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            if (event.key === 'ArrowUp') { event.preventDefault(); items[Math.max(index - 1, 0)].focus(); } // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); document.activeElement.click(); } // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        button.addEventListener('keydown', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-            if (event.key === 'ArrowDown') { // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-                event.preventDefault(); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-                setOpen(true); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-                (items.find((item) => item.getAttribute('aria-selected') === 'true') || items[0]).focus(); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        document.addEventListener('click', (event) => { if (!wrapper.contains(event.target)) setOpen(false); }); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-        document.addEventListener('keydown', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-            if (event.key === 'Escape' && wrapper.classList.contains('open')) { setOpen(false); button.focus(); } // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
-        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        button.addEventListener('click', () => setOpen(!wrapper.classList.contains('open'))); // Registra callback para responder a uma interação ou evento do navegador.
+        menu.addEventListener('click', (event) => { // Registra callback para responder a uma interação ou evento do navegador.
+            const item = event.target.closest('li'); // Declara variável JavaScript item para reutilizar valor ou resultado.
+            if (!item) return; // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            setOpen(false); // Continua expressão ou bloco pertencente a função buildDropdown.
+            button.focus(); // Continua expressão ou bloco pertencente a função buildDropdown.
+            if (select.value !== item.dataset.value) { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                select.value = item.dataset.value; // Atribui propriedade, resultado ou associação de chave e valor.
+                select.dispatchEvent(new Event('change', { bubbles: true })); // Continua expressão ou bloco pertencente a função buildDropdown.
+            } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+            sync(); // Continua expressão ou bloco pertencente a função buildDropdown.
+        }); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        menu.addEventListener('keydown', (event) => { // Registra callback para responder a uma interação ou evento do navegador.
+            const index = items.indexOf(document.activeElement); // Interage com a página, elementos visíveis ou eventos do navegador.
+            if (event.key === 'ArrowDown') { event.preventDefault(); items[Math.min(index + 1, items.length - 1)].focus(); } // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            if (event.key === 'ArrowUp') { event.preventDefault(); items[Math.max(index - 1, 0)].focus(); } // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); document.activeElement.click(); } // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        }); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        button.addEventListener('keydown', (event) => { // Registra callback para responder a uma interação ou evento do navegador.
+            if (event.key === 'ArrowDown') { // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+                event.preventDefault(); // Continua expressão ou bloco pertencente a função buildDropdown.
+                setOpen(true); // Continua expressão ou bloco pertencente a função buildDropdown.
+                (items.find((item) => item.getAttribute('aria-selected') === 'true') || items[0]).focus(); // Continua expressão ou bloco pertencente a função buildDropdown.
+            } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        }); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        document.addEventListener('click', (event) => { if (!wrapper.contains(event.target)) setOpen(false); }); // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        document.addEventListener('keydown', (event) => { // Registra callback para responder a uma interação ou evento do navegador.
+            if (event.key === 'Escape' && wrapper.classList.contains('open')) { setOpen(false); button.focus(); } // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        }); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-        wrapper.append(button, menu); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-        sync(); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-    } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        wrapper.append(button, menu); // Continua expressão ou bloco pertencente a função buildDropdown.
+        sync(); // Continua expressão ou bloco pertencente a função buildDropdown.
+    } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
 
-    document.addEventListener('DOMContentLoaded', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-        const selector = document.querySelector('#site-language'); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        if (!selector) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+    document.addEventListener('DOMContentLoaded', () => { // Registra callback para responder a uma interação ou evento do navegador.
+        const selector = document.querySelector('#site-language'); // Interage com a página, elementos visíveis ou eventos do navegador.
+        if (!selector) return; // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 
-        selector.value = supportedLanguages.includes(document.documentElement.lang) // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-            ? document.documentElement.lang // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-            : 'pt-BR'; // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-        document.querySelectorAll('a[href*="cadastro_pessoa.php"], a[href*="cadastro_empresa.php"], a[href*="login.php"]') // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-            .forEach((link) => { // Explicação DevIN: Continua a expressão lógica, encadeamento ou associação do comando anterior.
-                const url = new URL(link.href, window.location.href); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-                url.searchParams.set('idioma', selector.value); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-                link.href = url.toString(); // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
-            }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-        buildDropdown(selector); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-        selector.addEventListener('change', () => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
-            const language = selector.value; // Explicação DevIN: Declara variável JavaScript language para reutilizar valor ou resultado.
-            if (!supportedLanguages.includes(language)) return; // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
+        selector.value = supportedLanguages.includes(document.documentElement.lang) // Interage com a página, elementos visíveis ou eventos do navegador.
+            ? document.documentElement.lang // Interage com a página, elementos visíveis ou eventos do navegador.
+            : 'pt-BR'; // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+        document.querySelectorAll('a[href*="cadastro_pessoa.php"], a[href*="cadastro_empresa.php"], a[href*="login.php"]') // Interage com a página, elementos visíveis ou eventos do navegador.
+            .forEach((link) => { // Continua a expressão lógica, encadeamento ou associação do comando anterior.
+                const url = new URL(link.href, window.location.href); // Interage com a página, elementos visíveis ou eventos do navegador.
+                url.searchParams.set('idioma', selector.value); // Continua expressão ou bloco pertencente a função buildDropdown.
+                link.href = url.toString(); // Atribui propriedade, resultado ou associação de chave e valor.
+            }); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+        buildDropdown(selector); // Continua expressão ou bloco pertencente a função buildDropdown.
+        selector.addEventListener('change', () => { // Registra callback para responder a uma interação ou evento do navegador.
+            const language = selector.value; // Declara variável JavaScript language para reutilizar valor ou resultado.
+            if (!supportedLanguages.includes(language)) return; // Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
 
-            try { // Explicação DevIN: Inicia bloco de operação com tratamento de possíveis falhas.
-                window.localStorage.setItem(storageKey, language); // Explicação DevIN: Lê ou atualiza preferências guardadas no armazenamento local do navegador.
-            } catch (error) { // Explicação DevIN: Captura exceção ou erro para tratar a falha de execução.
-                console.warn('Não foi possível salvar o idioma da página inicial.', error); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-            const url = new URL(window.location.href); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-            url.searchParams.set('lang', language); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            url.searchParams.set('idioma', language); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
-            window.history.replaceState(null, '', url); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-            window.location.reload(); // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
-        }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-    }); // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
-})(); // Explicação DevIN: Continua expressão ou bloco pertencente a função buildDropdown.
+            try { // Inicia bloco de operação com tratamento de possíveis falhas.
+                window.localStorage.setItem(storageKey, language); // Lê ou atualiza preferências guardadas no armazenamento local do navegador.
+            } catch (error) { // Captura exceção ou erro para tratar a falha de execução.
+                console.warn('Não foi possível salvar o idioma da página inicial.', error); // Continua expressão ou bloco pertencente a função buildDropdown.
+            } // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+            const url = new URL(window.location.href); // Interage com a página, elementos visíveis ou eventos do navegador.
+            url.searchParams.set('lang', language); // Continua expressão ou bloco pertencente a função buildDropdown.
+            url.searchParams.set('idioma', language); // Continua expressão ou bloco pertencente a função buildDropdown.
+            window.history.replaceState(null, '', url); // Interage com a página, elementos visíveis ou eventos do navegador.
+            window.location.reload(); // Interage com a página, elementos visíveis ou eventos do navegador.
+        }); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+    }); // Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+})(); // Continua expressão ou bloco pertencente a função buildDropdown.

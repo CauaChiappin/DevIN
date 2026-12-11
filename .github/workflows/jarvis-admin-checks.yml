@@ -1,314 +1,314 @@
-name: JARVIS Admin — syntax checks # Explicação DevIN: Configura nome identificador (campo name).
-on: # Explicação DevIN: Configura acionadores do workflow (campo on).
-  pull_request: # Explicação DevIN: Configura propriedade YAML (campo pull_request).
-    paths: # Explicação DevIN: Configura filtro de caminhos (campo paths).
-      - 'php/api/jarvis/**' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/Jarvis/**' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/arcade*.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/ArcadeProgressPolicy.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/ResumeReviewResult.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/analisar_curriculo_abnt_api.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/arcade*.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/resume_abnt_contract.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/job_language_audit_extended.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/components/jarvis-admin-widget.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'js/jarvis-admin.js' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'js/jarvis-cases.js' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'js/jarvis-intents.js' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'js/jarvis-admin-natural.js' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis-admin-natural.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis-semantic.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis_semantic_intent.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'js/jarvis-semantic.js' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/api/jarvis/intent.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/Jarvis/JarvisSemanticIntent.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis-intents.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis-cases.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis_case_context.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/resume_ai_readiness.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/JobReports.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/ProfileReports.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'js/jarvis-dock.js' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'css/jarvis-admin.css' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'img/jarvisdevin-jd.webp' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis-dock.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis-responsive.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/adm.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/suporte.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/support_api.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/Jarvis/SupportAiAssistant.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/support_ai_assistant.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/SupportDesk.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/components/support-admin.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'js/support-ui.js' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'js/support-locale.js' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'css/support.css' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/mensagens_api.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/pessoa.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
+name: JARVIS Admin — syntax checks # Configura nome identificador (campo name).
+on: # Configura acionadores do workflow (campo on).
+  pull_request: # Configura propriedade YAML (campo pull_request).
+    paths: # Configura filtro de caminhos (campo paths).
+      - 'php/api/jarvis/**' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/Jarvis/**' # Adiciona item a uma lista da configuração YAML.
+      - 'php/arcade*.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/ArcadeProgressPolicy.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/ResumeReviewResult.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/analisar_curriculo_abnt_api.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/arcade*.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/resume_abnt_contract.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/job_language_audit_extended.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/components/jarvis-admin-widget.php' # Adiciona item a uma lista da configuração YAML.
+      - 'js/jarvis-admin.js' # Adiciona item a uma lista da configuração YAML.
+      - 'js/jarvis-cases.js' # Adiciona item a uma lista da configuração YAML.
+      - 'js/jarvis-intents.js' # Adiciona item a uma lista da configuração YAML.
+      - 'js/jarvis-admin-natural.js' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis-admin-natural.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis-semantic.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis_semantic_intent.php' # Adiciona item a uma lista da configuração YAML.
+      - 'js/jarvis-semantic.js' # Adiciona item a uma lista da configuração YAML.
+      - 'php/api/jarvis/intent.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/Jarvis/JarvisSemanticIntent.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis-intents.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis-cases.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis_case_context.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/resume_ai_readiness.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/JobReports.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/ProfileReports.php' # Adiciona item a uma lista da configuração YAML.
+      - 'js/jarvis-dock.js' # Adiciona item a uma lista da configuração YAML.
+      - 'css/jarvis-admin.css' # Adiciona item a uma lista da configuração YAML.
+      - 'img/jarvisdevin-jd.webp' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis-dock.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis-responsive.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'php/adm.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/suporte.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/support_api.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/Jarvis/SupportAiAssistant.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/support_ai_assistant.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/SupportDesk.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/components/support-admin.php' # Adiciona item a uma lista da configuração YAML.
+      - 'js/support-ui.js' # Adiciona item a uma lista da configuração YAML.
+      - 'js/support-locale.js' # Adiciona item a uma lista da configuração YAML.
+      - 'css/support.css' # Adiciona item a uma lista da configuração YAML.
+      - 'php/mensagens_api.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/pessoa.php' # Adiciona item a uma lista da configuração YAML.
       - 'php/empresa.php' # Detalhe DevIN: Garante a execução da suíte ao modificar o painel das empresas.
       - 'php/components/company-talents.php' # Detalhe DevIN: Executa testes quando o catálogo empresarial mudar.
       - 'css/company-talents.css' # Detalhe DevIN: Inclui correções visuais do catálogo de pessoas.
       - 'js/company-talents.js' # Detalhe DevIN: Verifica a integração de perfis.
       - 'tests/company-talents.test.cjs' # Detalhe DevIN: Executa contratos de navegação e dados.
-      - 'php/components/profile-tools.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/ProfileController.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/ChatStorage.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/AdminOverview.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/components/admin-overview.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'database/migrations/2026_11_19_007_chat_mysql_state.sql' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/chat_mysql_storage.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/admin-overview.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - '.env.example' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/profile_email_change_mysql.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/profile-email-ui.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/EmploymentWorkflow.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'database/migrations/2026_11_18_006_employment_confirmation.sql' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/employment_workflow_mysql.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis_locale_unit.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/helpers.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'js/mobile-arcade-secret.js' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'css/dashboard.css' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'css/ui-consistency.css' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/ui-consistency.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/admin-dashboard-sections.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'docs/RESPONSIVE_UI_AUDIT_2026-11-18.md' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/arcade-mobile-secret.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/arcade-konami-reset.test.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'database/migrations/2026_11_17_005_support_center.sql' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'database/migrations/2026_11_20_008_support_representatives.sql' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/SupportRepresentative.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/support*.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/support*.cjs' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - '.github/workflows/jarvis-admin-checks.yml' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis_admin_smoke.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis_openrouter_router.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis_admin_mysql.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'database/migrations/jarvis_admin.sql' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'database/migrations/jarvis_admin_controlled_actions.sql' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'tests/jarvis_controlled_actions_mysql.php' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'composer.json' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'composer.lock' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'php/controllers/Security/**' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-  push: # Explicação DevIN: Configura propriedade YAML (campo push).
-    branches: # Explicação DevIN: Configura filtro de branches (campo branches).
-      - 'feature/jarvis-admin' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'fix/jarvis-openrouter-dual-key-model-fallback' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'feat/jarvis-controlled-actions-and-platform-messages' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'feat/jarvis-jd-draggable-dock' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'fix/jarvis-composer-responsive-buttons' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'feature/lgpd-phase1-foundation' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - 'main' # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-jobs: # Explicação DevIN: Configura conjunto de trabalhos do workflow (campo jobs).
-  lint: # Explicação DevIN: Configura propriedade YAML (campo lint).
-    runs-on: ubuntu-latest # Explicação DevIN: Configura ambiente executor (campo runs-on).
-    strategy: # Explicação DevIN: Configura propriedade YAML (campo strategy).
-      matrix: # Explicação DevIN: Configura propriedade YAML (campo matrix).
-        php-version: ['8.1', '8.5'] # Explicação DevIN: Configura propriedade YAML (campo php-version).
-    permissions: # Explicação DevIN: Configura permissões do workflow (campo permissions).
-      contents: read # Explicação DevIN: Configura propriedade YAML (campo contents).
-    steps: # Explicação DevIN: Configura sequência de etapas (campo steps).
-      - uses: actions/checkout@v4 # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - name: Set up supported PHP # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        uses: shivammathur/setup-php@v2 # Explicação DevIN: Configura ação reutilizável (campo uses).
-        with: # Explicação DevIN: Configura propriedade YAML (campo with).
-          php-version: ${{ matrix.php-version }} # Explicação DevIN: Configura propriedade YAML (campo php-version).
-          extensions: curl, mbstring, mysqli # Explicação DevIN: Configura propriedade YAML (campo extensions).
-      - name: PHP syntax # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        run: | # Explicação DevIN: Configura comando de execução (campo run).
-          php -v # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/adm.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/ChatStorage.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/AdminOverview.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/components/admin-overview.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+      - 'php/components/profile-tools.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/ProfileController.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/ChatStorage.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/AdminOverview.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/components/admin-overview.php' # Adiciona item a uma lista da configuração YAML.
+      - 'database/migrations/2026_11_19_007_chat_mysql_state.sql' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/chat_mysql_storage.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/admin-overview.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - '.env.example' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/profile_email_change_mysql.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/profile-email-ui.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/EmploymentWorkflow.php' # Adiciona item a uma lista da configuração YAML.
+      - 'database/migrations/2026_11_18_006_employment_confirmation.sql' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/employment_workflow_mysql.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis_locale_unit.php' # Adiciona item a uma lista da configuração YAML.
+      - 'php/helpers.php' # Adiciona item a uma lista da configuração YAML.
+      - 'js/mobile-arcade-secret.js' # Adiciona item a uma lista da configuração YAML.
+      - 'css/dashboard.css' # Adiciona item a uma lista da configuração YAML.
+      - 'css/ui-consistency.css' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/ui-consistency.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/admin-dashboard-sections.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'docs/RESPONSIVE_UI_AUDIT_2026-11-18.md' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/arcade-mobile-secret.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/arcade-konami-reset.test.cjs' # Adiciona item a uma lista da configuração YAML.
+      - 'database/migrations/2026_11_17_005_support_center.sql' # Adiciona item a uma lista da configuração YAML.
+      - 'database/migrations/2026_11_20_008_support_representatives.sql' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/SupportRepresentative.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/support*.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/support*.cjs' # Adiciona item a uma lista da configuração YAML.
+      - '.github/workflows/jarvis-admin-checks.yml' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis_admin_smoke.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis_openrouter_router.php' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis_admin_mysql.php' # Adiciona item a uma lista da configuração YAML.
+      - 'database/migrations/jarvis_admin.sql' # Adiciona item a uma lista da configuração YAML.
+      - 'database/migrations/jarvis_admin_controlled_actions.sql' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis_controlled_actions_mysql.php' # Adiciona item a uma lista da configuração YAML.
+      - 'composer.json' # Adiciona item a uma lista da configuração YAML.
+      - 'composer.lock' # Adiciona item a uma lista da configuração YAML.
+      - 'php/controllers/Security/**' # Adiciona item a uma lista da configuração YAML.
+  push: # Configura propriedade YAML (campo push).
+    branches: # Configura filtro de branches (campo branches).
+      - 'feature/jarvis-admin' # Adiciona item a uma lista da configuração YAML.
+      - 'fix/jarvis-openrouter-dual-key-model-fallback' # Adiciona item a uma lista da configuração YAML.
+      - 'feat/jarvis-controlled-actions-and-platform-messages' # Adiciona item a uma lista da configuração YAML.
+      - 'feat/jarvis-jd-draggable-dock' # Adiciona item a uma lista da configuração YAML.
+      - 'fix/jarvis-composer-responsive-buttons' # Adiciona item a uma lista da configuração YAML.
+      - 'feature/lgpd-phase1-foundation' # Adiciona item a uma lista da configuração YAML.
+      - 'main' # Adiciona item a uma lista da configuração YAML.
+jobs: # Configura conjunto de trabalhos do workflow (campo jobs).
+  lint: # Configura propriedade YAML (campo lint).
+    runs-on: ubuntu-latest # Configura ambiente executor (campo runs-on).
+    strategy: # Configura propriedade YAML (campo strategy).
+      matrix: # Configura propriedade YAML (campo matrix).
+        php-version: ['8.1', '8.5'] # Configura propriedade YAML (campo php-version).
+    permissions: # Configura permissões do workflow (campo permissions).
+      contents: read # Configura propriedade YAML (campo contents).
+    steps: # Configura sequência de etapas (campo steps).
+      - uses: actions/checkout@v4 # Adiciona item a uma lista da configuração YAML.
+      - name: Set up supported PHP # Adiciona item a uma lista da configuração YAML.
+        uses: shivammathur/setup-php@v2 # Configura ação reutilizável (campo uses).
+        with: # Configura propriedade YAML (campo with).
+          php-version: ${{ matrix.php-version }} # Configura propriedade YAML (campo php-version).
+          extensions: curl, mbstring, mysqli # Configura propriedade YAML (campo extensions).
+      - name: PHP syntax # Adiciona item a uma lista da configuração YAML.
+        run: | # Configura comando de execução (campo run).
+          php -v # Executa comando de automação ou configura argumento do shell.
+          php -l php/adm.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/ChatStorage.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/AdminOverview.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/components/admin-overview.php # Executa comando de automação ou configura argumento do shell.
           php -l php/components/company-talents.php # Detalhe DevIN: Valida o novo componente de candidatos.
-          php -l tests/chat_mysql_storage.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/suporte.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/support_api.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/resume_ai_readiness.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/JobReports.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/ProfileReports.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l tests/jarvis_case_context.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/jarvis_case_context.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/api/jarvis/support_assist.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/Jarvis/SupportAiAssistant.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l tests/support_ai_assistant.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/support_ai_assistant.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/SupportDesk.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/SupportRepresentative.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/components/support-admin.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/mensagens_api.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/pessoa.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/empresa.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/ProfileController.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l tests/profile_email_change_mysql.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/EmploymentWorkflow.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/components/profile-tools.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l tests/employment_workflow_mysql.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l tests/jarvis_locale_unit.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/helpers.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/login.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/cadastro_pessoa.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/cadastro_empresa.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/recuperacao.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/redefinir.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/curriculo_abnt.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/curriculo_onboarding.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          php -l tests/chat_mysql_storage.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/suporte.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/support_api.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/resume_ai_readiness.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/JobReports.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/ProfileReports.php # Executa comando de automação ou configura argumento do shell.
+          php -l tests/jarvis_case_context.php # Executa comando de automação ou configura argumento do shell.
+          php tests/jarvis_case_context.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/api/jarvis/support_assist.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/Jarvis/SupportAiAssistant.php # Executa comando de automação ou configura argumento do shell.
+          php -l tests/support_ai_assistant.php # Executa comando de automação ou configura argumento do shell.
+          php tests/support_ai_assistant.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/SupportDesk.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/SupportRepresentative.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/components/support-admin.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/mensagens_api.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/pessoa.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/empresa.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/ProfileController.php # Executa comando de automação ou configura argumento do shell.
+          php -l tests/profile_email_change_mysql.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/EmploymentWorkflow.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/components/profile-tools.php # Executa comando de automação ou configura argumento do shell.
+          php -l tests/employment_workflow_mysql.php # Executa comando de automação ou configura argumento do shell.
+          php -l tests/jarvis_locale_unit.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/helpers.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/login.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/cadastro_pessoa.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/cadastro_empresa.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/recuperacao.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/redefinir.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/curriculo_abnt.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/curriculo_onboarding.php # Executa comando de automação ou configura argumento do shell.
 
-          php -l php/arcade.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/arcade_api.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/ArcadeProgressPolicy.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/ResumeReviewResult.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/analisar_curriculo_abnt_api.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          php -l php/arcade.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/arcade_api.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/ArcadeProgressPolicy.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/ResumeReviewResult.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/analisar_curriculo_abnt_api.php # Executa comando de automação ou configura argumento do shell.
 
-          php -l php/admin_security_ai.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/components/jarvis-admin-widget.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l tests/jarvis_admin_mysql.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l tests/jarvis_controlled_actions_mysql.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l tests/jarvis_openrouter_router.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          for f in php/api/jarvis/*.php php/controllers/Jarvis/*.php; do php -l "$f"; done # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-      - name: JavaScript syntax # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        run: | # Explicação DevIN: Configura comando de execução (campo run).
-          node --check js/jarvis-dock.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/jarvis-admin.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/jarvis-cases.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/jarvis-intents.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/jarvis-admin-natural.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/jarvis-admin-natural.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/jarvis-semantic.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/jarvis-semantic.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/jarvis-intents.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/jarvis-cases.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/support-ui.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/support-locale.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/dashboard-i18n.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/dashboard.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/ui-consistency.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/admin-dashboard-sections.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/admin-overview.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          php -l php/admin_security_ai.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/components/jarvis-admin-widget.php # Executa comando de automação ou configura argumento do shell.
+          php -l tests/jarvis_admin_mysql.php # Executa comando de automação ou configura argumento do shell.
+          php -l tests/jarvis_controlled_actions_mysql.php # Executa comando de automação ou configura argumento do shell.
+          php -l tests/jarvis_openrouter_router.php # Executa comando de automação ou configura argumento do shell.
+          for f in php/api/jarvis/*.php php/controllers/Jarvis/*.php; do php -l "$f"; done # Executa comando de automação ou configura argumento do shell.
+      - name: JavaScript syntax # Adiciona item a uma lista da configuração YAML.
+        run: | # Configura comando de execução (campo run).
+          node --check js/jarvis-dock.js # Executa comando de automação ou configura argumento do shell.
+          node --check js/jarvis-admin.js # Executa comando de automação ou configura argumento do shell.
+          node --check js/jarvis-cases.js # Executa comando de automação ou configura argumento do shell.
+          node --check js/jarvis-intents.js # Executa comando de automação ou configura argumento do shell.
+          node --check js/jarvis-admin-natural.js # Executa comando de automação ou configura argumento do shell.
+          node --test tests/jarvis-admin-natural.test.cjs # Executa comando de automação ou configura argumento do shell.
+          node --check js/jarvis-semantic.js # Executa comando de automação ou configura argumento do shell.
+          node --test tests/jarvis-semantic.test.cjs # Executa comando de automação ou configura argumento do shell.
+          node --test tests/jarvis-intents.test.cjs # Executa comando de automação ou configura argumento do shell.
+          node --test tests/jarvis-cases.test.cjs # Executa comando de automação ou configura argumento do shell.
+          node --check js/support-ui.js # Executa comando de automação ou configura argumento do shell.
+          node --check js/support-locale.js # Executa comando de automação ou configura argumento do shell.
+          node --check js/dashboard-i18n.js # Executa comando de automação ou configura argumento do shell.
+          node --check js/dashboard.js # Executa comando de automação ou configura argumento do shell.
+          node --test tests/ui-consistency.test.cjs # Executa comando de automação ou configura argumento do shell.
+          node --test tests/admin-dashboard-sections.test.cjs # Executa comando de automação ou configura argumento do shell.
+          node --test tests/admin-overview.test.cjs # Executa comando de automação ou configura argumento do shell.
           node --check js/company-talents.js # Detalhe DevIN: Valida ações de perfil.
           node --test tests/company-talents.test.cjs # Detalhe DevIN: Garante o início ADM e catálogo.
-          node --test tests/support-ui.test.cjs tests/support-i18n.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/profile-email-ui.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/mobile-arcade-secret.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/arcade-mobile-secret.test.cjs tests/arcade-konami-reset.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/arcade-games.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/arcade-extra-games.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --check js/arcade-library.js # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          node --test tests/arcade-extra-games.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          node --test tests/support-ui.test.cjs tests/support-i18n.test.cjs # Executa comando de automação ou configura argumento do shell.
+          node --test tests/profile-email-ui.test.cjs # Executa comando de automação ou configura argumento do shell.
+          node --check js/mobile-arcade-secret.js # Executa comando de automação ou configura argumento do shell.
+          node --test tests/arcade-mobile-secret.test.cjs tests/arcade-konami-reset.test.cjs # Executa comando de automação ou configura argumento do shell.
+          node --check js/arcade-games.js # Executa comando de automação ou configura argumento do shell.
+          node --check js/arcade-extra-games.js # Executa comando de automação ou configura argumento do shell.
+          node --check js/arcade-library.js # Executa comando de automação ou configura argumento do shell.
+          node --test tests/arcade-extra-games.test.cjs # Executa comando de automação ou configura argumento do shell.
 
-          node --test tests/jarvis-dock.test.cjs tests/jarvis-responsive.test.cjs tests/jarvis-chat-commands.test.cjs # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-      - name: Skill manager and model routing smoke tests # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        run: | # Explicação DevIN: Configura comando de execução (campo run).
-          php tests/jarvis_admin_smoke.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/arcade_progress_policy.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/job_language_audit_extended.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/resume_abnt_contract.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/jarvis_locale_unit.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/jarvis_openrouter_router.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/api/jarvis/intent.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l php/controllers/Jarvis/JarvisSemanticIntent.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php -l tests/jarvis_semantic_intent.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/jarvis_semantic_intent.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+          node --test tests/jarvis-dock.test.cjs tests/jarvis-responsive.test.cjs tests/jarvis-chat-commands.test.cjs # Executa comando de automação ou configura argumento do shell.
+      - name: Skill manager and model routing smoke tests # Adiciona item a uma lista da configuração YAML.
+        run: | # Configura comando de execução (campo run).
+          php tests/jarvis_admin_smoke.php # Executa comando de automação ou configura argumento do shell.
+          php tests/arcade_progress_policy.php # Executa comando de automação ou configura argumento do shell.
+          php tests/job_language_audit_extended.php # Executa comando de automação ou configura argumento do shell.
+          php tests/resume_abnt_contract.php # Executa comando de automação ou configura argumento do shell.
+          php tests/jarvis_locale_unit.php # Executa comando de automação ou configura argumento do shell.
+          php tests/jarvis_openrouter_router.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/api/jarvis/intent.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/controllers/Jarvis/JarvisSemanticIntent.php # Executa comando de automação ou configura argumento do shell.
+          php -l tests/jarvis_semantic_intent.php # Executa comando de automação ou configura argumento do shell.
+          php tests/jarvis_semantic_intent.php # Executa comando de automação ou configura argumento do shell.
 
-  mysql: # Explicação DevIN: Configura propriedade YAML (campo mysql).
-    runs-on: ubuntu-latest # Explicação DevIN: Configura ambiente executor (campo runs-on).
-    strategy: # Explicação DevIN: Configura propriedade YAML (campo strategy).
-      matrix: # Explicação DevIN: Configura propriedade YAML (campo matrix).
-        php-version: ['8.1', '8.5'] # Explicação DevIN: Configura propriedade YAML (campo php-version).
-    permissions: # Explicação DevIN: Configura permissões do workflow (campo permissions).
-      contents: read # Explicação DevIN: Configura propriedade YAML (campo contents).
-    services: # Explicação DevIN: Configura serviços auxiliares (campo services).
-      mysql: # Explicação DevIN: Configura propriedade YAML (campo mysql).
-        image: mysql:8.0 # Explicação DevIN: Configura propriedade YAML (campo image).
-        env: # Explicação DevIN: Configura variáveis de ambiente (campo env).
-          MYSQL_ROOT_PASSWORD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo MYSQL_ROOT_PASSWORD).
-          MYSQL_DATABASE: devin_jarvis_ci # Explicação DevIN: Configura propriedade YAML (campo MYSQL_DATABASE).
-        ports: # Explicação DevIN: Configura propriedade YAML (campo ports).
-          - 3306:3306 # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        options: >- # Explicação DevIN: Configura propriedade YAML (campo options).
+  mysql: # Configura propriedade YAML (campo mysql).
+    runs-on: ubuntu-latest # Configura ambiente executor (campo runs-on).
+    strategy: # Configura propriedade YAML (campo strategy).
+      matrix: # Configura propriedade YAML (campo matrix).
+        php-version: ['8.1', '8.5'] # Configura propriedade YAML (campo php-version).
+    permissions: # Configura permissões do workflow (campo permissions).
+      contents: read # Configura propriedade YAML (campo contents).
+    services: # Configura serviços auxiliares (campo services).
+      mysql: # Configura propriedade YAML (campo mysql).
+        image: mysql:8.0 # Configura propriedade YAML (campo image).
+        env: # Configura variáveis de ambiente (campo env).
+          MYSQL_ROOT_PASSWORD: jarvis-ci-only # Configura propriedade YAML (campo MYSQL_ROOT_PASSWORD).
+          MYSQL_DATABASE: devin_jarvis_ci # Configura propriedade YAML (campo MYSQL_DATABASE).
+        ports: # Configura propriedade YAML (campo ports).
+          - 3306:3306 # Adiciona item a uma lista da configuração YAML.
+        options: >- # Configura propriedade YAML (campo options).
           --health-cmd="mysqladmin ping -h 127.0.0.1 -pjarvis-ci-only"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=12
-    steps: # Explicação DevIN: Configura sequência de etapas (campo steps).
-      - uses: actions/checkout@v4 # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-      - name: Set up supported PHP # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        uses: shivammathur/setup-php@v2 # Explicação DevIN: Configura ação reutilizável (campo uses).
-        with: # Explicação DevIN: Configura propriedade YAML (campo with).
-          php-version: ${{ matrix.php-version }} # Explicação DevIN: Configura propriedade YAML (campo php-version).
-          extensions: curl, mbstring, mysqli # Explicação DevIN: Configura propriedade YAML (campo extensions).
-      - name: Install MySQL client for isolated tests # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        run: | # Explicação DevIN: Configura comando de execução (campo run).
-          sudo apt-get update -qq # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          sudo apt-get install -y default-mysql-client # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-      - name: Migrate disposable MySQL database # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        env: # Explicação DevIN: Configura variáveis de ambiente (campo env).
-          MYSQL_PWD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo MYSQL_PWD).
-        run: | # Explicação DevIN: Configura comando de execução (campo run).
-          mysql -h 127.0.0.1 -u root devin_jarvis_ci < database/migrations/jarvis_admin.sql # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          mysql -h 127.0.0.1 -u root devin_jarvis_ci < database/migrations/jarvis_admin_controlled_actions.sql # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          test "$(mysql -h 127.0.0.1 -u root -N -s devin_jarvis_ci -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='devin_jarvis_ci'")" -eq 6 # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-      - name: Persistence, access control and no-2FA integration # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        env: # Explicação DevIN: Configura variáveis de ambiente (campo env).
-          JARVIS_TEST_HOST: 127.0.0.1 # Explicação DevIN: Configura propriedade YAML (campo JARVIS_TEST_HOST).
-          JARVIS_TEST_DB: devin_jarvis_ci # Explicação DevIN: Configura propriedade YAML (campo JARVIS_TEST_DB).
-          JARVIS_TEST_USER: root # Explicação DevIN: Configura propriedade YAML (campo JARVIS_TEST_USER).
-          JARVIS_TEST_PASSWORD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo JARVIS_TEST_PASSWORD).
-        run: php tests/jarvis_admin_mysql.php # Explicação DevIN: Configura comando de execução (campo run).
-      - name: Controlled admin investigations and message approval tests # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        env: # Explicação DevIN: Configura variáveis de ambiente (campo env).
-          JARVIS_TEST_HOST: 127.0.0.1 # Explicação DevIN: Configura propriedade YAML (campo JARVIS_TEST_HOST).
-          JARVIS_TEST_DB: devin_jarvis_ci # Explicação DevIN: Configura propriedade YAML (campo JARVIS_TEST_DB).
-          JARVIS_TEST_USER: root # Explicação DevIN: Configura propriedade YAML (campo JARVIS_TEST_USER).
-          JARVIS_TEST_PASSWORD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo JARVIS_TEST_PASSWORD).
-        run: php tests/jarvis_controlled_actions_mysql.php # Explicação DevIN: Configura comando de execução (campo run).
+    steps: # Configura sequência de etapas (campo steps).
+      - uses: actions/checkout@v4 # Adiciona item a uma lista da configuração YAML.
+      - name: Set up supported PHP # Adiciona item a uma lista da configuração YAML.
+        uses: shivammathur/setup-php@v2 # Configura ação reutilizável (campo uses).
+        with: # Configura propriedade YAML (campo with).
+          php-version: ${{ matrix.php-version }} # Configura propriedade YAML (campo php-version).
+          extensions: curl, mbstring, mysqli # Configura propriedade YAML (campo extensions).
+      - name: Install MySQL client for isolated tests # Adiciona item a uma lista da configuração YAML.
+        run: | # Configura comando de execução (campo run).
+          sudo apt-get update -qq # Executa comando de automação ou configura argumento do shell.
+          sudo apt-get install -y default-mysql-client # Executa comando de automação ou configura argumento do shell.
+      - name: Migrate disposable MySQL database # Adiciona item a uma lista da configuração YAML.
+        env: # Configura variáveis de ambiente (campo env).
+          MYSQL_PWD: jarvis-ci-only # Configura propriedade YAML (campo MYSQL_PWD).
+        run: | # Configura comando de execução (campo run).
+          mysql -h 127.0.0.1 -u root devin_jarvis_ci < database/migrations/jarvis_admin.sql # Executa comando de automação ou configura argumento do shell.
+          mysql -h 127.0.0.1 -u root devin_jarvis_ci < database/migrations/jarvis_admin_controlled_actions.sql # Executa comando de automação ou configura argumento do shell.
+          test "$(mysql -h 127.0.0.1 -u root -N -s devin_jarvis_ci -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='devin_jarvis_ci'")" -eq 6 # Executa comando de automação ou configura argumento do shell.
+      - name: Persistence, access control and no-2FA integration # Adiciona item a uma lista da configuração YAML.
+        env: # Configura variáveis de ambiente (campo env).
+          JARVIS_TEST_HOST: 127.0.0.1 # Configura propriedade YAML (campo JARVIS_TEST_HOST).
+          JARVIS_TEST_DB: devin_jarvis_ci # Configura propriedade YAML (campo JARVIS_TEST_DB).
+          JARVIS_TEST_USER: root # Configura propriedade YAML (campo JARVIS_TEST_USER).
+          JARVIS_TEST_PASSWORD: jarvis-ci-only # Configura propriedade YAML (campo JARVIS_TEST_PASSWORD).
+        run: php tests/jarvis_admin_mysql.php # Configura comando de execução (campo run).
+      - name: Controlled admin investigations and message approval tests # Adiciona item a uma lista da configuração YAML.
+        env: # Configura variáveis de ambiente (campo env).
+          JARVIS_TEST_HOST: 127.0.0.1 # Configura propriedade YAML (campo JARVIS_TEST_HOST).
+          JARVIS_TEST_DB: devin_jarvis_ci # Configura propriedade YAML (campo JARVIS_TEST_DB).
+          JARVIS_TEST_USER: root # Configura propriedade YAML (campo JARVIS_TEST_USER).
+          JARVIS_TEST_PASSWORD: jarvis-ci-only # Configura propriedade YAML (campo JARVIS_TEST_PASSWORD).
+        run: php tests/jarvis_controlled_actions_mysql.php # Configura comando de execução (campo run).
 
-      - name: Support center isolation and notification integration # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        env: # Explicação DevIN: Configura variáveis de ambiente (campo env).
-          SUPPORT_TEST_HOST: 127.0.0.1 # Explicação DevIN: Configura propriedade YAML (campo SUPPORT_TEST_HOST).
-          SUPPORT_TEST_DB: devin_support_ci # Explicação DevIN: Configura propriedade YAML (campo SUPPORT_TEST_DB).
-          SUPPORT_TEST_USER: root # Explicação DevIN: Configura propriedade YAML (campo SUPPORT_TEST_USER).
-          SUPPORT_TEST_PASSWORD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo SUPPORT_TEST_PASSWORD).
-          MYSQL_PWD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo MYSQL_PWD).
-        run: | # Explicação DevIN: Configura comando de execução (campo run).
-          mysql -h 127.0.0.1 -u root -e "CREATE DATABASE devin_support_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci" # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          mysql -h 127.0.0.1 -u root devin_support_ci < database/migrations/2026_11_17_005_support_center.sql # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          mysql -h 127.0.0.1 -u root devin_support_ci < database/migrations/2026_11_20_008_support_representatives.sql # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/support_center_mysql.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+      - name: Support center isolation and notification integration # Adiciona item a uma lista da configuração YAML.
+        env: # Configura variáveis de ambiente (campo env).
+          SUPPORT_TEST_HOST: 127.0.0.1 # Configura propriedade YAML (campo SUPPORT_TEST_HOST).
+          SUPPORT_TEST_DB: devin_support_ci # Configura propriedade YAML (campo SUPPORT_TEST_DB).
+          SUPPORT_TEST_USER: root # Configura propriedade YAML (campo SUPPORT_TEST_USER).
+          SUPPORT_TEST_PASSWORD: jarvis-ci-only # Configura propriedade YAML (campo SUPPORT_TEST_PASSWORD).
+          MYSQL_PWD: jarvis-ci-only # Configura propriedade YAML (campo MYSQL_PWD).
+        run: | # Configura comando de execução (campo run).
+          mysql -h 127.0.0.1 -u root -e "CREATE DATABASE devin_support_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci" # Executa comando de automação ou configura argumento do shell.
+          mysql -h 127.0.0.1 -u root devin_support_ci < database/migrations/2026_11_17_005_support_center.sql # Executa comando de automação ou configura argumento do shell.
+          mysql -h 127.0.0.1 -u root devin_support_ci < database/migrations/2026_11_20_008_support_representatives.sql # Executa comando de automação ou configura argumento do shell.
+          php tests/support_center_mysql.php # Executa comando de automação ou configura argumento do shell.
 
-      - name: Employment confirmation - disposable MySQL database # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        env: # Explicação DevIN: Configura variáveis de ambiente (campo env).
-          HIRING_TEST_HOST: 127.0.0.1 # Explicação DevIN: Configura propriedade YAML (campo HIRING_TEST_HOST).
-          HIRING_TEST_DB: devin_hiring_ci # Explicação DevIN: Configura propriedade YAML (campo HIRING_TEST_DB).
-          HIRING_TEST_USER: root # Explicação DevIN: Configura propriedade YAML (campo HIRING_TEST_USER).
-          HIRING_TEST_PASSWORD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo HIRING_TEST_PASSWORD).
-          MYSQL_PWD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo MYSQL_PWD).
-        run: | # Explicação DevIN: Configura comando de execução (campo run).
-          mysql -h 127.0.0.1 -u root -e "CREATE DATABASE devin_hiring_ci CHARACTER SET utf8mb4" # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          mysql -h 127.0.0.1 -u root devin_hiring_ci < database/migrations/2026_11_18_006_employment_confirmation.sql # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/employment_workflow_mysql.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-      - name: Install PHP dependencies for profile integration # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        run: composer install --no-dev --prefer-dist --no-interaction --no-progress # Explicação DevIN: Configura comando de execução (campo run).
-      - name: Email change regression in disposable MySQL # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        env: # Explicação DevIN: Configura variáveis de ambiente (campo env).
-          PROFILE_TEST_HOST: 127.0.0.1 # Explicação DevIN: Configura propriedade YAML (campo PROFILE_TEST_HOST).
-          PROFILE_TEST_DB: devin_profile_ci # Explicação DevIN: Configura propriedade YAML (campo PROFILE_TEST_DB).
-          PROFILE_TEST_USER: root # Explicação DevIN: Configura propriedade YAML (campo PROFILE_TEST_USER).
-          PROFILE_TEST_PASSWORD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo PROFILE_TEST_PASSWORD).
-          MYSQL_PWD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo MYSQL_PWD).
-        run: | # Explicação DevIN: Configura comando de execução (campo run).
-          mysql -h 127.0.0.1 -u root -e "CREATE DATABASE devin_profile_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci" # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          php tests/profile_email_change_mysql.php # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
+      - name: Employment confirmation - disposable MySQL database # Adiciona item a uma lista da configuração YAML.
+        env: # Configura variáveis de ambiente (campo env).
+          HIRING_TEST_HOST: 127.0.0.1 # Configura propriedade YAML (campo HIRING_TEST_HOST).
+          HIRING_TEST_DB: devin_hiring_ci # Configura propriedade YAML (campo HIRING_TEST_DB).
+          HIRING_TEST_USER: root # Configura propriedade YAML (campo HIRING_TEST_USER).
+          HIRING_TEST_PASSWORD: jarvis-ci-only # Configura propriedade YAML (campo HIRING_TEST_PASSWORD).
+          MYSQL_PWD: jarvis-ci-only # Configura propriedade YAML (campo MYSQL_PWD).
+        run: | # Configura comando de execução (campo run).
+          mysql -h 127.0.0.1 -u root -e "CREATE DATABASE devin_hiring_ci CHARACTER SET utf8mb4" # Executa comando de automação ou configura argumento do shell.
+          mysql -h 127.0.0.1 -u root devin_hiring_ci < database/migrations/2026_11_18_006_employment_confirmation.sql # Executa comando de automação ou configura argumento do shell.
+          php tests/employment_workflow_mysql.php # Executa comando de automação ou configura argumento do shell.
+      - name: Install PHP dependencies for profile integration # Adiciona item a uma lista da configuração YAML.
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress # Configura comando de execução (campo run).
+      - name: Email change regression in disposable MySQL # Adiciona item a uma lista da configuração YAML.
+        env: # Configura variáveis de ambiente (campo env).
+          PROFILE_TEST_HOST: 127.0.0.1 # Configura propriedade YAML (campo PROFILE_TEST_HOST).
+          PROFILE_TEST_DB: devin_profile_ci # Configura propriedade YAML (campo PROFILE_TEST_DB).
+          PROFILE_TEST_USER: root # Configura propriedade YAML (campo PROFILE_TEST_USER).
+          PROFILE_TEST_PASSWORD: jarvis-ci-only # Configura propriedade YAML (campo PROFILE_TEST_PASSWORD).
+          MYSQL_PWD: jarvis-ci-only # Configura propriedade YAML (campo MYSQL_PWD).
+        run: | # Configura comando de execução (campo run).
+          mysql -h 127.0.0.1 -u root -e "CREATE DATABASE devin_profile_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci" # Executa comando de automação ou configura argumento do shell.
+          php tests/profile_email_change_mysql.php # Executa comando de automação ou configura argumento do shell.
 
-      - name: Chat persistence - disposable MySQL and historical import # Explicação DevIN: Adiciona item a uma lista da configuração YAML.
-        env: # Explicação DevIN: Configura variáveis de ambiente (campo env).
-          CHAT_TEST_HOST: 127.0.0.1 # Explicação DevIN: Configura propriedade YAML (campo CHAT_TEST_HOST).
-          CHAT_TEST_DB: devin_chat_ci # Explicação DevIN: Configura propriedade YAML (campo CHAT_TEST_DB).
-          APP_ENV: development # Explicação DevIN: Configura propriedade YAML (campo APP_ENV).
-          CHAT_TEST_USER: root # Explicação DevIN: Configura propriedade YAML (campo CHAT_TEST_USER).
-          CHAT_TEST_PASSWORD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo CHAT_TEST_PASSWORD).
-          MYSQL_PWD: jarvis-ci-only # Explicação DevIN: Configura propriedade YAML (campo MYSQL_PWD).
-        run: | # Explicação DevIN: Configura comando de execução (campo run).
-          mysql -h 127.0.0.1 -u root -e "CREATE DATABASE devin_chat_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci" # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          mysql -h 127.0.0.1 -u root devin_chat_ci < database/migrations/2026_11_19_007_chat_mysql_state.sql # Explicação DevIN: Executa comando de automação ou configura argumento do shell.
-          TMPDIR="$(mktemp -d)" php tests/chat_mysql_storage.php # Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+      - name: Chat persistence - disposable MySQL and historical import # Adiciona item a uma lista da configuração YAML.
+        env: # Configura variáveis de ambiente (campo env).
+          CHAT_TEST_HOST: 127.0.0.1 # Configura propriedade YAML (campo CHAT_TEST_HOST).
+          CHAT_TEST_DB: devin_chat_ci # Configura propriedade YAML (campo CHAT_TEST_DB).
+          APP_ENV: development # Configura propriedade YAML (campo APP_ENV).
+          CHAT_TEST_USER: root # Configura propriedade YAML (campo CHAT_TEST_USER).
+          CHAT_TEST_PASSWORD: jarvis-ci-only # Configura propriedade YAML (campo CHAT_TEST_PASSWORD).
+          MYSQL_PWD: jarvis-ci-only # Configura propriedade YAML (campo MYSQL_PWD).
+        run: | # Configura comando de execução (campo run).
+          mysql -h 127.0.0.1 -u root -e "CREATE DATABASE devin_chat_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci" # Executa comando de automação ou configura argumento do shell.
+          mysql -h 127.0.0.1 -u root devin_chat_ci < database/migrations/2026_11_19_007_chat_mysql_state.sql # Executa comando de automação ou configura argumento do shell.
+          TMPDIR="$(mktemp -d)" php tests/chat_mysql_storage.php # Atribui propriedade, resultado ou associação de chave e valor.

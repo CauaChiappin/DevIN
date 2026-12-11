@@ -1,4 +1,4 @@
-<?php // Explicação DevIN: Abre código PHP interpretado no servidor.
+<?php // Abre código PHP interpretado no servidor.
 declare(strict_types=1); // Gerencia a validade temporal e a identidade da sessão do Arcade.
 
 /**

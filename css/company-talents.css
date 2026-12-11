@@ -43,23 +43,23 @@
 } /* Detalhe DevIN: Finaliza o ajuste responsivo. */
 
 /* Denúncia secundária: visível, sem competir com o botão Conversar. */
-.company-talent-dialog .company-talent-dialog__actions a[data-talent-report] {
-  flex: 0 1 auto;
-  padding: 0 16px;
-  border: 1px solid #a8bdce;
-  border-radius: 999px;
-  background: #fff;
-  color: #405b70;
-  font-size: 13px;
-  font-weight: 600;
-}
-.company-talent-dialog .company-talent-dialog__actions a[data-talent-report]:hover,
-.company-talent-dialog .company-talent-dialog__actions a[data-talent-report]:focus-visible {
-  background: #f0f5fa;
-  border-color: #466f92;
-  color: #154c78;
-}
-.company-talent-dialog .company-talent-dialog__actions a[data-talent-report]:focus-visible {
-  outline: 2px solid #00549f;
-  outline-offset: 2px;
-}
+.company-talent-dialog .company-talent-dialog__actions a[data-talent-report] { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+  flex: 0 1 auto; /* Define comportamento de flexibilidade por meio da propriedade CSS flex. */
+  padding: 0 16px; /* Define espaçamento interno por meio da propriedade CSS padding. */
+  border: 1px solid #a8bdce; /* Define borda por meio da propriedade CSS border. */
+  border-radius: 999px; /* Define arredondamento dos cantos por meio da propriedade CSS border-radius. */
+  background: #fff; /* Define fundo por meio da propriedade CSS background. */
+  color: #405b70; /* Define cor do texto por meio da propriedade CSS color. */
+  font-size: 13px; /* Define tamanho da fonte por meio da propriedade CSS font-size. */
+  font-weight: 600; /* Define peso tipográfico por meio da propriedade CSS font-weight. */
+} /* Fecha o bloco atual de estilos CSS. */
+.company-talent-dialog .company-talent-dialog__actions a[data-talent-report]:hover, /* Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.company-talent-dialog .company-talent-dialog__actions a[data-talent-report]:focus-visible { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+  background: #f0f5fa; /* Define fundo por meio da propriedade CSS background. */
+  border-color: #466f92; /* Define propriedade visual ou de layout por meio da propriedade CSS border-color. */
+  color: #154c78; /* Define cor do texto por meio da propriedade CSS color. */
+} /* Fecha o bloco atual de estilos CSS. */
+.company-talent-dialog .company-talent-dialog__actions a[data-talent-report]:focus-visible { /* Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+  outline: 2px solid #00549f; /* Define propriedade visual ou de layout por meio da propriedade CSS outline. */
+  outline-offset: 2px; /* Define propriedade visual ou de layout por meio da propriedade CSS outline-offset. */
+} /* Fecha o bloco atual de estilos CSS. */
