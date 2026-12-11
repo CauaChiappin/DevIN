@@ -51,7 +51,7 @@ test('estatísticas não estreitam o dashboard mobile nem quebram estado indispo
 
 test('comentários de documentação não aparecem como texto nos cards ADM', () => { // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     const markup = read('php/components/admin-overview.php'); // Explicação DevIN: Declara variável JavaScript markup para reutilizar valor ou resultado.
-    assert.doesNotMatch(markup, />\s*\/\/ Explicação DevIN:/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
+    assert.doesNotMatch(markup, />\s*\/\/\s+\S/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.doesNotMatch(markup, /<\!\s*\n\s*-->/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.match(markup, /<article class="admin-metric">/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
     assert.match(markup, /<article class="admin-metric">/); // Explicação DevIN: Participa da instrução atual, ajustando cálculo, condição, dados ou resultado.
