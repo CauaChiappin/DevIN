@@ -61,6 +61,19 @@ class LineExplanationsTest(unittest.TestCase): # Explicação DevIN: Declara cla
         self.assertEqual(result, "const total = 2; // Guarda a quantidade.\n// Comentário manual.\n")
         self.assertEqual(annotate_source(Path("example.js"), result)[0], result)
 
+    def test_plain_comments_on_multiline_literal_closures_are_idempotent(self) -> None:
+        source = "<?php\n$value = \"first\nsecond\";\n"
+        once, _, _ = annotate_source(Path("example.php"), source)
+        self.assertEqual(annotate_source(Path("example.php"), once)[0], once)
+        self.assertNotIn(LEGACY_MARKER, once)
+
+    def test_standalone_and_duplicate_legacy_labels_are_removed(self) -> None:
+        source = "/* " + LEGACY_MARKER + " Fecha o bloco. */ /* " + LEGACY_MARKER + " Fecha o bloco. */\n"
+        result, _, _ = annotate_source(Path("example.css"), source)
+        self.assertNotIn(LEGACY_MARKER, result)
+        self.assertIn("/* Fecha o bloco. */", result)
+        self.assertEqual(annotate_source(Path("example.css"), result)[0], result)
+
     def test_html_script_and_style_use_their_native_comment_syntax(self) -> None: # Explicação DevIN: Declara função Python test_html_script_and_style_use_their_native_comment_syntax, com seus argumentos e lógica.
         source = ( # Explicação DevIN: Atribui resultado à variável Python source.
             "<main>\n" # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
