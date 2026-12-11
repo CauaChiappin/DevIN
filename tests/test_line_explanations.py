@@ -7,7 +7,7 @@ import unittest # Explicação DevIN: Importa módulo, nome ou função que ser�
 from pathlib import Path # Explicação DevIN: Importa módulo, nome ou função que será utilizado neste script Python.
 
 from scripts.line_explanations import ( # Explicação DevIN: Importa módulo, nome ou função que será utilizado neste script Python.
-    ANNOTATION_MARKER, # Explicação DevIN: Executa parte de uma expressão, chamada ou configuração Python.
+    LEGACY_MARKER, # Explicação DevIN: Executa parte de uma expressão, chamada ou configuração Python.
     NON_COMMENTABLE_NAMES, # Explicação DevIN: Executa parte de uma expressão, chamada ou configuração Python.
     NON_COMMENTABLE_SUFFIXES, # Explicação DevIN: Executa parte de uma expressão, chamada ou configuração Python.
     annotate_source, # Explicação DevIN: Executa parte de uma expressão, chamada ou configuração Python.
@@ -50,10 +50,16 @@ class LineExplanationsTest(unittest.TestCase): # Explicação DevIN: Declara cla
         once, added, _ = annotate_source(path, source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
         twice, added_again, _ = annotate_source(path, once) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
         self.assertEqual(added, 2) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
-        self.assertEqual(added_again, 2) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
+        self.assertEqual(added_again, 0) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
         self.assertEqual(once, twice) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
-        self.assertEqual(once.count(ANNOTATION_MARKER), 2) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
-        self.assertIn("const total = 2; // " + ANNOTATION_MARKER, once) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
+        self.assertNotIn(LEGACY_MARKER, once) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
+        self.assertIn("const total = 2; // Declara variável JavaScript total", once) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_comments_are_added_inside_source_and_are_idempotent.
+
+    def test_legacy_comments_keep_explanation_without_label(self) -> None:
+        source = "const total = 2; // " + LEGACY_MARKER + " Guarda a quantidade.\n// Comentário manual.\n"
+        result, _, _ = annotate_source(Path("example.js"), source)
+        self.assertEqual(result, "const total = 2; // Guarda a quantidade.\n// Comentário manual.\n")
+        self.assertEqual(annotate_source(Path("example.js"), result)[0], result)
 
     def test_html_script_and_style_use_their_native_comment_syntax(self) -> None: # Explicação DevIN: Declara função Python test_html_script_and_style_use_their_native_comment_syntax, com seus argumentos e lógica.
         source = ( # Explicação DevIN: Atribui resultado à variável Python source.
@@ -69,11 +75,11 @@ class LineExplanationsTest(unittest.TestCase): # Explicação DevIN: Declara cla
             "</main>\n" # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
         ) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
         result, _, _ = annotate_source(Path("page.html"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
-        self.assertIn("const ready = true; // " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
-        self.assertIn(".card { /* " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
-        self.assertIn("<main> <!-- " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
+        self.assertIn("const ready = true; // " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
+        self.assertIn(".card { /* " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
+        self.assertIn("<main> <!-- " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
         self.assertIn("<script>\n", result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
-        self.assertNotIn("<script> <!-- " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
+        self.assertNotIn("<script> <!-- " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_html_script_and_style_use_their_native_comment_syntax.
 
     def test_multiline_title_text_is_not_changed_by_html_comments(self) -> None: # Explicação DevIN: Declara função Python test_multiline_title_text_is_not_changed_by_html_comments, com seus argumentos e lógica.
         source = "<title>\nPage title\n</title>\n" # Explicação DevIN: Atribui resultado à variável Python source.
@@ -84,9 +90,9 @@ class LineExplanationsTest(unittest.TestCase): # Explicação DevIN: Declara cla
     def test_php_templates_switch_comment_syntax_at_php_boundaries(self) -> None: # Explicação DevIN: Declara função Python test_php_templates_switch_comment_syntax_at_php_boundaries, com seus argumentos e lógica.
         source = "<?php\n$ready = true;\n?>\n<div>Ready</div>\n" # Explicação DevIN: Atribui resultado à variável Python source.
         result, _, _ = annotate_source(Path("page.php"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_templates_switch_comment_syntax_at_php_boundaries.
-        self.assertIn("$ready = true; // " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_templates_switch_comment_syntax_at_php_boundaries.
+        self.assertIn("$ready = true; // " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_templates_switch_comment_syntax_at_php_boundaries.
         self.assertIn("?>\n", result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_templates_switch_comment_syntax_at_php_boundaries.
-        self.assertIn("<div>Ready</div> <!-- " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_templates_switch_comment_syntax_at_php_boundaries.
+        self.assertIn("<div>Ready</div> <!-- " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_templates_switch_comment_syntax_at_php_boundaries.
 
     def test_php_multiline_tag_ignores_php_closing_delimiter(self) -> None: # Explicação DevIN: Declara função Python test_php_multiline_tag_ignores_php_closing_delimiter, com seus argumentos e lógica.
         source = ( # Explicação DevIN: Atribui resultado à variável Python source.
@@ -126,23 +132,23 @@ class LineExplanationsTest(unittest.TestCase): # Explicação DevIN: Declara cla
     def test_php_template_starting_with_html_keeps_comments_invisible(self) -> None: # Explicação DevIN: Declara função Python test_php_template_starting_with_html_keeps_comments_invisible, com seus argumentos e lógica.
         source = "<footer>\n<p>Rodapé</p>\n<?= date('Y') ?>\n</footer>\n" # Explicação DevIN: Atribui resultado à variável Python source.
         result, _, _ = annotate_source(Path("footer.php"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_template_starting_with_html_keeps_comments_invisible.
-        self.assertIn("<footer> <!-- " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_template_starting_with_html_keeps_comments_invisible.
-        self.assertIn("<p>Rodapé</p> <!-- " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_template_starting_with_html_keeps_comments_invisible.
-        self.assertNotIn("<footer> // " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_template_starting_with_html_keeps_comments_invisible.
+        self.assertIn("<footer> <!-- " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_template_starting_with_html_keeps_comments_invisible.
+        self.assertIn("<p>Rodapé</p> <!-- " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_template_starting_with_html_keeps_comments_invisible.
+        self.assertNotIn("<footer> // " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_template_starting_with_html_keeps_comments_invisible.
         self.assertEqual(annotate_source(Path("footer.php"), result)[0], result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_php_template_starting_with_html_keeps_comments_invisible.
 
     def test_css_multiline_comments_are_not_closed_by_annotations(self) -> None: # Explicação DevIN: Declara função Python test_css_multiline_comments_are_not_closed_by_annotations, com seus argumentos e lógica.
         source = "/* Heading\n   Section title\n   ===== */\n.layout {\n  display: flex;\n}\n" # Explicação DevIN: Atribui resultado à variável Python source.
         result, _, _ = annotate_source(Path("example.css"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_multiline_comments_are_not_closed_by_annotations.
         self.assertIn("/* Heading\n   Section title\n   ===== */\n", result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_multiline_comments_are_not_closed_by_annotations.
-        self.assertIn(".layout { /* " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_multiline_comments_are_not_closed_by_annotations.
+        self.assertIn(".layout { /* " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_multiline_comments_are_not_closed_by_annotations.
         self.assertEqual(annotate_source(Path("example.css"), result)[0], result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_multiline_comments_are_not_closed_by_annotations.
 
     def test_css_comment_state_ignores_quotes_inside_comments_and_markers_in_strings(self) -> None: # Explicação DevIN: Declara função Python test_css_comment_state_ignores_quotes_inside_comments_and_markers_in_strings, com seus argumentos e lógica.
         source = '/* Header\n "unmatched quote\n */\n.x { content: "/*"; }\n.y { display: flex; }\n' # Explicação DevIN: Atribui resultado à variável Python source.
         result, _, _ = annotate_source(Path("example.css"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_comment_state_ignores_quotes_inside_comments_and_markers_in_strings.
         self.assertIn('/* Header\n "unmatched quote\n */\n', result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_comment_state_ignores_quotes_inside_comments_and_markers_in_strings.
-        self.assertIn('.y { display: flex; } /* ' + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_comment_state_ignores_quotes_inside_comments_and_markers_in_strings.
+        self.assertIn('.y { display: flex; } /* ' , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_comment_state_ignores_quotes_inside_comments_and_markers_in_strings.
         self.assertEqual(annotate_source(Path("example.css"), result)[0], result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_css_comment_state_ignores_quotes_inside_comments_and_markers_in_strings.
 
     def test_comment_detection_ignores_url_and_xml_string_contents(self) -> None: # Explicação DevIN: Declara função Python test_comment_detection_ignores_url_and_xml_string_contents, com seus argumentos e lógica.
@@ -167,24 +173,24 @@ class LineExplanationsTest(unittest.TestCase): # Explicação DevIN: Declara cla
     def test_python_triple_quotes_inside_string_do_not_hide_following_code(self) -> None: # Explicação DevIN: Declara função Python test_python_triple_quotes_inside_string_do_not_hide_following_code, com seus argumentos e lógica.
         source = 'pattern = r"(\\"\\"\\"|\'\'\')"\nvalue = 1\n' # Explicação DevIN: Atribui resultado à variável Python source.
         result, _, _ = annotate_source(Path("example.py"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_triple_quotes_inside_string_do_not_hide_following_code.
-        self.assertIn("value = 1 # " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_triple_quotes_inside_string_do_not_hide_following_code.
+        self.assertIn("value = 1 # " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_triple_quotes_inside_string_do_not_hide_following_code.
         self.assertEqual(annotate_source(Path("example.py"), result)[0], result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_triple_quotes_inside_string_do_not_hide_following_code.
 
     def test_python_multiline_string_contents_remain_unchanged(self) -> None: # Explicação DevIN: Declara função Python test_python_multiline_string_contents_remain_unchanged, com seus argumentos e lógica.
         source = 'message = """primeira\nsegunda\nterceira"""\nvalue = 1\n' # Explicação DevIN: Atribui resultado à variável Python source.
         result, _, _ = annotate_source(Path("example.py"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_contents_remain_unchanged.
         self.assertIn('message = """primeira\nsegunda\nterceira"""\n', result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_contents_remain_unchanged.
-        self.assertIn("value = 1 # " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_contents_remain_unchanged.
+        self.assertIn("value = 1 # " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_contents_remain_unchanged.
         self.assertEqual(annotate_source(Path("example.py"), result)[0], result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_contents_remain_unchanged.
 
     def test_python_multiline_string_retains_annotation_like_text(self) -> None: # Explicação DevIN: Declara função Python test_python_multiline_string_retains_annotation_like_text, com seus argumentos e lógica.
-        source = 'value = f"""first\ncontent # Explicação DevIN: literal\n{1}\n"""\nready = True\n' # Explicação DevIN: Atribui resultado à variável Python source.
+        source = 'value = f"""first\ncontent # ' + LEGACY_MARKER + ' literal\n{1}\n"""\nready = True\n' # Explicação DevIN: Atribui resultado à variável Python source.
         result, _, _ = annotate_source(Path("example.py"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_retains_annotation_like_text.
-        self.assertIn('value = f"""first\ncontent # Explicação DevIN: literal\n{1}\n"""\n', result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_retains_annotation_like_text.
-        self.assertIn("ready = True # " + ANNOTATION_MARKER, result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_retains_annotation_like_text.
+        self.assertIn('value = f"""first\ncontent # ' + LEGACY_MARKER + ' literal\n{1}\n"""\n', result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_retains_annotation_like_text.
+        self.assertIn("ready = True # " , result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_multiline_string_retains_annotation_like_text.
 
     def test_python_single_line_string_retains_annotation_like_text(self) -> None: # Explicação DevIN: Declara função Python test_python_single_line_string_retains_annotation_like_text, com seus argumentos e lógica.
-        source = 'value = "conteúdo # ' + ANNOTATION_MARKER + ' literal"\n' # Explicação DevIN: Atribui resultado à variável Python source.
+        source = 'value = "conteúdo # ' + LEGACY_MARKER + ' literal"\n' # Explicação DevIN: Atribui resultado à variável Python source.
         result, _, _ = annotate_source(Path("example.py"), source) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_single_line_string_retains_annotation_like_text.
         self.assertIn(source.rstrip(), result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_single_line_string_retains_annotation_like_text.
         self.assertEqual(annotate_source(Path("example.py"), result)[0], result) # Explicação DevIN: Continua expressão ou bloco Python pertencente a função test_python_single_line_string_retains_annotation_like_text.
