@@ -3,6 +3,11 @@ on:
   push:
     branches:
       - docs/plain-code-comments-20261211
+    paths:
+      - '.github/workflows/temporary-comment-cleanup.yml'
+concurrency:
+  group: comment-cleanup-isolated
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -16,10 +21,16 @@ jobs:
           python-version: '3.12'
       - name: Normalize tracked source comments
         run: |
-          python3 scripts/line_explanations.py --write
+          for pass in 1 2 3 4; do
+            python3 scripts/line_explanations.py --write
+            if python3 scripts/line_explanations.py --check; then break; fi
+          done
           python3 scripts/line_explanations.py --check
           python3 -m unittest discover -s tests -p test_line_explanations.py
           git diff --stat
+          git diff --name-only -- .github/workflows
+          git ls-files -z '*.php' | xargs -0 -n1 php -l >/tmp/comment-php-lint.txt
+          git ls-files -z '*.js' '*.cjs' '*.mjs' | xargs -0 -n1 node --check
       - name: Publish comment-only migration on isolated branch
         run: |
           git config user.name 'github-actions[bot]'
