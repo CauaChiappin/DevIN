@@ -1,30 +1,30 @@
-name: JARVIS hybrid focused checks
-on:
-  push:
-    branches:
-      - feature/jarvis-hybrid-local-20261209
-  pull_request:
-    paths:
-      - 'php/controllers/Jarvis/**'
-      - 'php/api/jarvis/**'
-      - 'tests/jarvis_openrouter_router.php'
-      - '.github/workflows/jarvis-hybrid-checks.yml'
-permissions:
-  contents: read
-jobs:
-  routing:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        php: ['8.1', '8.5']
-    steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php }}
-          extensions: curl, mbstring
-      - run: |
-          php -l php/controllers/Jarvis/ModelProvider.php
-          php -l php/api/jarvis/readiness.php
-          php tests/jarvis_openrouter_router.php
-          php tests/jarvis_admin_smoke.php
+name: JARVIS hybrid focused checks # Configura nome identificador (campo name).
+on: # Configura acionadores do workflow (campo on).
+  push: # Configura propriedade YAML (campo push).
+    branches: # Configura filtro de branches (campo branches).
+      - feature/jarvis-hybrid-local-20261209 # Adiciona item a uma lista da configuração YAML.
+  pull_request: # Configura propriedade YAML (campo pull_request).
+    paths: # Configura filtro de caminhos (campo paths).
+      - 'php/controllers/Jarvis/**' # Adiciona item a uma lista da configuração YAML.
+      - 'php/api/jarvis/**' # Adiciona item a uma lista da configuração YAML.
+      - 'tests/jarvis_openrouter_router.php' # Adiciona item a uma lista da configuração YAML.
+      - '.github/workflows/jarvis-hybrid-checks.yml' # Adiciona item a uma lista da configuração YAML.
+permissions: # Configura permissões do workflow (campo permissions).
+  contents: read # Configura propriedade YAML (campo contents).
+jobs: # Configura conjunto de trabalhos do workflow (campo jobs).
+  routing: # Configura propriedade YAML (campo routing).
+    runs-on: ubuntu-latest # Configura ambiente executor (campo runs-on).
+    strategy: # Configura propriedade YAML (campo strategy).
+      matrix: # Configura propriedade YAML (campo matrix).
+        php: ['8.1', '8.5'] # Configura propriedade YAML (campo php).
+    steps: # Configura sequência de etapas (campo steps).
+      - uses: actions/checkout@v4 # Adiciona item a uma lista da configuração YAML.
+      - uses: shivammathur/setup-php@v2 # Adiciona item a uma lista da configuração YAML.
+        with: # Configura propriedade YAML (campo with).
+          php-version: ${{ matrix.php }} # Configura propriedade YAML (campo php-version).
+          extensions: curl, mbstring # Configura propriedade YAML (campo extensions).
+      - run: | # Adiciona item a uma lista da configuração YAML.
+          php -l php/controllers/Jarvis/ModelProvider.php # Executa comando de automação ou configura argumento do shell.
+          php -l php/api/jarvis/readiness.php # Executa comando de automação ou configura argumento do shell.
+          php tests/jarvis_openrouter_router.php # Executa comando de automação ou configura argumento do shell.
+          php tests/jarvis_admin_smoke.php # Executa comando de automação ou configura argumento do shell.
