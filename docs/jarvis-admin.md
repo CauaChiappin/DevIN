@@ -4,6 +4,7 @@ O chat JARVIS requer uma sessão ADM válida. A verificação adicional Token 2 
 
 ## Recursos implementados
 - Widget flutuante e responsivo em todas as páginas do painel ADM.
+- Conversa por voz experimental no navegador: após tocar no microfone e autorizar o acesso, diga “Jarvis” e faça a pergunta; as respostas são faladas em pt-BR. Requer HTTPS, página aberta e navegador compatível. O reconhecimento pode enviar áudio a um serviço do navegador; não funciona como escuta em segundo plano ou com a tela bloqueada.
 - Chat com provedores OpenAI-compatible (`groq`, `openrouter`, `openai`), selecionados por configuração no servidor.
 - **Memória persistente inspirada no conceito do OpenViking (não usa a biblioteca OpenViking):** conversa e mensagens gravadas no MySQL, isoladas por conta ADM; seleção, exclusão e busca por palavras individuais no histórico. Ainda **não** há busca semântica, memória vetorial ou tolerância a erros de digitação.
 - **Central de atividades com três exemplos de uso (reports, vagas e relatório):** os exemplos apenas preenchem o formulário; nenhum job é executado.

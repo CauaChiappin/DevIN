@@ -20,6 +20,7 @@
   const status = $('[data-jarvis-status]'); // Explicação DevIN: Declara variável JavaScript status para reutilizar valor ou resultado.
   const taskStatus = $('[data-jarvis-task-status]'); // Explicação DevIN: Declara variável JavaScript taskStatus para reutilizar valor ou resultado.
   const send = $('[data-jarvis-send]'); // Explicação DevIN: Declara variável JavaScript send para reutilizar valor ou resultado.
+  const voiceButton = $('[data-jarvis-voice]');
   const conversationSelect = $('[data-jarvis-conversation]'); // Explicação DevIN: Declara variável JavaScript conversationSelect para reutilizar valor ou resultado.
   const taskList = $('[data-jarvis-tasks-list]'); // Explicação DevIN: Declara variável JavaScript taskList para reutilizar valor ou resultado.
   let conversationId = null; // Explicação DevIN: Declara variável JavaScript conversationId para reutilizar valor ou resultado.
@@ -28,6 +29,12 @@
   let busy = false; // Explicação DevIN: Declara variável JavaScript busy para reutilizar valor ou resultado.
   let activeTab = 'chat'; // Explicação DevIN: Declara variável JavaScript activeTab para reutilizar valor ou resultado.
   let searchTimer = null; // Explicação DevIN: Declara variável JavaScript searchTimer para reutilizar valor ou resultado.
+  let voiceEnabled = false;
+  let voiceRecognition = null;
+  let voiceMode = 'idle';
+  let queuedVoiceCommand = null;
+  let voicePromptPending = false;
+  let voiceReplyPending = false;
 
   // Persistência local: salva apenas lado e altura proporcional, nunca credenciais.
   const docking = window.DevInJarvisDock; // Explicação DevIN: Interage com a página, elementos visíveis ou eventos do navegador.
@@ -198,6 +205,7 @@
       else if (activeTab === 'lookup') $('[data-jarvis-record-query]').focus(); // Explicação DevIN: Inicia desvio condicional: executa ramo somente quando a condição for satisfeita.
       else input.focus(); // Explicação DevIN: Define ramo alternativo para condição anterior.
     } else { // Explicação DevIN: Define ramo alternativo para condição anterior.
+      if (voiceEnabled) stopVoice();
       launcher.focus(); // Explicação DevIN: Continua expressão ou bloco pertencente a função open.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
@@ -250,6 +258,10 @@
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
     messages.append(item); // Explicação DevIN: Continua expressão ou bloco pertencente a função addMessage.
     messages.scrollTop = messages.scrollHeight; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
+    if (role === 'assistant' && voiceReplyPending) {
+      voiceReplyPending = false;
+      speakVoice(String(content));
+    }
   } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   function clearMessages() { // Explicação DevIN: Declara função/método clearMessages, com seus parâmetros e comportamento.
     messages.querySelectorAll('.jarvis-admin__message').forEach(node => node.remove()); // Explicação DevIN: Continua expressão ou bloco pertencente a função clearMessages.
@@ -1292,6 +1304,164 @@
       send.disabled = false; // Explicação DevIN: Atribui propriedade, resultado ou associação de chave e valor.
     } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
   } // Explicação DevIN: Fecha ou delimita bloco, chamada, lista ou objeto aberto anteriormente.
+
+  function setVoiceButton(active) {
+    voiceButton.setAttribute('aria-pressed', String(active));
+    voiceButton.setAttribute('aria-label', active ? 'Desativar conversa por voz' : 'Ativar conversa por voz');
+    voiceButton.title = active ? 'Desativar escuta por voz' : 'Ativar escuta por voz';
+    voiceButton.textContent = active ? '■' : '🎙';
+  }
+
+  function startVoiceListening(mode) {
+    if (!voiceEnabled || !voiceRecognition) return;
+    voiceMode = mode;
+    voiceRecognition.continuous = mode === 'wake';
+    try {
+      voiceRecognition.start();
+    } catch (error) {
+      voiceEnabled = false;
+      voiceMode = 'idle';
+      setVoiceButton(false);
+      status.textContent = 'Não foi possível iniciar o microfone. Tente ativar a escuta novamente.';
+    }
+  }
+
+  function speakVoice(text, nextMode = 'wake') {
+    if (!voiceEnabled) return;
+    const utterance = new window.SpeechSynthesisUtterance(text);
+    utterance.lang = 'pt-BR';
+    const portugueseVoice = window.speechSynthesis.getVoices()
+      .find(voice => voice.lang.toLowerCase() === 'pt-br');
+    if (portugueseVoice) utterance.voice = portugueseVoice;
+    voiceMode = 'speaking';
+    status.textContent = 'Jarvis respondendo por voz...';
+    utterance.onend = () => {
+      if (voiceEnabled) startVoiceListening(nextMode);
+    };
+    utterance.onerror = () => {
+      if (!voiceEnabled) return;
+      status.textContent = 'Não foi possível reproduzir a resposta por voz.';
+      startVoiceListening('wake');
+    };
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function submitVoiceCommand(command) {
+    const value = command.trim();
+    if (!value) {
+      startVoiceListening('wake');
+      return;
+    }
+    if (busy) {
+      status.textContent = 'Ainda estou respondendo. Diga “Jarvis” novamente quando eu terminar.';
+      startVoiceListening('wake');
+      return;
+    }
+    input.value = value;
+    voiceReplyPending = true;
+    $('[data-jarvis-form]').requestSubmit();
+  }
+
+  function stopVoice() {
+    const wasListening = voiceMode === 'wake' || voiceMode === 'command';
+    voiceEnabled = false;
+    voiceMode = 'idle';
+    queuedVoiceCommand = null;
+    voicePromptPending = false;
+    voiceReplyPending = false;
+    setVoiceButton(false);
+    window.speechSynthesis.cancel();
+    if (wasListening && voiceRecognition) voiceRecognition.stop();
+    status.textContent = 'Escuta por voz desativada.';
+  }
+
+  voiceButton.addEventListener('click', () => {
+    if (voiceEnabled) {
+      stopVoice();
+      return;
+    }
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!window.isSecureContext) {
+      status.textContent = 'A voz exige HTTPS (ou localhost) e permissão para usar o microfone.';
+      return;
+    }
+    if (!Recognition || !window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+      status.textContent = 'Este navegador não oferece reconhecimento e reprodução de voz compatíveis.';
+      return;
+    }
+    const recognition = new Recognition();
+    voiceRecognition = recognition;
+    recognition.lang = 'pt-BR';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onstart = () => {
+      if (voiceRecognition !== recognition || !voiceEnabled) return;
+      status.textContent = voiceMode === 'command'
+        ? 'Pode falar.'
+        : 'Escutando “Jarvis”. O reconhecimento pode usar um serviço externo do navegador.';
+    };
+    recognition.onresult = event => {
+      if (voiceRecognition !== recognition || !voiceEnabled) return;
+      for (let index = event.resultIndex; index < event.results.length; index += 1) {
+        const result = event.results[index];
+        if (!result.isFinal) continue;
+        const transcript = result[0].transcript.trim();
+        if (voiceMode === 'wake') {
+          const wakeWord = /\bjarvis\b/i;
+          if (!wakeWord.test(transcript)) continue;
+          const command = transcript.replace(wakeWord, '').trim();
+          voiceMode = 'waiting';
+          if (command) queuedVoiceCommand = command;
+          else voicePromptPending = true;
+          recognition.stop();
+          break;
+        }
+        if (voiceMode === 'command' && transcript) {
+          queuedVoiceCommand = transcript;
+          voiceMode = 'waiting';
+          recognition.stop();
+          break;
+        }
+      }
+    };
+    recognition.onend = () => {
+      if (voiceRecognition !== recognition || !voiceEnabled) return;
+      if (queuedVoiceCommand !== null) {
+        const command = queuedVoiceCommand;
+        queuedVoiceCommand = null;
+        submitVoiceCommand(command);
+        return;
+      }
+      if (voicePromptPending) {
+        voicePromptPending = false;
+        speakVoice('Pode falar.', 'command');
+        return;
+      }
+      if (voiceMode === 'waiting' || voiceMode === 'speaking') return;
+      if (voiceMode === 'command') {
+        status.textContent = 'Não ouvi o comando. Diga “Jarvis” para tentar novamente.';
+      }
+      startVoiceListening('wake');
+    };
+    recognition.onerror = event => {
+      if (voiceRecognition !== recognition || !voiceEnabled || event.error === 'aborted') return;
+      if (event.error === 'no-speech') {
+        status.textContent = 'Não ouvi sua voz. Continuo aguardando “Jarvis”.';
+        return;
+      }
+      voiceEnabled = false;
+      voiceMode = 'idle';
+      setVoiceButton(false);
+      status.textContent = event.error === 'not-allowed' || event.error === 'service-not-allowed'
+        ? 'Permita o acesso ao microfone nas configurações do navegador e tente novamente.'
+        : 'O reconhecimento de voz falhou. Verifique o microfone e tente novamente.';
+    };
+    voiceEnabled = true;
+    setVoiceButton(true);
+    status.textContent = 'Escutando. Diga “Jarvis” para começar; o reconhecimento pode usar um serviço externo do navegador.';
+    startVoiceListening('wake');
+  });
 
   $('[data-jarvis-form]').addEventListener('submit', (event) => { // Explicação DevIN: Registra callback para responder a uma interação ou evento do navegador.
     event.preventDefault(); // Explicação DevIN: Continua expressão ou bloco pertencente a função semanticFallback.

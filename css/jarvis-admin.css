@@ -36,6 +36,8 @@
 .jarvis-admin__composer textarea{flex:1;min-height:42px;max-height:150px;resize:none;overflow:auto;padding:10px 12px;border:1px solid #c9d8e8;border-radius:13px;background:#fff;color:#182d46;font-family:inherit;font-size:13px;line-height:1.45} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .jarvis-admin__composer textarea:focus{outline:2px solid #8dbff8;outline-offset:1px} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .jarvis-admin__composer button{width:42px;height:42px;flex:none;border:0;border-radius:12px;background:#0765ba;color:#fff;font-size:20px;cursor:pointer} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.jarvis-admin__composer button[data-jarvis-voice]{background:#e9f3ff;color:#075aa8} /* A escuta é um modo separado do envio de mensagem. */
+.jarvis-admin__composer button[data-jarvis-voice][aria-pressed="true"]{background:#b42336;color:#fff}
 .jarvis-admin__composer button:disabled{opacity:.5;cursor:wait} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .jarvis-admin__disclaimer{margin:0;padding:3px 10px 9px;text-align:center;color:#75899d;background:#fff;font-size:10px} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .jarvis-admin__sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
@@ -159,7 +161,8 @@
 .jarvis-admin__composer textarea{ /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
   flex:1 1 0%;width:0;min-width:0;max-width:100%; /* Explicação DevIN: Define comportamento de flexibilidade por meio da propriedade CSS flex. */
 } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
-.jarvis-admin__composer button[data-jarvis-send]{ /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+.jarvis-admin__composer button[data-jarvis-send],
+.jarvis-admin__composer button[data-jarvis-voice]{ /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
   display:grid;place-items:center; /* Explicação DevIN: Define modo de layout por meio da propriedade CSS display. */
   flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px; /* Explicação DevIN: Define comportamento de flexibilidade por meio da propriedade CSS flex. */
   padding:0;margin:0;line-height:1;white-space:nowrap;overflow:hidden; /* Explicação DevIN: Define espaçamento interno por meio da propriedade CSS padding. */
@@ -176,11 +179,13 @@
 .jarvis-admin__tabs button:disabled{opacity:.55;cursor:not-allowed} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .jarvis-admin__quick-actions button{max-width:100%;min-height:40px;white-space:normal;overflow-wrap:anywhere} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .jarvis-admin__tool-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-.jarvis-admin__composer button[data-jarvis-send]:focus-visible, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
+.jarvis-admin__composer button[data-jarvis-send]:focus-visible,
+.jarvis-admin__composer button[data-jarvis-voice]:focus-visible, /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 .jarvis-admin__conversation-bar button:focus-visible{outline:2px solid #73baff;outline-offset:2px} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
 @media(max-width:360px){ /* Explicação DevIN: Abre regra responsiva: aplica estilos somente sob determinada condição de tela. */
   .jarvis-admin__composer{gap:6px;padding-left:8px;padding-right:8px} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */
-  .jarvis-admin__composer button[data-jarvis-send]{ /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
+  .jarvis-admin__composer button[data-jarvis-send],
+  .jarvis-admin__composer button[data-jarvis-voice]{ /* Explicação DevIN: Inicia bloco de estilos associado ao seletor de elemento/classe desta linha. */
     flex-basis:42px;width:42px;min-width:42px;max-width:42px;height:42px /* Explicação DevIN: Define propriedade visual ou de layout por meio da propriedade CSS flex-basis. */
   } /* Explicação DevIN: Fecha o bloco atual de estilos CSS. */
   .jarvis-admin__conversation-bar{gap:5px;padding-inline:8px} /* Explicação DevIN: Continua uma declaração de seletor ou valor CSS iniciada no trecho anterior. */

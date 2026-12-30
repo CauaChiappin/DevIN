@@ -52,6 +52,7 @@ $toolsEnabled = (string) ($_ENV['DEVIN_JARVIS_ACTIONS_ENABLED'] // Explicação 
             <form class="jarvis-admin__composer" data-jarvis-form> <!-- Explicação DevIN: Declara formulário de entrada de dados. -->
                 <label class="jarvis-admin__sr-only" for="jarvisAdminInput">Mensagem para o JarvisDevIn</label> <!-- Explicação DevIN: Declara rótulo associado a um campo. -->
                 <textarea id="jarvisAdminInput" rows="1" maxlength="3000" placeholder="Pergunte ao JarvisDevIn..." data-jarvis-input></textarea> <!-- Explicação DevIN: Declara campo de texto multilinha. -->
+                <button type="button" aria-label="Ativar conversa por voz" title="Ativar escuta por voz" aria-pressed="false" data-jarvis-voice>🎙</button> <!-- Ativação inicial necessária para a permissão de microfone do navegador. -->
                 <button type="submit" aria-label="Enviar mensagem" data-jarvis-send>➤</button> <!-- Explicação DevIN: Declara botão de ação. Inclui atributos de acessibilidade. -->
             </form> <!-- Explicação DevIN: Fecha elemento form do documento. -->
         </section> <!-- Explicação DevIN: Fecha elemento section do documento. -->
